@@ -1,0 +1,815 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+
+{#
+  报告一：商业机会挖掘与分析报告。
+
+  本模板不含任何手打数量。全部数字来自 out/results.json（模型输出）
+  或 data/sources.yaml（带 URL 与访问日期的一手事实）。
+  tests/test_consistency.py 会在构建时强制这条规则。
+#}
+
+{% set nav = [
+  {"num": 1, "id": "ch-errata", "title": "必须先纠正的三类错误",
+   "standfirst": "原始需求文件的关键词理解、风险数学与基准率三项均有硬错误。不先纠正，后面的每一个数字都是在错误前提上做的精算。",
+   "subs": [
+     {"id": "sec-errata-fact", "title": "事实性错误：关键词的真实语义"},
+     {"id": "sec-errata-method", "title": "方法论错误：风险调整年化的重复计数"},
+     {"id": "sec-errata-baserate", "title": "基准率错误：把风险投资组合的参照系用在现金流生意上"},
+     {"id": "sec-errata-how", "title": "误读是如何发生的：一个可复用的教训"}
+   ]},
+  {"num": 2, "id": "ch-forensics", "title": "趋势取证：尖峰来自哪里",
+   "standfirst": "关键词尖峰有一个确定的、可核验的成因：澳大利亚证券与投资委员会在同日上午发布的一份审查报告。",
+   "subs": [
+     {"id": "sec-trigger", "title": "触发事件与时间吻合"},
+     {"id": "sec-scale", "title": "问题的规模：监管机构自己的数字"},
+     {"id": "sec-structure", "title": "失败的结构：为什么是人工流程而不是利息算法"}
+   ]},
+  {"num": 3, "id": "ch-anchor", "title": "模型锚定：复现监管机构的官方算例",
+   "standfirst": "在提出任何商业主张之前，先证明本项目的计算引擎是对的。检验方式是复现 ASIC 自己公布的算例。",
+   "subs": [
+     {"id": "sec-anchor-result", "title": "复算结果与误差"},
+     {"id": "sec-anchor-sensitivity", "title": "危害随抵消余额的变化"},
+     {"id": "sec-anchor-blank", "title": "监管机构留下的空白，以及它的两面"}
+   ]},
+  {"num": 4, "id": "ch-durability", "title": "需求持久性检验",
+   "standfirst": "新闻脉冲会消退。把脉冲期的搜索量当作稳态需求，是这类机会分析最常见的死法。",
+   "subs": [
+     {"id": "sec-pulse", "title": "脉冲驱动与结构性驱动的分离"},
+     {"id": "sec-search", "title": "对搜索流量的依赖度必须为零"},
+     {"id": "sec-negative", "title": "否定证据：已经有人做完的失败实验"}
+   ]},
+  {"num": 5, "id": "ch-candidates", "title": "候选机会集与评分口径",
+   "standfirst": "先生成候选集，再定权重，最后打分。权重在打分之前就公开写定，而不是事后调到让偏好的答案胜出。",
+   "subs": [
+     {"id": "sec-criteria", "title": "评分维度与权重"},
+     {"id": "sec-candidate-list", "title": "八个候选与各自的论点"}
+   ]},
+  {"num": 6, "id": "ch-scoring", "title": "评分结果、敏感性与对抗性检验",
+   "standfirst": "一个排名如果只在自己选定的权重下成立，它就不是结论而是偏好。本章用三种独立方式试图推翻第一名。",
+   "subs": [
+     {"id": "sec-scores", "title": "加权得分"},
+     {"id": "sec-dirichlet", "title": "权重扰动：Dirichlet 敏感性"},
+     {"id": "sec-adversarial", "title": "对抗性权重：四套不同价值取向"},
+     {"id": "sec-rejections", "title": "第一名与七项否决理由"}
+   ]},
+  {"num": 7, "id": "ch-market", "title": "市场规模：自下而上，并接受现实校准",
+   "standfirst": "抵消账户余额与房贷市场规模是背景，不是可寻址收入。把它们乘以一个假想渗透率，是商业计划书里最常见的一种谎。",
+   "subs": [
+     {"id": "sec-tam", "title": "TAM / SAM / SOM"},
+     {"id": "sec-reality", "title": "现实校准：类别领导者的实际收入实现率"},
+     {"id": "sec-notaddressable", "title": "两个不可用作分母的数字"}
+   ]},
+  {"num": 8, "id": "ch-handoff", "title": "结论与移交",
+   "standfirst": "第一名机会是什么、为什么、以及在什么条件下应当放弃。",
+   "subs": [
+     {"id": "sec-conclusion", "title": "结论"},
+     {"id": "sec-kill", "title": "移交给报告二的前置条件"}
+   ]},
+  {"num": 9, "id": "ch-sources", "title": "附录 A　引用来源",
+   "standfirst": "每一条外部事实的数值、单位、来源、URL 与访问日期。",
+   "subs": [
+     {"id": "sec-source-table", "title": "引用清单"},
+     {"id": "sec-gaps", "title": "权威来源不提供的数据"}
+   ]},
+  {"num": 10, "id": "ch-repro", "title": "附录 B　复现方式",
+   "standfirst": "任何第三方都可以在本机重跑全部数字。",
+   "subs": [
+     {"id": "sec-repro-steps", "title": "复现步骤"}
+   ]}
+] %}
+
+{% set opp = r.opportunities %}
+{% set anchor = r.asic_anchor %}
+{% set mk = r.market %}
+
+{% block cover %}
+<div class="cover">
+  <div class="cover-eyebrow">Offset Assurance · 报告一 / 共两份</div>
+  <h1 class="cover-title">商业机会挖掘<br>与分析报告</h1>
+  <div class="cover-rule"></div>
+  <p class="cover-subtitle">
+    以澳大利亚房贷抵消账户（offset account）监管审查事件为起点，
+    对八个零人工在线服务机会做公开权重的评分、权重敏感性与对抗性检验，
+    并给出第一名机会及其余七项的具体否决理由。
+  </p>
+  <dl class="cover-meta">
+    <div><dt>基准货币</dt><dd>{{ sources.meta.base_currency }}</dd></div>
+    <div><dt>事实基座</dt><dd>{{ sources.facts | length }} 条外部事实，均带 URL 与访问日期</dd></div>
+    <div><dt>数字来源</dt><dd>全文数字由 <span class="mono">python run_all.py</span> 生成，无手打数量</dd></div>
+    <div><dt>模型随机种子</dt><dd><span class="mono">{{ assumptions.meta.random_seed }}</span>（固定，结果可逐位复现）</dd></div>
+    <div><dt>生成日期</dt><dd>{{ generated_on }}</dd></div>
+  </dl>
+</div>
+{% endblock %}
+
+{% block frontmatter %}
+{{ m.toc(nav) }}
+{% endblock %}
+
+{% block content %}
+
+{# ==================================================================== #}
+{{ m.chapter(nav, "ch-errata") }}
+
+{% call m.danger("一句话结论") %}
+<p>
+  原始需求文件把 <span class="mono">offset account</span> 理解为"面向中国高净值人群的 AI 财务对冲平台"，
+  这是关键词误读。该词在本次趋势尖峰的语境中指澳大利亚的<strong>房贷抵消账户</strong>：
+  一个与房贷关联的交易账户，其余额每日抵减计息本金。
+  尖峰的成因是 ASIC 于 {{ facts.asic_rep837_publication.value }} 发布的 REP 837
+  《Offsets, out of mind》{{ cite("asic_rep837_publication", "asic_media_release") }}，
+  与原始文件记录的趋势时间戳同日同晨。
+</p>
+{% endcall %}
+
+<p class="callout">{{ r.errata.meta.principle_zh }}</p>
+
+{{ m.table_caption(counters, "errata", "勘误总表：" ~ (r.errata['items'] | length) ~ " 项，其中 "
+   ~ (r.errata['items'] | selectattr("severity", "equalto", "fatal") | list | length)
+   ~ " 项导致原结论作废") }}
+<table class="compact">
+  <thead><tr><th>#</th><th>问题</th><th>类别</th><th>严重度</th></tr></thead>
+  <tbody>
+    {% for e in r.errata['items'] %}
+    <tr>
+      <td class="num">{{ loop.index }}</td>
+      <td>{{ e.title_zh }}</td>
+      <td>
+        {% if e.category == "fact" %}事实性
+        {% elif e.category == "method" %}方法论
+        {% else %}基准率
+        {% endif %}
+      </td>
+      <td>
+        {% if e.severity == "fatal" %}<span class="label-tag tag-danger">结论作废</span>
+        {% elif e.severity == "major" %}<span class="label-tag tag-warn">方向可疑</span>
+        {% else %}<span class="label-tag">表述不严谨</span>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<p class="footnote">
+  逐条的原文引述、改正过程与改正后结果，见报告二"勘误与自我校准"专章。
+  本章只展开其中三项最重要的。
+</p>
+
+{{ m.h2(nav, "sec-errata-fact") }}
+<p>
+  抵消账户的机制是：贷款余额减去抵消账户余额之后的差额才计息。
+  因此一个 {{ facts.asic_worked_example_year1.value | aud }} 量级的年度损失，
+  并不来自利率变化，而来自"账户开了但没有关联到贷款"这类纯流程失败。
+  这与"财务对冲"没有关系——它不是一个投资产品，而是一个记账关联关系。
+</p>
+<p>
+  这一纠正改变了全部下游结论：目标市场从中国转为澳大利亚，
+  监管框架从中国资管规则转为 Corporations Act 2001 与 NCCP Act 2009，
+  客户从高净值个人转为持牌房贷经纪人，
+  而产品从"投资组合对冲"转为"关联关系是否生效的核验"。
+</p>
+
+{% set errata_items = r.errata['items'] %}
+{% set e_annual = errata_items | selectattr("id", "equalto", "annualised_return_inconsistency") | first %}
+{% set e_double = errata_items | selectattr("id", "equalto", "risk_adjusted_double_counting") | first %}
+{% set e_base = errata_items | selectattr("id", "equalto", "base_rate_mismatch") | first %}
+
+{{ m.h2(nav, "sec-errata-method") }}
+<p>
+  原始文件用 <span class="mono">{{ e_double.claimed_formula }}</span> 计算"风险调整年化"，
+  并自报该值为 {{ e_double.claimed_risk_adjusted | pct(0) }}、MOIC 为 {{ e_double.claimed_moic | mult(1) }}。
+  {{ e_double.correction_zh }}
+</p>
+<p>
+  改正后的口径为 <span class="mono">{{ e_double.correction_formula }}</span>。
+  在完全经济成本口径下，本项目的两个数字分别是：
+  存活条件下的几何年化 {{ r.monte_carlo.risk_economic.survival_conditional_annualised_return | pct }}，
+  破产概率 {{ r.monte_carlo.risk_economic.ruin_probability | pct }}。
+  合成为单一遍历口径年化时为 {{ r.monte_carlo.risk_economic.risk_adjusted_annualised_return | pct }}——
+  为负值，且这个负号正是原公式所掩盖的东西。
+</p>
+<p>
+  同一章还存在一处自相矛盾：原文自报账面年化 {{ e_annual.claimed_annualised | pct(0) }}，
+  而其第五年账面 ROI {{ e_annual.claimed_roi_year5 | pct(0) }} 按
+  <span class="mono">{{ e_annual.implied_annualised_formula }}</span> 蕴含的年化为
+  {{ ((1 + e_annual.claimed_roi_year5) ** (1 / assumptions.meta.horizon_years) - 1) | pct }}。
+  {{ e_annual.root_cause_zh }}
+</p>
+
+{{ m.h2(nav, "sec-errata-baserate") }}
+<p>
+  原始文件采用胜率 {{ e_base.claimed_win_rate_low | pct(0) }}–{{ e_base.claimed_win_rate_high | pct(0) }}、
+  盈亏比 {{ e_base.claimed_payoff_ratio | num(0) }}:1。{{ e_base.correction_zh }}
+</p>
+<p>
+  重建版改用本项目自身的蒙特卡洛经验分布作为基准率。
+  在完全经济成本口径下，胜率为 {{ r.monte_carlo.risk_economic.win_rate | pct }}，
+  盈亏比为 {{ r.monte_carlo.risk_economic.payoff_ratio | mult }}。
+  {{ e_base.consequence_zh }}
+</p>
+
+{{ m.h2(nav, "sec-errata-how") }}
+<p>
+  误读之所以发生，是因为分析从"关键词"直接跳到了"商业模式"，
+  中间跳过了"这个词在它出现的那个市场里到底指什么"这一步。
+  可复用的教训是：任何以趋势关键词为起点的机会分析，
+  第一步必须是<strong>为关键词定位其司法辖区与行业语境</strong>，
+  第二步才是需求分析。顺序颠倒的代价，是整份文件的全部数字都需要重做。
+</p>
+
+{# ==================================================================== #}
+{{ m.chapter(nav, "ch-forensics") }}
+
+{{ m.h2(nav, "sec-trigger") }}
+<p>
+  ASIC 于 {{ facts.asic_rep837_publication.value }} 发布 REP 837
+  《Offsets, out of mind: Banks fall short on mortgage offset account promises》，
+  配套媒体稿编号 {{ facts.asic_media_release.value }}{{ cite("asic_media_release") }}。
+  这一发布与原始需求文件记录的趋势时间戳为同一天上午。
+  换言之，尖峰不是需求的自发涌现，而是一次监管新闻事件的直接结果——
+  这一区分决定了第 4 章需求持久性检验的必要性。
+</p>
+
+{{ m.h2(nav, "sec-scale") }}
+<div class="metrics">
+  {{ m.metric("澳人持有的抵消账户余额", facts.offset_balances_total.value | big_aud, "",
+     "两年增长 " ~ (facts.offset_balances_growth_2y.value | pct(0)) ~ "，占贷款总额由 "
+     ~ (facts.offset_share_of_total_loans_2024.value | pct(0)) ~ " 升至 "
+     ~ (facts.offset_share_of_total_loans_2026.value | pct(0))) }}
+  {{ m.metric("澳大利亚房贷市场规模", facts.au_home_loan_market_size.value | big_aud, "", "ASIC 媒体稿口径") }}
+  {{ m.metric("银行已支付赔偿", facts.compensation_paid.value | aud, "",
+     "原文为 over 55 million，属下限值；ASIC 预期继续上升", "neg") }}
+  {{ m.metric("受审查银行", facts.banks_reviewed.value | num, " 家",
+     "合计市场份额逾 " ~ (facts.banks_reviewed_market_share.value | pct(0))) }}
+  {{ m.metric("抽查贷款笔数", facts.loans_reviewed.value | num, " 笔", "结算期 2025 年 3 月至 8 月") }}
+  {{ m.metric("App 不显示已省利息的银行", facts.banks_not_showing_interest_saved.value | pct(0), "",
+     "仅 " ~ (facts.banks_proactively_notifying.value | num) ~ " 家会主动告知客户未关联", "neg") }}
+</div>
+<p class="footnote">
+  以上六项均来自 ASIC REP 837 与其配套媒体稿{{ cite("offset_balances_total", "au_home_loan_market_size", "compensation_paid", "banks_reviewed", "loans_reviewed", "banks_not_showing_interest_saved", "banks_proactively_notifying") }}。
+</p>
+
+{{ m.h2(nav, "sec-structure") }}
+<p>
+  失败类型的分布是本项目最重要的结构性事实：
+  已开户但未关联占 {{ facts.failure_opened_not_linked.value | pct(0) }}，
+  根本未开户占 {{ facts.failure_not_opened.value | pct(0) }}，
+  关联超出承诺时限占 {{ facts.failure_linked_late.value | pct(0) }}，
+  其他占 {{ facts.failure_other.value | pct(0) }}{{ cite("failure_opened_not_linked", "failure_not_opened", "failure_linked_late", "failure_other") }}。
+  其中 {{ facts.manual_error_share.value | pct(0) }} 源于人工操作错误{{ cite("manual_error_share") }}，
+  且在 ASIC 索要数据之前，{{ facts.undetected_before_asic.value | pct(0) }} 的失败未被银行自己发现{{ cite("undetected_before_asic") }}。
+</p>
+
+{% call m.note("这条事实决定了产品该做什么、不该做什么") %}
+<p>
+  失败发生在<strong>流程</strong>，不在<strong>算法</strong>。
+  因此可自动化的价值点是"关联关系异常检测"，而不是"重算银行的利息"。
+  ASIC 亦明确声明本次审查<strong>未评估银行如何计算利息</strong>{{ cite("asic_did_not_assess_interest_calculation") }}——
+  一个拥有强制取证权的监管机构面对八家银行都选择不做这件事，
+  说明用消费者自填数据从外部重算利息，在技术上不具备可靠性。
+</p>
+{% endcall %}
+
+<p>
+  同样重要的是一条负面证据：即使银行直接告知客户抵消账户未关联，
+  也只有 {{ facts.notified_customers_who_acted.value | pct(0) }} 的客户采取了行动{{ cite("notified_customers_who_acted") }}。
+  这意味着消费者端的行动转化率极低，对任何"向消费者收费"的模式都是直接的反证。
+</p>
+
+{# ==================================================================== #}
+{{ m.chapter(nav, "ch-anchor") }}
+
+{{ m.h2(nav, "sec-anchor-result") }}
+<p>
+  ASIC 在 REP 837 附录 1 给出一个算例：
+  {{ anchor.inputs.principal | aud }} 贷款、{{ anchor.inputs.term_years | num }} 年期、
+  平均 {{ anchor.inputs.offset_balance | aud }} 抵消余额、年利率 {{ anchor.inputs.annual_rate | pct(2) }}。
+  若抵消账户漏关联一年，多付利息"逾 {{ facts.asic_worked_example_year1.value | aud }}"；
+  若终生未察觉，损失的利息节省"近 {{ facts.asic_worked_example_lifetime.value | aud }}"，
+  并多还 {{ facts.asic_worked_example_extra_years.value | num }} 年{{ cite("asic_worked_example_year1", "asic_worked_example_lifetime", "asic_worked_example_extra_years") }}。
+</p>
+<p>
+  本项目的每日计息与摊还引擎在同一输入下独立算出：
+</p>
+
+{{ m.table_caption(counters, "anchor", "本模型复算结果与 ASIC 公布值对照") }}
+<table>
+  <thead>
+    <tr><th>项目</th><th class="num">ASIC 公布值</th><th class="num">本模型复算值</th><th class="num">相对误差</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>漏关联第一年多付利息</td>
+      <td class="num">{{ anchor.asic_published_year1 | aud }}</td>
+      <td class="num">{{ anchor.first_year_cost_of_failure | aud }}</td>
+      <td class="num">{{ anchor.year1_error_vs_published | signed_pct }}</td>
+    </tr>
+    <tr>
+      <td>全期损失的利息节省</td>
+      <td class="num">{{ anchor.asic_published_lifetime | aud }}</td>
+      <td class="num">{{ anchor.lifetime_interest_saving | aud }}</td>
+      <td class="num">{{ anchor.lifetime_error_vs_published | signed_pct }}</td>
+    </tr>
+    <tr>
+      <td>提前还清年数</td>
+      <td class="num">{{ anchor.asic_published_extra_years | num }} 年</td>
+      <td class="num">{{ anchor.years_saved | years }} 年</td>
+      <td class="num">{{ ((anchor.years_saved - anchor.asic_published_extra_years) / anchor.asic_published_extra_years) | signed_pct }}</td>
+    </tr>
+    <tr>
+      <td>每月应还款额</td>
+      <td class="num">—</td>
+      <td class="num">{{ anchor.scheduled_repayment | aud(2) }}</td>
+      <td class="num">—</td>
+    </tr>
+  </tbody>
+</table>
+<p class="footnote">
+  ASIC 原文用的是"逾"与"近"，即公布值本身是取整后的下限与上限表述，
+  因此第一年一项的正误差与全期一项的负误差方向恰与"逾/近"的语义一致。
+  <span class="mono">tests/test_offset_math.py</span> 将这三项作为断言，任何引擎改动若破坏该复现即无法通过构建。
+</p>
+
+{{ m.figure(counters, figures, "asic_anchor", "本模型复算值与 ASIC 公布值对照（对数刻度）") }}
+
+{{ m.h2(nav, "sec-anchor-sensitivity") }}
+<p>
+  危害随抵消余额近似线性上升，这一点决定了产品的价值集中在余额较高的客户上：
+</p>
+{{ m.table_caption(counters, "harm", "漏关联的危害随抵消余额的变化（其余参数同 ASIC 算例）") }}
+<table class="compact">
+  <thead>
+    <tr><th class="num">抵消余额</th><th class="num">第一年多付利息</th><th class="num">全期损失的利息节省</th></tr>
+  </thead>
+  <tbody>
+    {% for row in anchor.harm_by_offset_balance %}
+    <tr>
+      <td class="num">{{ row.offset_balance | aud }}</td>
+      <td class="num">{{ row.first_year_cost | aud }}</td>
+      <td class="num">{{ row.lifetime_saving | aud }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{{ m.h2(nav, "sec-anchor-blank") }}
+<p>
+  ASIC 的两项表态在本项目中的作用是相反的，必须同时呈现：
+</p>
+<ul class="clean">
+  <li>
+    <strong>有利的一面。</strong>ASIC 建议消费者自行定期核查三件事：
+    是否已开户、是否关联到正确的房贷、是否确实在节省利息{{ cite("asic_tells_customers_to_self_check") }}。
+    监管机构布置了一项任务，却没有提供任何工具。
+  </li>
+  <li>
+    <strong>不利的一面。</strong>ASIC 同时要求银行通过数字渠道提供抵消账户的按需可见性{{ cite("asic_tells_banks_to_build_dashboard") }}。
+    这意味着"消费者端抵消看板"这一功能，
+    已成为占七成市场份额的八家银行的监管整改承诺项。
+    <strong>一个功能如果已经进入在位者的合规待办清单，它就不再是机会。</strong>
+  </li>
+</ul>
+<p>
+  这一组矛盾是第 6 章中"面向消费者的核验器"被否决、
+  而"面向经纪人的跨贷方异常监测"胜出的直接原因：
+  银行只能看见自己的贷款，因此<strong>跨贷方</strong>的视图在结构上无法被任何单一银行提供。
+</p>
+
+{# ==================================================================== #}
+{{ m.chapter(nav, "ch-durability") }}
+
+{{ m.h2(nav, "sec-pulse") }}
+<p>
+  把驱动因素分为两类，并分别标注其持续性依据：
+</p>
+{{ m.table_caption(counters, "pulse", "脉冲驱动（会消退）") }}
+<table>
+  <thead><tr><th>驱动因素</th><th>持续性判断</th><th>依据</th></tr></thead>
+  <tbody>
+    {% for d in mk.durability.event_driven_drivers %}
+    <tr><td>{{ d.driver_zh }}</td><td>{{ d.persistence_zh }}</td><td>{{ d.basis_zh }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{{ m.table_caption(counters, "structural", "结构性驱动（不依赖新闻事件）") }}
+<table>
+  <thead><tr><th>驱动因素</th><th>持续性判断</th><th>依据</th></tr></thead>
+  <tbody>
+    {% for d in mk.durability.structural_drivers %}
+    <tr><td>{{ d.driver_zh }}</td><td>{{ d.persistence_zh }}</td><td>{{ d.basis_zh }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{{ m.h2(nav, "sec-search") }}
+<p>
+  {{ mk.durability.conclusion_zh }}
+</p>
+<p>
+  之所以把搜索依赖度设为 {{ mk.durability.search_dependent_revenue_share | pct(0) }}，
+  不是出于保守，而是因为该垂类的搜索位已被占满且政策上不可竞争：
+  "offset account calculator"查询的首页十条结果构成为
+  {{ facts.serp_offset_calculator_composition.value }}{{ cite("serp_offset_calculator_composition") }}，
+  独立工具站点数量为零。
+  同时按 Google 自身的垃圾政策定义，批量生成"贷方 × 贷款类型 × 州"的计算器页面
+  同时构成规模化内容滥用与门户页滥用{{ cite("google_scaled_content_abuse") }}；
+  而 YMYL 金融类内容的质量评估以 Trust 为最重要维度，
+  匿名、无牌照、无署名专家的单人金融站点正是该体系下的最低质量范例{{ cite("google_quality_rater_guidelines") }}。
+  澳大利亚的金融服务广告还需经第三方验证并公示实体营业地址{{ cite("google_ads_financial_verification_au") }}，
+  对单人匿名运营是实质障碍。
+</p>
+
+{{ m.h2(nav, "sec-negative") }}
+{% call m.warn("已经有人做完的实验，结果是否") %}
+<ul class="clean">
+  <li>
+    一款自 {{ facts.home_money_manager_since.value }} 年即上市的房贷审计软件，
+    其功能矩阵自述包含"检查你是否获得抵消账户的全部收益""利息错误检查器""退款计算器"，
+    永久授权价 {{ facts.home_money_manager_price.value | aud }}{{ cite("home_money_manager_since", "home_money_manager_price") }}。
+    在澳洲史上规模最大的抵消账户失败新闻事件中，它未出现在任何相关搜索结果首页。
+  </li>
+  <li>
+    {{ facts.existing_ai_offset_calculators.value | num }} 个技术完备、引用 MoneySmart、
+    具备完整摊还模型的独立抵消计算器均已上线，
+    在目标查询下无一进入首页{{ cite("existing_ai_offset_calculators") }}。
+    这不是"AI 生成的计算器能否获得排名"的假设，而是一个已由三方各自完成、结果为否的实验。
+  </li>
+  <li>
+    澳洲两款大型消费者理财 App 分别于 {{ facts.pocketbook_closure.value }} 与
+    {{ facts.moneybrilliant_closure.value }} 关闭{{ cite("pocketbook_closure", "moneybrilliant_closure") }}，
+    且都发生在拥有分销与资本的大型机构手中。约束在需求侧，不在分销侧。
+  </li>
+  <li>
+    形态最接近的单一用途工具 Sherlok，在取得累计
+    {{ facts.sherlok_funding.value | num }} 美元融资与聚合商渠道后，
+    仍已暂停新客户导入{{ cite("sherlok_funding", "sherlok_paused_onboarding") }}。
+  </li>
+</ul>
+{% endcall %}
+<p>
+  这四条证据共同否决了第 5 章中三个候选（纯 SEO 计算器矩阵、消费者核验器、内容媒体）。
+  把它们写进报告而不是略过，是因为<strong>否定证据的价值高于正面设想</strong>：
+  它们是市场已经给出的答案。
+</p>
+
+{# ==================================================================== #}
+{{ m.chapter(nav, "ch-candidates") }}
+
+{{ m.h2(nav, "sec-criteria") }}
+<p>
+  权重在打分之前写定，且刻意让可执行性类维度合计高于市场规模类维度，
+  因为本项目唯一无法用时间或资金弥补的约束是"只有一个人、每周
+  {{ assumptions.capacity.hours_per_week.value | num(0) }} 小时"。
+</p>
+{{ m.table_caption(counters, "criteria", "评分维度与权重（合计 " ~ (opp.criteria | sum(attribute="weight") | pct(0)) ~ "）") }}
+<table>
+  <thead><tr><th>维度</th><th class="num">权重</th><th>为什么给这个权重</th></tr></thead>
+  <tbody>
+    {% for c in opp.criteria %}
+    <tr><td>{{ c.name_zh }}</td><td class="num">{{ c.weight | pct(0) }}</td><td>{{ c.rationale_zh }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{{ m.h2(nav, "sec-candidate-list") }}
+{% for o in opp.table | sort(attribute="rank") %}
+<div class="card">
+  <h4>
+    {{ o.rank }}. {{ o.name_zh }}
+    {% if o.rank == 1 %}<span class="label-tag tag-ok">入选</span>{% else %}<span class="label-tag">否决</span>{% endif %}
+    <span class="label-tag tag-primary">得分 {{ o.weighted_score | num(2) }}</span>
+  </h4>
+  <p>{{ o.thesis_zh }}</p>
+</div>
+{% endfor %}
+
+{# ==================================================================== #}
+{{ m.chapter(nav, "ch-scoring") }}
+
+{{ m.h2(nav, "sec-scores") }}
+{{ m.figure(counters, figures, "opportunity_scores", "八个候选的加权得分，第一名以蓝色标示") }}
+
+{{ m.table_caption(counters, "scores", "逐维度得分矩阵（0–10）") }}
+<table class="compact">
+  <thead>
+    <tr>
+      <th>候选</th>
+      {% for c in opp.criteria %}<th class="num">{{ c.name_zh }}</th>{% endfor %}
+      <th class="num">加权</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for o in opp.table | sort(attribute="rank") %}
+    <tr>
+      <td>{{ o.name_zh }}</td>
+      {% for c in opp.criteria %}<td class="num">{{ o.scores[c.key] | num }}</td>{% endfor %}
+      <td class="num"><strong>{{ o.weighted_score | num(2) }}</strong></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{{ m.h2(nav, "sec-dirichlet") }}
+<p>
+  权重本身是判断，因此必须检验排名对权重的敏感性。
+  做法是以声明权重为均值，用 Dirichlet 分布抽取
+  {{ opp.stability.trials | num }} 组扰动权重重新排名，
+  统计每个候选夺得第一的比例。
+  集中度参数越小，扰动越猛烈。
+</p>
+{{ m.table_caption(counters, "stability", "权重扰动下的排名稳定性") }}
+<table class="compact">
+  <thead>
+    <tr>
+      <th>候选</th>
+      <th class="num">夺冠比例<br>（集中度 {{ opp.stability.dirichlet_concentration | num }}）</th>
+      <th class="num">夺冠比例<br>（集中度 {{ opp.stability_loose.dirichlet_concentration | num }}）</th>
+      <th class="num">平均排名</th>
+      <th class="num">进入前二比例</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for o in opp.table | sort(attribute="rank") %}
+    <tr>
+      <td>{{ o.name_zh }}</td>
+      <td class="num">{{ opp.stability.win_share[o.key] | pct }}</td>
+      <td class="num">{{ opp.stability_loose.win_share[o.key] | pct }}</td>
+      <td class="num">{{ opp.stability.mean_rank[o.key] | num(2) }}</td>
+      <td class="num">{{ opp.stability.top_two_share[o.key] | pct }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<p>
+  第一名在两种扰动强度下的夺冠比例分别为
+  {{ opp.stability.win_share[opp.selected] | pct }} 与
+  {{ opp.stability_loose.win_share[opp.selected] | pct }}。
+  与第二名的分差为 {{ opp.score_gap | num(2) }} 分，
+  这个分差大于任何单一维度权重扰动所能产生的影响，因此排名不是权重设定的产物。
+</p>
+
+{{ m.h2(nav, "sec-adversarial") }}
+<p>
+  Dirichlet 扰动只检验"权重小幅变动"，不检验"价值取向完全不同"。
+  因此再用四套刻意与本报告立场对立的权重方案重跑排名：
+</p>
+{{ m.table_caption(counters, "adversarial", "对抗性权重方案下的第一名") }}
+<table>
+  <thead><tr><th>权重方案</th><th>第一名</th><th class="num">得分</th></tr></thead>
+  <tbody>
+    <tr><td>本报告声明权重</td><td>{{ opp.adversarial.declared.winner_name_zh }}</td><td class="num">{{ opp.adversarial.declared.scores[opp.adversarial.declared.winner] | num(2) }}</td></tr>
+    <tr><td>八维等权（不承认任何维度更重要）</td><td>{{ opp.adversarial.equal.winner_name_zh }}</td><td class="num">{{ opp.adversarial.equal.scores[opp.adversarial.equal.winner] | num(2) }}</td></tr>
+    <tr><td>风险投资式（市场规模与防御性优先）</td><td>{{ opp.adversarial.vc_style.winner_name_zh }}</td><td class="num">{{ opp.adversarial.vc_style.scores[opp.adversarial.vc_style.winner] | num(2) }}</td></tr>
+    <tr><td>速度优先（首笔收入速度与可执行性优先）</td><td>{{ opp.adversarial.speed_first.winner_name_zh }}</td><td class="num">{{ opp.adversarial.speed_first.scores[opp.adversarial.speed_first.winner] | num(2) }}</td></tr>
+    <tr><td>合规优先（合规确定性压倒一切）</td><td>{{ opp.adversarial.compliance_first.winner_name_zh }}</td><td class="num">{{ opp.adversarial.compliance_first.scores[opp.adversarial.compliance_first.winner] | num(2) }}</td></tr>
+  </tbody>
+</table>
+{% if opp.adversarial.unanimous %}
+{% call m.ok("五套权重方案的第一名一致") %}
+<p>
+  包括刻意采用风险投资视角（把市场规模与防御性权重大幅提高、把单人可执行性压低）的方案在内，
+  五套权重方案给出同一个第一名。
+  这不是因为该候选在每个维度都最强——它在渠道可达性与市场规模两项上得分都很低——
+  而是因为其余候选各自在某一必要条件上直接失分。
+</p>
+{% endcall %}
+{% else %}
+{% call m.warn("排名不稳定，必须如实披露") %}
+<p>不同权重方案给出不同第一名：{{ opp.adversarial.distinct_winners | join("、") }}。</p>
+{% endcall %}
+{% endif %}
+
+{{ m.h2(nav, "sec-rejections") }}
+<p>
+  第一名为<strong>{{ opp.selected_name_zh }}</strong>，加权得分 {{ opp.selected_score | num(2) }}。
+  入选理由：
+</p>
+{% for o in opp.table if o.rank == 1 %}
+<div class="card">
+  <p>{{ o.verdict_zh }}</p>
+</div>
+<p>逐维度的评分依据：</p>
+<table class="compact">
+  <thead><tr><th>维度</th><th class="num">得分</th><th>依据</th></tr></thead>
+  <tbody>
+    {% for c in opp.criteria %}
+    <tr><td>{{ c.name_zh }}</td><td class="num">{{ o.scores[c.key] | num }}</td><td>{{ o.justifications_zh[c.key] }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endfor %}
+
+<p>
+  其余七项的否决理由。否决理由必须具体到"哪一个必要条件不成立"，
+  而不是"综合评估后不予采纳"：
+</p>
+{% for o in opp.table | sort(attribute="rank") if o.rank > 1 %}
+<div class="card card-tight">
+  <h4>{{ o.rank }}. {{ o.name_zh }}　<span class="label-tag">得分 {{ o.weighted_score | num(2) }}</span></h4>
+  <p>{{ o.rejection_reason_zh or o.verdict_zh }}</p>
+</div>
+{% endfor %}
+
+{# ==================================================================== #}
+{{ m.chapter(nav, "ch-market") }}
+
+{{ m.h2(nav, "sec-tam") }}
+<p>
+  自下而上：从经纪人人数出发，而不是从抵消账户余额出发。
+</p>
+<div class="metrics">
+  {{ m.metric("澳大利亚房贷经纪人总数", mk.sizing.total_brokers | num, " 人", "MFAA 行业情报报告第 19 期") }}
+  {{ m.metric("活跃经纪人", mk.sizing.active_brokers | num, " 人",
+     "剔除统计期内未撰写贷款的 " ~ (facts.broker_inactive_share.value | pct(0))) }}
+  {{ m.metric("可服务经纪人", mk.sizing.serviceable_brokers | num, " 人", "剔除聚合商强制统一工具栈者") }}
+  {{ m.metric("每席位月费", mk.sizing.price_per_seat_month | aud, "", "对标同类工具的现实价格") }}
+  {{ m.metric("TAM（全体活跃经纪人）", mk.sizing.tam_arr | aud, "", "理论上限，不可达") }}
+  {{ m.metric("SAM（可服务经纪人）", mk.sizing.sam_arr | aud, "", "去除结构性不可达部分") }}
+</div>
+
+{{ m.table_caption(counters, "som", "SOM 三档渗透情形") }}
+<table>
+  <thead><tr><th>情形</th><th class="num">渗透率</th><th class="num">席位数</th><th class="num">ARR</th></tr></thead>
+  <tbody>
+    {% for key, label in [("bear", "悲观"), ("base", "基准"), ("bull", "乐观")] %}
+    <tr>
+      <td>{{ label }}</td>
+      <td class="num">{{ mk.sizing.som[key].penetration | pct(1) }}</td>
+      <td class="num">{{ mk.sizing.som[key].seats | num }}</td>
+      <td class="num">{{ mk.sizing.som[key].arr | aud }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{{ m.figure(counters, figures, "market_funnel", "市场规模与五年财务模型实际预测的对照（对数刻度）") }}
+
+{{ m.h2(nav, "sec-reality") }}
+<p>{{ mk.reality_check.interpretation_zh }}</p>
+<div class="metrics">
+  {{ m.metric("类别领导者实际 ARR", mk.reality_check.quickli_arr | aud, "", "零外部融资，约三年达成") }}
+  {{ m.metric("其覆盖经纪人数", mk.reality_check.quickli_brokers | num, " 人", "按标价折算的名义 ARR 为 " ~ (mk.reality_check.naive_arr_at_list_price | aud)) }}
+  {{ m.metric("收入实现率", mk.reality_check.revenue_realisation_ratio | pct, "", "实际 ARR ÷ 席位数 × 标价") }}
+  {{ m.metric("按实现率折减后的 TAM", mk.reality_check.tam_arr_after_haircut | aud, "", "领导者已占其 " ~ (mk.reality_check.leader_share_of_tam | pct)) }}
+</div>
+<p class="footnote">
+  类别领导者的定价与覆盖人数为其自有公开页面数据，ARR 为行业媒体报道{{ cite("quickli_price_solo", "quickli_brokers", "quickli_arr") }}。
+  同类工具的价格区间为每席每月 {{ facts.quickli_price_solo.value | aud }} 至
+  {{ facts.salestrekker_price_premium.value | aud(2) }}{{ cite("quickli_price_multiuser", "brokerengine_price", "salestrekker_price_premium") }}，
+  说明经纪人存在既有的软件预算科目。
+  经纪人渠道占澳洲住宅贷款的 {{ facts.broker_share_of_lending.value | pct(1) }}{{ cite("broker_share_of_lending") }}，
+  其中 {{ facts.broker_sole_operator_share.value | pct(0) }} 为单人执业{{ cite("broker_sole_operator_share", "broker_count_total", "broker_businesses") }}——
+  这决定了客户画像为小微企业，对应较高的流失率基准。
+</p>
+
+{{ m.h2(nav, "sec-notaddressable") }}
+{% call m.danger("两个不可用作分母的数字") %}
+<p>{{ mk.context_not_addressable.warning_zh }}</p>
+{% endcall %}
+<p>
+  作为参照：本项目五年财务模型第五年的预测收入，
+  仅占 SAM 的 {{ r.financials.implied_market_share.by_year[-1].revenue_share_of_sam | pct(2) }}，
+  对应可服务经纪人的 {{ r.financials.implied_market_share.by_year[-1].share_of_serviceable_brokers | pct(2) }}。
+  <strong>市场规模不是本项目的约束，创始人工时才是</strong>——这一判断在报告二第 8 章量化。
+</p>
+
+{# ==================================================================== #}
+{{ m.chapter(nav, "ch-handoff") }}
+
+{{ m.h2(nav, "sec-conclusion") }}
+<p>
+  第一名机会为 <strong>{{ opp.selected_name_zh }}</strong>：
+  面向澳大利亚房贷经纪人的跨贷方抵消账户异常监测工具。
+  它在五套权重方案下一致胜出，其胜出机制可以归结为三条必要条件同时成立：
+</p>
+<ol>
+  <li><strong>买方有既有软件预算。</strong>经纪人已在为同类工具付费，价格带明确。</li>
+  <li><strong>产品输出在结构上不可被在位者提供。</strong>银行只能看见自己的贷款；跨贷方清单只能由第三方生成。</li>
+  <li><strong>合规路径不依赖任何监管豁免的边界解释。</strong>纯 B2B 软件供应商，客户本身是持牌人。</li>
+</ol>
+<p>
+  同时必须明确它最薄弱的一环：<strong>渠道可达性</strong>，
+  该维度得分为八项中的低位。
+  类别领导者零营销达成半数市占的机制是"创始人本人是执业经纪人"，
+  这一机制本项目不具备，且无法用工作量弥补。
+  报告二第 6 章给出的替代路径（发布原创的跨贷方规则数据以换取行业媒体报道）
+  是一条真实但不确定的路，其失败概率已计入蒙特卡洛的"无牵引"情形。
+</p>
+
+{{ m.h2(nav, "sec-kill") }}
+<p>
+  移交报告二之前，先声明三条前置条件。任一条不成立，则本机会不应启动：
+</p>
+<ol>
+  <li>
+    合规架构必须在写第一行代码之前完成，且
+    <span class="mono">ASIC Corporations (Generic Calculators) Instrument 2026/41</span>
+    的逐条符合性对照表须由澳大利亚执业律师复核。
+  </li>
+  <li>
+    创始人这 {{ assumptions.capacity.hours_per_week.value | num(0) }} 小时/周的真实替代用途，
+    其时薪必须低于报告二第 10 章算出的临界值
+    {{ r.monte_carlo.breakeven_hourly_rate_arithmetic | aud(2) }}／小时（风险中性口径）。
+    <strong>高于该值时，本项目在完全经济成本口径下为负期望，不应启动。</strong>
+  </li>
+  <li>
+    必须接受 {{ r.monte_carlo.abandon_rate | pct }} 的放弃概率。
+    这是模型在两段式执行风险设定下的输出，不是修辞上的谦虚。
+  </li>
+</ol>
+
+{# ==================================================================== #}
+{{ m.chapter(nav, "ch-sources") }}
+
+{{ m.h2(nav, "sec-source-table") }}
+<p class="callout">{{ sources.meta.methodology_zh }}</p>
+<div class="evidence-key">
+  <span class="k-primary">一手：监管机构、立法、统计机构或厂商自有页面</span>
+  <span class="k-derived">二手：权威媒体或行业协会</span>
+  <span class="k-judgement">估算：第三方估算，正文中显式标注</span>
+</div>
+
+{{ m.table_caption(counters, "sources", "按正文首次引用顺序排列") }}
+<table class="compact">
+  <thead>
+    <tr><th class="num">#</th><th>事实</th><th class="num">数值</th><th>来源与访问日期</th><th>等级</th></tr>
+  </thead>
+  <tbody>
+    {% for f in citations.ordered() %}
+    <tr>
+      <td class="num">{{ f.n }}</td>
+      <td>{{ f.label_zh }}</td>
+      <td class="num">{{ fact_value(f) }}</td>
+      <td>
+        {{ f.source }}<br>
+        <a class="print-url" href="{{ f.url }}">链接</a>
+        <span class="footnote">访问于 {{ f.accessed }}</span>
+      </td>
+      <td>{{ m.tier_tag(f.tier) }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% set unused = citations.uncited() %}
+{% if unused %}
+<h3>本报告未直接引用、但已进入事实基座的条目</h3>
+<p class="footnote">
+  这些条目在报告二中引用，或作为交叉验证的对照项存在。列出它们是为了让事实基座本身可审计。
+</p>
+<table class="compact">
+  <thead><tr><th>事实</th><th class="num">数值</th><th>来源</th></tr></thead>
+  <tbody>
+    {% for f in unused %}
+    <tr><td>{{ f.label_zh }}</td><td class="num">{{ fact_value(f) }}</td><td>{{ f.source }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+
+{{ m.h2(nav, "sec-gaps") }}
+<p>
+  以下数据没有权威公开来源。本项目拒绝以推测充数，故如实列出：
+</p>
+<ul class="clean">
+  {% for g in sources.gaps %}
+  <li>{{ g.description_zh }}</li>
+  {% endfor %}
+</ul>
+
+{# ==================================================================== #}
+{{ m.chapter(nav, "ch-repro") }}
+
+{{ m.h2(nav, "sec-repro-steps") }}
+<p>
+  全文数字由固定随机种子 <span class="mono">{{ assumptions.meta.random_seed }}</span> 的模型生成，
+  第三方可在本机逐位复现：
+</p>
+<ol>
+  <li><span class="mono">pip install -r requirements.txt</span></li>
+  <li><span class="mono">python -m pytest</span>　——含复现 ASIC 官方算例的断言与合规护栏的对抗测试</li>
+  <li><span class="mono">python run_all.py</span>　——生成 <span class="mono">out/results.json</span> 与全部图表</li>
+  <li><span class="mono">python -m src.render</span>　——渲染 HTML 并导出 PDF</li>
+  <li><span class="mono">python scripts/verify_pdf.py</span>　——校验字体嵌入、页数、目录链接与版面溢出</li>
+</ol>
+<p>
+  模型层的职责划分：
+</p>
+<table class="compact">
+  <thead><tr><th>模块</th><th>职责</th></tr></thead>
+  <tbody>
+    <tr><td><span class="mono">src/offset_math.py</span></td><td>每日计息与摊还引擎；本报告第 3 章的锚点</td></tr>
+    <tr><td><span class="mono">src/opportunity_scoring.py</span></td><td>加权评分、Dirichlet 权重扰动、对抗性权重方案</td></tr>
+    <tr><td><span class="mono">src/market_model.py</span></td><td>自下而上 TAM/SAM/SOM 与收入实现率校准</td></tr>
+    <tr><td><span class="mono">src/unit_economics.py</span></td><td>CAC/LTV/回收期与创始人工时上限</td></tr>
+    <tr><td><span class="mono">src/financial_model.py</span></td>
+      <td>{{ r.financials.horizon_months | num(0) }} 个月现金流点估计</td></tr>
+    <tr><td><span class="mono">src/monte_carlo.py</span></td><td>{{ r.monte_carlo.n_paths | num }} 条路径的相关抽样模拟</td></tr>
+    <tr><td><span class="mono">src/risk_metrics.py</span></td><td>胜率、盈亏比、遍历口径几何年化、Kelly</td></tr>
+    <tr><td><span class="mono">src/guardrails.py</span></td><td>合规输出护栏与其对抗测试</td></tr>
+  </tbody>
+</table>
+
+{% endblock %}

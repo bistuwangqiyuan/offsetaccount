@@ -1,0 +1,19 @@
+# Offset Assurance - business opportunity analysis and business plan model
+# Pinned to majors so that `python run_all.py` remains reproducible.
+
+numpy>=2.0,<3.0
+pandas>=2.2,<3.0
+matplotlib>=3.9,<4.0
+PyYAML>=6.0,<7.0
+Jinja2>=3.1,<4.0
+pytest>=8.0,<9.0
+pypdf>=5.0,<6.0
+PyMuPDF>=1.24,<2.0
+
+# Drives Chrome over the DevTools Protocol. Needed because --print-to-pdf prints
+# on a timer and Paged.js paginates asynchronously: printing without an explicit
+# "pagination finished" signal silently produces a truncated PDF.
+websocket-client>=1.8,<2.0
+
+# Instances static font weights from the variable fonts (scripts/make_static_fonts.py).
+fonttools>=4.53,<5.0

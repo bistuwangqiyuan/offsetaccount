@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>{{ doc_title }}</title>
+<link rel="stylesheet" href="../templates/styles.css">
+<script>
+/*
+ * Layout self-measurement.
+ *
+ * Paged.js calls PagedConfig.after once pagination is complete, which is the
+ * only moment at which "does anything overflow its page" is a well-defined
+ * question. The answer is written into the DOM so that Chrome's --dump-dom can
+ * carry it back to Python without taking on a DevTools-protocol dependency.
+ *
+ * Checking geometry here rather than rasterising the PDF afterwards means a
+ * clipped table is caught with the element's tag name and page number attached,
+ * instead of as a visual anomaly someone has to notice.
+ */
+window.PagedConfig = {
+  auto: true,
+  after: function (flow) {
+    try {
+      window.__measure(flow);
+    } catch (err) {
+      var host = document.createElement('div');
+      host.id = 'layout-report';
+      host.style.display = 'none';
+      host.textContent = JSON.stringify({
+        ok: false,
+        error: 'measurement threw: ' + (err && err.message ? err.message : String(err)),
+        stack: (err && err.stack ? String(err.stack) : '').slice(0, 800)
+      });
+      document.body.appendChild(host);
+    }
+  }
+};
+
+window.__measure = function (flow) {
+    var TOLERANCE = 1.5; // sub-pixel rounding in the layout engine
+    var overflows = [];
+    var blanks = [];
+    var pages = document.querySelectorAll('.pagedjs_page');
+
+    pages.forEach(function (page, index) {
+      var area = page.querySelector('.pagedjs_page_content');
+      if (!area) { return; }
+      var box = area.getBoundingClientRect();
+      if (area.textContent.trim() === '' && !area.querySelector('img, svg')) {
+        blanks.push(index + 1);
+      }
+      var offenders = [];
+      area.querySelectorAll('*').forEach(function (el) {
+        // Paged.js finds each page break by laying the remaining content out in
+        // CSS columns and keeping only the first. Its wrapper div therefore stays
+        // several page-widths wide by design, and flagging it would report an
+        // overflow on every page that continues onto the next one.
+        if (el.parentElement === area && el.tagName === 'DIV' && !el.className) { return; }
+        var style = window.getComputedStyle(el);
+        if (style.visibility === 'hidden' || style.display === 'none') { return; }
+        var rect = el.getBoundingClientRect();
+        if (rect.width === 0 && rect.height === 0) { return; }
+        var over = Math.max(rect.right - box.right, box.left - rect.left);
+        if (over > TOLERANCE) { offenders.push({ el: el, over: over }); }
+      });
+
+      // Report only the innermost offender on each branch. A wide table makes
+      // every ancestor overflow too, and a list of eight anonymous wrapper divs
+      // says nothing about which content is actually too wide.
+      offenders.forEach(function (entry) {
+        var hasOffendingChild = offenders.some(function (other) {
+          return other !== entry && entry.el.contains(other.el);
+        });
+        if (hasOffendingChild) { return; }
+        var el = entry.el;
+        overflows.push({
+          page: index + 1,
+          tag: el.tagName.toLowerCase(),
+          id: el.id || null,
+          cls: (el.getAttribute('class') || '').slice(0, 60),
+          parent: el.parentElement
+            ? el.parentElement.tagName.toLowerCase()
+              + '.' + (el.parentElement.getAttribute('class') || '').slice(0, 40)
+            : null,
+          widthPx: Math.round(el.getBoundingClientRect().width),
+          boxWidthPx: Math.round(box.width),
+          text: (el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 80),
+          overflowPx: Math.round(entry.over * 10) / 10
+        });
+      });
+    });
+
+    // Every contents entry must resolve to a real anchor, otherwise the PDF
+    // ships with dead links that nobody clicks until a reader does.
+    var brokenLinks = [];
+    document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+      var id = a.getAttribute('href').slice(1);
+      if (id && !document.getElementById(id)) { brokenLinks.push(id); }
+    });
+
+    // Heading -> page map for the PDF bookmark outline. Chrome does not emit an
+    // outline when printing, and only the paginated DOM knows which page a
+    // heading finally landed on, so the mapping has to be read here and handed
+    // back to Python rather than guessed from the source order.
+    var pageIndex = new Map();
+    pages.forEach(function (page, index) { pageIndex.set(page, index + 1); });
+    var headings = [];
+    document.querySelectorAll('h1[id], h2[id]').forEach(function (el) {
+      var page = pageIndex.get(el.closest('.pagedjs_page'));
+      if (!page) { return; }  // unpaginated source copy, not a rendered heading
+      headings.push({
+        level: el.tagName === 'H1' ? 1 : 2,
+        id: el.id,
+        title: (el.textContent || '').trim().replace(/\s+/g, ' '),
+        page: page
+      });
+    });
+    headings.sort(function (a, b) { return a.page - b.page; });
+
+    var report = {
+      ok: overflows.length === 0 && brokenLinks.length === 0,
+      pages: pages.length,
+      flowTotal: flow && flow.total ? flow.total : null,
+      overflows: overflows.slice(0, 40),
+      overflowCount: overflows.length,
+      blankPages: blanks,
+      brokenLinks: brokenLinks.slice(0, 20),
+      headings: headings
+    };
+
+    var host = document.createElement('div');
+    host.id = 'layout-report';
+    host.style.display = 'none';
+    host.textContent = JSON.stringify(report);
+    document.body.appendChild(host);
+    // Freezing the paginated DOM is only safe once this attribute is present,
+    // so it doubles as the completion sentinel for the print stage.
+    document.documentElement.setAttribute('data-pagination', 'complete');
+};
+</script>
+<script src="../assets/js/paged.polyfill.js"></script>
+</head>
+<body>
+<span class="doc-title-string">{{ doc_title }}</span>
+
+{% block cover %}{% endblock %}
+{% block frontmatter %}{% endblock %}
+{% block content %}{% endblock %}
+</body>
+</html>

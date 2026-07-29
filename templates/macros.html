@@ -1,0 +1,119 @@
+{#
+  Reusable components.
+
+  Every macro that renders a number takes it from the caller's context rather
+  than embedding one, so that a component cannot become a second, divergent
+  source of truth for a figure.
+#}
+
+{# ---------- Navigation ---------- #}
+{% macro toc(nav) -%}
+<nav class="toc" id="toc">
+  <h1 id="contents">目录</h1>
+  <ol>
+    {% for ch in nav %}
+    <li>
+      <span class="toc-num">{{ ch.num }}</span>
+      <a class="toc-link" href="#{{ ch.id }}">{{ ch.title }}</a>
+    </li>
+      {% for s in ch.subs %}
+    <li class="toc-sub">
+      <span class="toc-num">{{ ch.num }}.{{ loop.index }}</span>
+      <a class="toc-link" href="#{{ s.id }}">{{ s.title }}</a>
+    </li>
+      {% endfor %}
+    {% endfor %}
+  </ol>
+</nav>
+{%- endmacro %}
+
+{# Chapter opener. The standfirst states the chapter's claim, so a reader who
+   reads only the openers still gets the argument rather than a table of
+   contents in prose form. #}
+{% macro chapter(nav, cid) -%}
+{% for ch in nav %}{% if ch.id == cid %}
+<section class="section-head">
+  <span class="section-num">第 {{ ch.num }} 章</span>
+  <h1 id="{{ ch.id }}">{{ ch.title }}</h1>
+  <p class="section-standfirst">{{ ch.standfirst }}</p>
+</section>
+{% endif %}{% endfor %}
+{%- endmacro %}
+
+{# Sub-heading looked up from the same nav structure the contents page uses, so
+   the two cannot disagree. #}
+{% macro h2(nav, sid) -%}
+{% for ch in nav %}{% for s in ch.subs %}{% if s.id == sid %}
+<h2 id="{{ s.id }}">{{ s.title }}</h2>
+{% endif %}{% endfor %}{% endfor %}
+{%- endmacro %}
+
+{# ---------- Metrics ---------- #}
+{% macro metric(label, value, unit="", sub="", tone="") -%}
+<div class="metric">
+  <div class="metric-label">{{ label }}</div>
+  <div class="metric-value {{ tone }}">{{ value }}{% if unit %}<span class="metric-unit">{{ unit }}</span>{% endif %}</div>
+  {% if sub %}<div class="metric-sub">{{ sub }}</div>{% endif %}
+</div>
+{%- endmacro %}
+
+{# ---------- Figures ---------- #}
+{% macro figure(counters, figures, key, caption, source="模型输出，由 python run_all.py 生成") -%}
+<figure id="fig-{{ key }}">
+  <img src="../out/figures/{{ figures[key] }}" alt="{{ caption }}">
+  <figcaption class="caption">图 {{ counters.fig(key) }}　{{ caption }}<br>{{ source }}</figcaption>
+</figure>
+{%- endmacro %}
+
+{% macro table_caption(counters, key, caption) -%}
+<p class="caption" id="tbl-{{ key }}">表 {{ counters.tbl(key) }}　{{ caption }}</p>
+{%- endmacro %}
+
+{# ---------- Callouts ---------- #}
+{% macro note(title="") -%}
+<div class="note">{% if title %}<h4>{{ title }}</h4>{% endif %}{{ caller() }}</div>
+{%- endmacro %}
+
+{% macro warn(title="") -%}
+<div class="warn">{% if title %}<h4>{{ title }}</h4>{% endif %}{{ caller() }}</div>
+{%- endmacro %}
+
+{% macro danger(title="") -%}
+<div class="danger">{% if title %}<h4>{{ title }}</h4>{% endif %}{{ caller() }}</div>
+{%- endmacro %}
+
+{% macro ok(title="") -%}
+<div class="ok">{% if title %}<h4>{{ title }}</h4>{% endif %}{{ caller() }}</div>
+{%- endmacro %}
+
+{% macro card(title="") -%}
+<div class="card">{% if title %}<h4>{{ title }}</h4>{% endif %}{{ caller() }}</div>
+{%- endmacro %}
+
+{# ---------- Evidence grading ---------- #}
+{% macro tier_tag(tier) -%}
+{% if tier == "primary" %}<span class="label-tag tag-primary">一手</span>
+{% elif tier == "secondary" %}<span class="label-tag">二手</span>
+{% else %}<span class="label-tag tag-warn">估算</span>
+{% endif %}
+{%- endmacro %}
+
+{% macro evidence_tag(level) -%}
+{% if level == "high" %}<span class="label-tag tag-ok">强证据</span>
+{% elif level == "medium" %}<span class="label-tag tag-primary">中等证据</span>
+{% elif level == "low" %}<span class="label-tag tag-warn">弱证据</span>
+{% else %}<span class="label-tag tag-judgement">判断</span>
+{% endif %}
+{%- endmacro %}
+
+{# Assumption row: value, basis, and evidence level always travel together.
+   Presenting an assumption without its evidence level is how a judgement call
+   gets read as a measurement. #}
+{% macro assumption_row(label, a, formatted) -%}
+<tr>
+  <td>{{ label }}</td>
+  <td class="num">{{ formatted }}</td>
+  <td>{{ evidence_tag(a.evidence) }}</td>
+  <td>{{ a.basis }}</td>
+</tr>
+{%- endmacro %}

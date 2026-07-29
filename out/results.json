@@ -1,0 +1,3515 @@
+{
+  "generated_on": "2026-07-30",
+  "sources": {
+    "meta": {
+      "compiled_on": "2026-07-30",
+      "base_currency": "AUD",
+      "fx_note_zh": "本文档以澳元（AUD）为基准货币，因为全部一手市场数据均由澳大利亚监管机构与统计机构以澳元发布。 换算为其他货币会引入汇率噪音并降低可核验性，故正文保留澳元原值，仅在必要处附注换算。",
+      "methodology_zh": "事实分为三级：primary（监管机构、立法、统计机构或厂商自有公开页面）、 secondary（权威媒体或行业协会报告）、estimate（第三方估算）。 estimate 级别的数字在正文中一律显式标注为估算，且不作为结论的唯一支撑。 凡查不到权威来源的数字，在 gaps 段落中如实列出，不以推测充数。"
+    },
+    "facts": [
+      {
+        "id": "asic_rep837_publication",
+        "label_zh": "ASIC REP 837《Offsets, out of mind》发布日期",
+        "value": "2026-07-29",
+        "unit": "date",
+        "source": "ASIC, REP 837 'Offsets, out of mind: Banks fall short on mortgage offset account promises'",
+        "url": "https://download.asic.gov.au/media/piwpapu5/rep837-published-29-july-2026.pdf",
+        "accessed": "2026-07-29",
+        "tier": "primary",
+        "confidence": "high",
+        "note_zh": "与 need.txt 中记录的趋势时间戳「2026年7月29日 09:06」为同日同晨， 是关键词尖峰的直接成因。"
+      },
+      {
+        "id": "asic_media_release",
+        "label_zh": "ASIC 配套媒体稿编号",
+        "value": "26-173MR",
+        "unit": "identifier",
+        "source": "ASIC media release 26-173MR, 'Hidden mortgage offset failures costing Australians millions in lost interest savings'",
+        "url": "https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-173mr-hidden-mortgage-offset-failures-costing-australians-millions-in-lost-interest-savings/",
+        "accessed": "2026-07-29",
+        "tier": "primary",
+        "confidence": "high"
+      },
+      {
+        "id": "offset_balances_total",
+        "label_zh": "澳大利亚抵消账户余额总额",
+        "value": 349100000000,
+        "unit": "AUD",
+        "as_at": "2026-03-31",
+        "source": "ASIC REP 837, p.6",
+        "url": "https://download.asic.gov.au/media/piwpapu5/rep837-published-29-july-2026.pdf",
+        "accessed": "2026-07-29",
+        "tier": "primary",
+        "confidence": "high"
+      },
+      {
+        "id": "offset_balances_growth_2y",
+        "label_zh": "抵消账户余额两年增幅",
+        "value": 0.28,
+        "unit": "ratio",
+        "as_at": "2026-03-31",
+        "source": "ASIC REP 837, p.6",
+        "url": "https://download.asic.gov.au/media/piwpapu5/rep837-published-29-july-2026.pdf",
+        "accessed": "2026-07-29",
+        "tier": "primary",
+        "confidence": "high"
+      },
+      {
+        "id": "offset_share_of_total_loans_2026",
+        "label_zh": "抵消账户余额占贷款总额比例",
+        "value": 0.14,
+        "unit": "ratio",
+        "as_at": "2026-03-31",
+        "source": "ASIC REP 837, p.6",
+        "url": "https://download.asic.gov.au/media/piwpapu5/rep837-published-29-july-2026.pdf",
+        "accessed": "2026-07-29",
+        "tier": "primary",
+        "confidence": "high"
+      },
+      {
+        "id": "offset_share_of_total_loans_2024",
+        "label_zh": "抵消账户余额占贷款总额比例（两年前）",
+        "value": 0.12,
+        "unit": "ratio",
+        "as_at": "2024-03-31",
+        "source": "ASIC REP 837, p.6",
+        "url": "https://download.asic.gov.au/media/piwpapu5/rep837-published-29-july-2026.pdf",
+        "accessed": "2026-07-29",
+        "tier": "primary",
+        "confidence": "high"
+      },
+      {
+        "id": "au_home_loan_market_size",
+        "label_zh": "澳大利亚房贷市场规模",
+        "value": 2500000000000,
+        "unit": "AUD",
+        "source": "ASIC media release 26-173MR",
+        "url": "https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-173mr-hidden-mortgage-offset-failures-costing-australians-millions-in-lost-interest-savings/",
+        "accessed": "2026-07-29",
+        "tier": "primary",
+        "confidence": "high"
+      },
+      {
+        "id": "compensation_paid",
+        "label_zh": "银行已支付的抵消账户失败赔偿金",
+        "value": 55000000,
+        "unit": "AUD",
+        "period": "2023-09-01 to 2025-08-31",
+        "source": "ASIC REP 837, Executive summary (compensation amount as at 2026-05-31)",
+        "url": "https://download.asic.gov.au/media/piwpapu5/rep837-published-29-july-2026.pdf",
+        "accessed": "2026-07-29",
+        "tier": "primary",
+        "confidence": "high",
+        "note_zh": "原文为「over $55 million」，属下限值；ASIC 明确预期该金额将继续上升。"
+      },
+      {
+        "id": "banks_reviewed",
+        "label_zh": "受审查银行数量",
+        "value": 8,
+        "unit": "count",
+        "source": "ASIC REP 837, Appendix 2",
+        "url": "https://download.asic.gov.au/media/piwpapu5/rep837-published-29-july-2026.pdf",
+        "accessed": "2026-07-29",
+        "tier": "primary",
+        "confidence": "high",
+        "detail": [
+          "AMP Bank",
+          "ANZ",
+          "Commonwealth Bank",
+          "Credit Union Australia",
+          "HSBC Australia",
+          "ING Australia",
+          "Macquarie",
+          "Westpac"
+        ]
+      },
+      {
+        "id": "banks_reviewed_market_share",
+        "label_zh": "受审查银行合计市场份额",
+        "value": 0.7,
+        "unit": "ratio",
+        "source": "ASIC REP 837, Appendix 2 (\"more than 70%\")",
+        "url": "https://download.asic.gov.au/media/piwpapu5/rep837-published-29-july-2026.pdf",
+        "accessed": "2026-07-29",
+        "tier": "primary",
+        "confidence": "high"
+      },
+      {
+        "id": "loans_reviewed",
+        "label_zh": "ASIC 抽查的贷款笔数",
+        "value": 204000,
+        "unit": "count",
+        "period": "settled 2025-03-01 to 2025-08-31",
+        "source": "ASIC REP 837, Key findings",
+        "url": "https://download.asic.gov.au/media/piwpapu5/rep837-published-29-july-2026.pdf",
+        "accessed": "2026-07-29",
+        "tier": "primary",
+        "confidence": "high"
+      },
+      {
+        "id": "failure_opened_not_linked",
+        "label_zh": "失败类型占比 - 已开户但未关联",
+        "value": 0.55,
+        "unit": "ratio",
+        "source": "ASIC REP 837, 'Types of offset account failures identified by banks'",
+        "url": "https://download.asic.gov.au/media/piwpapu5/rep837-published-29-july-2026.pdf",
+        "accessed": "2026-07-29",
+        "tier": "primary",
+        "confidence": "high"
+      },
+      {
+        "id": "failure_not_opened",
+        "label_zh": "失败类型占比 - 根本未开户",
+        "value": 0.22,
+        "unit": "ratio",
+        "source": "ASIC REP 837",
+        "url": "https://download.asic.gov.au/media/piwpapu5/rep837-published-29-july-2026.pdf",
+        "accessed": "2026-07-29",
+        "tier": "primary",
+        "confidence": "high"
+      },
+      {
+        "id": "failure_linked_late",
+        "label_zh": "失败类型占比 - 关联超出承诺时限",
+        "value": 0.14,
+        "unit": "ratio",
+        "source": "ASIC REP 837",
+        "url": "https://download.asic.gov.au/media/piwpapu5/rep837-published-29-july-2026.pdf",
+        "accessed": "2026-07-29",
+        "tier": "primary",
+        "confidence": "high"
+      },
+      {
+        "id": "failure_other",
+        "label_zh": "失败类型占比 - 其他",
+        "value": 0.09,
+        "unit": "ratio",
+        "source": "ASIC REP 837",
+        "url": "https://download.asic.gov.au/media/piwpapu5/rep837-published-29-july-2026.pdf",
+        "accessed": "2026-07-29",
+        "tier": "primary",
+        "confidence": "high"
+      },
+      {
+        "id": "manual_error_share",
+        "label_zh": "由人工操作错误导致的失败占比",
+        "value": 0.86,
+        "unit": "ratio",
+        "source": "ASIC REP 837, Finding 2",
+        "url": "https://download.asic.gov.au/media/piwpapu5/rep837-published-29-july-2026.pdf",
+        "accessed": "2026-07-29",
+        "tier": "primary",
+        "confidence": "high",
+        "note_zh": "这是本项目最重要的结构性事实：失败源于人工流程，而非利息算法。 因此可自动化的价值点在「流程异常检测」，而不在「重算利息」。"
+      },
+      {
+        "id": "undetected_before_asic",
+        "label_zh": "ASIC 索要数据前银行未自行发现的失败占比",
+        "value": 0.77,
+        "unit": "ratio",
+        "source": "ASIC REP 837, Finding 2 (ASIC notes one bank accounted for most of these)",
+        "url": "https://download.asic.gov.au/media/piwpapu5/rep837-published-29-july-2026.pdf",
+        "accessed": "2026-07-29",
+        "tier": "primary",
+        "confidence": "high"
+      },
+      {
+        "id": "banks_with_remediation_programs",
+        "label_zh": "正在或已开展补救计划的银行数",
+        "value": 5,
+        "unit": "count",
+        "source": "ASIC REP 837, Executive summary",
+        "url": "https://download.asic.gov.au/media/piwpapu5/rep837-published-29-july-2026.pdf",
+        "accessed": "2026-07-29",
+        "tier": "primary",
+        "confidence": "high"
+      },
+      {
+        "id": "banks_not_showing_interest_saved",
+        "label_zh": "App 中不显示「已节省利息」的银行比例",
+        "value": 0.5,
+        "unit": "ratio",
+        "source": "ASIC REP 837, Finding 4 (\"half of the banks did not show how much interest the offset account had saved\")",
+        "url": "https://download.asic.gov.au/media/piwpapu5/rep837-published-29-july-2026.pdf",
+        "accessed": "2026-07-29",
+        "tier": "primary",
+        "confidence": "high"
+      },
+      {
+        "id": "banks_proactively_notifying",
+        "label_zh": "主动通过 App 告知客户抵消未关联的银行数",
+        "value": 2,
+        "unit": "count",
+        "source": "ASIC REP 837, Finding 4",
+        "url": "https://download.asic.gov.au/media/piwpapu5/rep837-published-29-july-2026.pdf",
+        "accessed": "2026-07-29",
+        "tier": "primary",
+        "confidence": "high"
+      },
+      {
+        "id": "notified_customers_who_acted",
+        "label_zh": "被银行告知未关联后采取行动的客户比例",
+        "value": 0.15,
+        "unit": "ratio",
+        "source": "ASIC REP 837, Finding 3 case study",
+        "url": "https://download.asic.gov.au/media/piwpapu5/rep837-published-29-july-2026.pdf",
+        "accessed": "2026-07-29",
+        "tier": "primary",
+        "confidence": "high",
+        "note_zh": "即使被银行直接告知，仍有 85% 的客户未采取行动。这既说明痛点的隐性， 也说明消费者端的行动转化率极低——对任何消费者付费模式都是负面证据。"
+      },
+      {
+        "id": "harm_case_17000",
+        "label_zh": "个案 - 因经纪人未被告知需重新关联导致客户多付利息",
+        "value": 17000,
+        "unit": "AUD",
+        "source": "ASIC REP 837, Finding 4 case study (two customers, \"more than $17,000\")",
+        "url": "https://download.asic.gov.au/media/piwpapu5/rep837-published-29-july-2026.pdf",
+        "accessed": "2026-07-29",
+        "tier": "primary",
+        "confidence": "high",
+        "note_zh": "此个案直接指向经纪人渠道：银行结算团队未通知客户的经纪人抵消需重新关联。 这是 B2B 面向经纪人产品的最强单一论据。"
+      },
+      {
+        "id": "harm_case_3500_one_month",
+        "label_zh": "个案 - 一个月内多付利息",
+        "value": 3500,
+        "unit": "AUD",
+        "source": "ASIC REP 837, 'Why offset accounts matter' case study",
+        "url": "https://download.asic.gov.au/media/piwpapu5/rep837-published-29-july-2026.pdf",
+        "accessed": "2026-07-29",
+        "tier": "primary",
+        "confidence": "high"
+      },
+      {
+        "id": "asic_did_not_assess_interest_calculation",
+        "label_zh": "ASIC 明确未评估银行如何计算利息",
+        "value": true,
+        "unit": "boolean",
+        "source": "ASIC REP 837, Appendix 2 (\"The review did not assess how banks calculated interest\")",
+        "url": "https://download.asic.gov.au/media/piwpapu5/rep837-published-29-july-2026.pdf",
+        "accessed": "2026-07-29",
+        "tier": "primary",
+        "confidence": "high",
+        "note_zh": "双刃剑。一方面这是监管留下的空白；另一方面，拥有强制取证权的监管机构 面对八家银行都选择不做这件事，说明从外部用消费者自填数据去做， 技术上不具备可靠性。此事实在报告中同时用于支持与反驳。"
+      },
+      {
+        "id": "asic_tells_customers_to_self_check",
+        "label_zh": "ASIC 建议消费者自行定期核查三项",
+        "value": 3,
+        "unit": "count",
+        "detail": [
+          "已开户",
+          "关联到正确的房贷",
+          "确实在节省利息"
+        ],
+        "source": "ASIC REP 837, 'What customers can do'",
+        "url": "https://download.asic.gov.au/media/piwpapu5/rep837-published-29-july-2026.pdf",
+        "accessed": "2026-07-29",
+        "tier": "primary",
+        "confidence": "high"
+      },
+      {
+        "id": "asic_tells_banks_to_build_dashboard",
+        "label_zh": "ASIC 要求银行通过数字渠道提供抵消账户的按需可见性",
+        "value": true,
+        "unit": "boolean",
+        "source": "ASIC REP 837, Table 1 and Finding 4 'Better practice' example (in-app offset dashboard with banner notifications)",
+        "url": "https://download.asic.gov.au/media/piwpapu5/rep837-published-29-july-2026.pdf",
+        "accessed": "2026-07-29",
+        "tier": "primary",
+        "confidence": "high",
+        "note_zh": "对本项目最不利的单一事实：消费者端产品的核心功能， 已成为八家占七成市场份额的银行的监管整改承诺项。"
+      },
+      {
+        "id": "asic_worked_example_year1",
+        "label_zh": "ASIC 官方算例 - 漏关联一年多付利息",
+        "value": 3000,
+        "unit": "AUD",
+        "source": "ASIC REP 837, Appendix 1 (\"over $3,000\"; $750k loan, 30y, $50k avg offset, 6.25%)",
+        "url": "https://download.asic.gov.au/media/piwpapu5/rep837-published-29-july-2026.pdf",
+        "accessed": "2026-07-29",
+        "tier": "primary",
+        "confidence": "high"
+      },
+      {
+        "id": "asic_worked_example_lifetime",
+        "label_zh": "ASIC 官方算例 - 全期损失的利息节省",
+        "value": 230000,
+        "unit": "AUD",
+        "source": "ASIC REP 837, Appendix 1 (\"nearly $230,000\")",
+        "url": "https://download.asic.gov.au/media/piwpapu5/rep837-published-29-july-2026.pdf",
+        "accessed": "2026-07-29",
+        "tier": "primary",
+        "confidence": "high"
+      },
+      {
+        "id": "asic_worked_example_extra_years",
+        "label_zh": "ASIC 官方算例 - 多还年数",
+        "value": 4,
+        "unit": "years",
+        "source": "ASIC REP 837, Appendix 1",
+        "url": "https://download.asic.gov.au/media/piwpapu5/rep837-published-29-july-2026.pdf",
+        "accessed": "2026-07-29",
+        "tier": "primary",
+        "confidence": "high"
+      },
+      {
+        "id": "generic_calculators_instrument",
+        "label_zh": "ASIC 通用金融计算器豁免工具编号",
+        "value": "ASIC Corporations (Generic Calculators) Instrument 2026/41",
+        "unit": "identifier",
+        "in_force_from": "2026-03-18",
+        "sunsets": "2031-04-01",
+        "source": "Federal Register of Legislation F2026L00271; ASIC news item",
+        "url": "https://www.legislation.gov.au/Details/F2026L00271",
+        "secondary_url": "https://www.asic.gov.au/about-asic/news-centre/news-items/asic-updates-relief-instrument-for-generic-financial-calculators/",
+        "accessed": "2026-07-29",
+        "tier": "primary",
+        "confidence": "high",
+        "note_zh": "替代已日落的 Instrument 2016/207，延续豁免至 2031-04-01。"
+      },
+      {
+        "id": "generic_calculator_no_product_promotion",
+        "label_zh": "豁免条件 - 计算器不得广告或推广特定金融产品",
+        "value": true,
+        "unit": "boolean",
+        "source": "ASIC Instrument 2026/41 conditions; ASIC news item; Explanatory Statement",
+        "url": "https://www.legislation.gov.au/F2026L00271/asmade/2026-03-18/es/original/pdf",
+        "accessed": "2026-07-29",
+        "tier": "primary",
+        "confidence": "high",
+        "note_zh": "结构性冲突：产生流量的计算器资产，正是依据豁免条件而不能挂联盟链接 或贷方推荐的那个资产。这使「计算器引流 + 联盟/导流变现」在同一页面上 法律上不相容。"
+      },
+      {
+        "id": "generic_calculator_record_keeping",
+        "label_zh": "豁免条件 - 计算器副本须保存年限",
+        "value": 7,
+        "unit": "years",
+        "source": "ASIC Instrument 2026/41, Explanatory Statement para 20(g)",
+        "url": "https://www.legislation.gov.au/F2026L00271/asmade/2026-03-18/es/original/pdf",
+        "accessed": "2026-07-29",
+        "tier": "primary",
+        "confidence": "high"
+      },
+      {
+        "id": "generic_calculator_breach_window",
+        "label_zh": "豁免条件 - 知悉违反后未通知 ASIC 即失效的天数",
+        "value": 30,
+        "unit": "days",
+        "source": "ASIC Instrument 2026/41, s7(2)",
+        "url": "https://www.legislation.gov.au/F2026L00271/asmade/2026-03-18/text/original/epub/OEBPS/document_1/document_1.html",
+        "accessed": "2026-07-29",
+        "tier": "primary",
+        "confidence": "high"
+      },
+      {
+        "id": "rg167_generic_calculators",
+        "label_zh": "配套监管指引",
+        "value": "RG 167.62-167.67",
+        "unit": "identifier",
+        "source": "ASIC Regulatory Guide RG 167 'AFS licensing: Discretionary powers'",
+        "url": "https://download.asic.gov.au/media/jkolrmbq/rg167-published-05-july-2022-20260402.pdf",
+        "accessed": "2026-07-29",
+        "tier": "primary",
+        "confidence": "high"
+      },
+      {
+        "id": "nccp_s8_credit_assistance",
+        "label_zh": "NCCP 法第 8 条 - 信贷协助的定义",
+        "value": "NCCP Act 2009 s8",
+        "unit": "identifier",
+        "source": "National Consumer Credit Protection Act 2009 (Cth) s8, via AustLII",
+        "url": "https://www6.austlii.edu.au/cgi-bin/viewdoc/au/legis/cth/consol_act/nccpa2009377/s8.html",
+        "accessed": "2026-07-30",
+        "tier": "primary",
+        "confidence": "high",
+        "note_zh": "建议消费者申请某一特定信贷合同、或建议其「留在」某一特定信贷合同， 均构成信贷协助，需持有澳大利亚信贷牌照（ACL）。 「你的抵消没生效，这里有位经纪人可以帮你再融资」即落入此定义。"
+      },
+      {
+        "id": "money_com_au_licences",
+        "label_zh": "唯一进入首页的非银行站点所持牌照",
+        "value": "ACL 528698 + CAR 001318745",
+        "unit": "identifier",
+        "source": "money.com.au About page",
+        "url": "https://www.money.com.au/about",
+        "accessed": "2026-07-30",
+        "tier": "primary",
+        "confidence": "high",
+        "note_zh": "这是该垂类 E-E-A-T 门槛的商业结构化表达：持信贷牌照、 作为 AFSL 持有人的法人授权代表、公布实体地址、公开创始人姓名。"
+      },
+      {
+        "id": "google_ads_financial_verification_au",
+        "label_zh": "Google Ads 澳大利亚金融服务广告验证要求生效日",
+        "value": "2022-08-30",
+        "unit": "date",
+        "source": "Google Ads policy: financial services verification (Australia)",
+        "url": "https://support.google.com/adspolicy/answer/15332527",
+        "accessed": "2026-07-30",
+        "tier": "primary",
+        "confidence": "high",
+        "note_zh": "政策同时覆盖「并不推广金融服务、但投放给看似在寻找金融服务的用户」的广告主。 须经第三方 G2RS 验证，或被认定为「豁免金融服务广告主」并取得代码。 另须公示实体营业地址与全部费用。对单人匿名运营是实质障碍。"
+      },
+      {
+        "id": "google_scaled_content_abuse",
+        "label_zh": "Google 搜索垃圾政策 - 规模化内容滥用",
+        "value": "scaled content abuse + doorway abuse + thin affiliation",
+        "unit": "identifier",
+        "source": "Google Search Essentials, Spam policies",
+        "url": "https://developers.google.com/search/docs/essentials/spam-policies",
+        "accessed": "2026-07-30",
+        "tier": "primary",
+        "confidence": "high",
+        "note_zh": "按 Google 自身定义，「为 [银行]×[贷款类型]×[州] 批量生成抵消计算器页面」 同时构成规模化内容滥用与门户页滥用。这不是灰色地带。"
+      },
+      {
+        "id": "google_quality_rater_guidelines",
+        "label_zh": "Google 搜索质量评估指南版本",
+        "value": "2025-09-11",
+        "unit": "date",
+        "source": "Google General Guidelines (Search Quality Rater Guidelines), 182 pages",
+        "url": "https://guidelines.raterhub.com/searchqualityevaluatorguidelines.pdf",
+        "accessed": "2026-07-30",
+        "tier": "primary",
+        "confidence": "high",
+        "note_zh": "YMYL（Your Money or Your Life）明确覆盖金融；E-E-A-T 中 Trust 为最重要维度。 「未经人工审校的规模化生产内容」被评为最低质量。 匿名、无牌照、无署名专家的单人金融站点，正是该评分体系下的最低质量范例。"
+      },
+      {
+        "id": "broker_count_total",
+        "label_zh": "澳大利亚房贷经纪人总数",
+        "value": 22265,
+        "unit": "count",
+        "as_at": "2024-09-30",
+        "source": "MFAA Industry Intelligence Service Report, 19th edition",
+        "url": "https://www.mfaa.com.au/wp-content/uploads/2025/06/J001366_MFAA_IIS19_Document_FA2.pdf",
+        "accessed": "2026-07-30",
+        "tier": "primary",
+        "confidence": "high",
+        "note_zh": "创历史新高，同比增长约 12%。"
+      },
+      {
+        "id": "broker_inactive_share",
+        "label_zh": "未在统计期内撰写贷款的经纪人比例",
+        "value": 0.15,
+        "unit": "ratio",
+        "source": "MFAA IIS 19",
+        "url": "https://www.mfaa.com.au/wp-content/uploads/2025/06/J001366_MFAA_IIS19_Document_FA2.pdf",
+        "accessed": "2026-07-30",
+        "tier": "primary",
+        "confidence": "medium"
+      },
+      {
+        "id": "broker_sole_operator_share",
+        "label_zh": "单人执业经纪人比例",
+        "value": 0.42,
+        "unit": "ratio",
+        "source": "MFAA IIS 19",
+        "url": "https://www.mfaa.com.au/wp-content/uploads/2025/06/J001366_MFAA_IIS19_Document_FA2.pdf",
+        "accessed": "2026-07-30",
+        "tier": "primary",
+        "confidence": "medium",
+        "note_zh": "决定了客户画像为 SMB/个体户，对应较高的流失率基准。"
+      },
+      {
+        "id": "broker_businesses",
+        "label_zh": "房贷经纪业务实体数",
+        "value": 11521,
+        "unit": "count",
+        "source": "IBISWorld, Mortgage Brokers in Australia",
+        "url": "https://www.ibisworld.com/australia/industry/mortgage-brokers/1821/",
+        "accessed": "2026-07-30",
+        "tier": "secondary",
+        "confidence": "medium"
+      },
+      {
+        "id": "broker_share_of_lending",
+        "label_zh": "经纪人渠道占住宅贷款的份额",
+        "value": 0.81,
+        "unit": "ratio",
+        "as_at": "2026-06-30",
+        "source": "MFAA, 'That's a wrap: Built on trust, ready for tomorrow'",
+        "url": "https://www.mfaa.com.au/news/thats-a-wrap-built-on-trust-ready-for-tomorrow",
+        "accessed": "2026-07-30",
+        "tier": "primary",
+        "confidence": "high",
+        "note_zh": "创纪录水平。经纪人是澳洲房贷的实际分销主渠道。"
+      },
+      {
+        "id": "quickli_price_solo",
+        "label_zh": "Quickli 单人版订阅价（不含 GST）",
+        "value": 59,
+        "unit": "AUD/user/month",
+        "effective": "2025-10-27",
+        "source": "Quickli pricing and price-increase notice",
+        "url": "https://quickli.com.au/pricing",
+        "secondary_url": "https://support.quickli.com.au/en/articles/12330707-quickli-price-increase",
+        "accessed": "2026-07-30",
+        "tier": "primary",
+        "confidence": "high",
+        "note_zh": "全澳采用率最高的第三方经纪人工具的定价。 这是单一用途经纪人工具的现实价格天花板参照。"
+      },
+      {
+        "id": "quickli_price_multiuser",
+        "label_zh": "Quickli 多用户版订阅价（不含 GST）",
+        "value": 49,
+        "unit": "AUD/user/month",
+        "source": "Quickli pricing",
+        "url": "https://quickli.com.au/pricing",
+        "accessed": "2026-07-30",
+        "tier": "primary",
+        "confidence": "high"
+      },
+      {
+        "id": "quickli_arr",
+        "label_zh": "Quickli 年度经常性收入",
+        "value": 5000000,
+        "unit": "AUD",
+        "source": "Practical Founders, 'Build it and they will come actually worked'",
+        "url": "https://practicalfounders.com/articles/build-it-and-they-will-come-actually-worked/",
+        "accessed": "2026-07-30",
+        "tier": "secondary",
+        "confidence": "medium",
+        "note_zh": "约 3 年达成，零外部融资，无主动市场与销售投入，逾 50% 市场份额，40 名员工。 创始人本人曾是悉尼房贷经纪人——这是「为何奏效」的机制，不是巧合。 这是本类别的最好结果，也是本项目量级的上限参照。"
+      },
+      {
+        "id": "quickli_brokers",
+        "label_zh": "Quickli 覆盖经纪人数",
+        "value": 14000,
+        "unit": "count",
+        "source": "Quickli website",
+        "url": "https://quickli.com.au/",
+        "accessed": "2026-07-30",
+        "tier": "primary",
+        "confidence": "medium"
+      },
+      {
+        "id": "brokerengine_price",
+        "label_zh": "BrokerEngine 订阅价（含 GST）",
+        "value": 163.9,
+        "unit": "AUD/broker/month",
+        "source": "BrokerEngine pricing",
+        "url": "https://brokerengine.com.au/pricing/",
+        "accessed": "2026-07-30",
+        "tier": "primary",
+        "confidence": "high"
+      },
+      {
+        "id": "salestrekker_price_premium",
+        "label_zh": "Salestrekker 2.0 高级经纪人版（不含 GST）",
+        "value": 249.99,
+        "unit": "AUD/user/month",
+        "source": "Salestrekker pricing",
+        "url": "https://salestrekker.com/prices",
+        "accessed": "2026-07-30",
+        "tier": "primary",
+        "confidence": "high"
+      },
+      {
+        "id": "sherlok_funding",
+        "label_zh": "Sherlok 累计融资额",
+        "value": 4900000,
+        "unit": "USD",
+        "source": "SmartCompany / StartupSmart coverage of the US$3.4M venture round (June 2023)",
+        "url": "https://www.smartcompany.com.au/startupsmart/sherlok-lands-3-4-million-automatic-ai-mortgage-refinancing-platform/",
+        "accessed": "2026-07-30",
+        "tier": "secondary",
+        "confidence": "medium"
+      },
+      {
+        "id": "sherlok_paused_onboarding",
+        "label_zh": "Sherlok 已暂停新客户导入",
+        "value": true,
+        "unit": "boolean",
+        "source": "Sherlok homepage",
+        "url": "https://sherlok.com.au/",
+        "accessed": "2026-07-30",
+        "tier": "primary",
+        "confidence": "high",
+        "note_zh": "最接近本项目形态的「监控客户贷款」单一用途工具， 在拿到风险投资与 AFG 渠道后仍暂停新客户导入。这是重要的负面信号。"
+      },
+      {
+        "id": "momentum_solus_ctr",
+        "label_zh": "Broker Daily 独立邮件（solus eDM）平均点击率",
+        "value": 0.0063,
+        "unit": "ratio",
+        "source": "Momentum Media advertising, Broker Daily Solus eDM",
+        "url": "https://advertising.momentummedia.com.au/brands/broker-daily/",
+        "accessed": "2026-07-30",
+        "tier": "primary",
+        "confidence": "high",
+        "note_zh": "触达 30,500+ 经纪人邮箱，按 0.63% 点击率约 190 次点击。 付费媒介在该渠道的单次点击成本极高，对零预算方案不可行。"
+      },
+      {
+        "id": "momentum_broker_reach",
+        "label_zh": "Momentum Media 经纪人邮件触达规模",
+        "value": 30500,
+        "unit": "count",
+        "source": "Momentum Media advertising",
+        "url": "https://advertising.momentummedia.com.au/brands/broker-daily/discover",
+        "accessed": "2026-07-30",
+        "tier": "primary",
+        "confidence": "high"
+      },
+      {
+        "id": "home_money_manager_since",
+        "label_zh": "既有「房贷审计软件」上市年份",
+        "value": 2004,
+        "unit": "year",
+        "source": "Home Money Manager / Home Loan Manager Pro",
+        "url": "https://www.homemoneymanager.com/",
+        "accessed": "2026-07-30",
+        "tier": "primary",
+        "confidence": "high",
+        "note_zh": "功能矩阵自述包含「Check you are receiving the full benefit from your offset account」「Interest Error Checker」「Refund Calculator」—— 即本项目设想的差异化功能，已存在 22 年。"
+      },
+      {
+        "id": "home_money_manager_price",
+        "label_zh": "既有房贷审计软件永久授权价",
+        "value": 497,
+        "unit": "AUD",
+        "source": "Home Money Manager store page",
+        "url": "https://www.homemoneymanager.com.au/store-mortgage-software.php",
+        "accessed": "2026-07-30",
+        "tier": "primary",
+        "confidence": "high",
+        "note_zh": "关键否定证据：在澳洲史上最大规模的抵消账户失败新闻事件中， 该产品未出现在任何相关搜索结果首页，亦未获得任何可见的声量。 这是市场给出的答案。"
+      },
+      {
+        "id": "existing_ai_offset_calculators",
+        "label_zh": "已上线但未获得排名的独立抵消计算器数量",
+        "value": 3,
+        "unit": "count",
+        "detail": [
+          "money-snap.com",
+          "calk-au.com",
+          "nodebases.com"
+        ],
+        "source": "Live google.com.au SERP inspection, 2026-07-30",
+        "url": "https://money-snap.com/au/home-loan-offset-calculator/",
+        "accessed": "2026-07-30",
+        "tier": "primary",
+        "confidence": "high",
+        "note_zh": "三个技术完备、引用 MoneySmart、具备完整摊还模型的独立计算器均已上线， 在「offset account calculator」查询下无一进入首页。 这不是关于「AI 生成的计算器能否获得排名」的假设， 而是一个已由三位他人各自完成、结果为否的实验。"
+      },
+      {
+        "id": "serp_offset_calculator_composition",
+        "label_zh": "「offset account calculator」首页十条结果构成",
+        "value": "8 regulated financial institutions + 1 government agency + 1 licensed accounting firm",
+        "unit": "text",
+        "source": "Live google.com.au SERP, signed out, gl=au, 2026-07-30",
+        "url": "https://www.google.com.au/search?q=offset+account+calculator",
+        "accessed": "2026-07-30",
+        "tier": "primary",
+        "confidence": "high",
+        "note_zh": "独立工具站点数量为零。"
+      },
+      {
+        "id": "pocketbook_closure",
+        "label_zh": "Pocketbook 关闭时间（澳洲最大个人理财 App 之一）",
+        "value": "2022-08-05",
+        "unit": "date",
+        "source": "Startup Daily; Pocketbook closure summary",
+        "url": "https://www.startupdaily.net/topic/fintech/zip-owned-money-management-app-pocketbook-is-shutting-down/",
+        "accessed": "2026-07-30",
+        "tier": "secondary",
+        "confidence": "high",
+        "note_zh": "约 80 万用户，2016 年被 Zip 以 750 万澳元收购，仍然关闭。"
+      },
+      {
+        "id": "moneybrilliant_closure",
+        "label_zh": "MoneyBrilliant 关闭时间",
+        "value": "2022-12-16",
+        "unit": "date",
+        "source": "Savings.com.au",
+        "url": "https://www.savings.com.au/news/westpac-axes-budgeting-app-moneybrilliant",
+        "accessed": "2026-07-30",
+        "tier": "secondary",
+        "confidence": "high",
+        "note_zh": "被 Westpac 收购后不足一年即关闭。 两起死亡均发生在拥有分销与资本的大型机构手中， 说明约束在需求侧而非分销侧。"
+      },
+      {
+        "id": "uk_offset_mortgages_2020",
+        "label_zh": "英国存量抵消式房贷笔数（2020 年末）",
+        "value": 254698,
+        "unit": "count",
+        "as_at": "2020-12-31",
+        "source": "FCA Freedom of Information response FOI2025/00219",
+        "url": "https://www.fca.org.uk/freedom-information/information-offset-mortgages-july-2025",
+        "accessed": "2026-07-30",
+        "tier": "primary",
+        "confidence": "high"
+      },
+      {
+        "id": "uk_offset_mortgages_2024",
+        "label_zh": "英国存量抵消式房贷笔数（2024 年末）",
+        "value": 155526,
+        "unit": "count",
+        "as_at": "2024-12-31",
+        "source": "FCA Freedom of Information response FOI2025/00219",
+        "url": "https://www.fca.org.uk/freedom-information/information-offset-mortgages-july-2025",
+        "accessed": "2026-07-30",
+        "tier": "primary",
+        "confidence": "high",
+        "note_zh": "四年间下降 38.9%，占存量房贷比例由 2.9% 降至 1.7%。 「向英国扩张」不仅未获证据支持，而且被监管机构数据直接否证。"
+      },
+      {
+        "id": "uk_offset_share_2024",
+        "label_zh": "英国抵消式房贷占存量房贷比例（2024 年末）",
+        "value": 0.017,
+        "unit": "ratio",
+        "source": "FCA FOI2025/00219",
+        "url": "https://www.fca.org.uk/freedom-information/information-offset-mortgages-july-2025",
+        "accessed": "2026-07-30",
+        "tier": "primary",
+        "confidence": "high"
+      },
+      {
+        "id": "nz_offset_lenders",
+        "label_zh": "新西兰提供真正抵消账户的主流银行数",
+        "value": 3,
+        "unit": "count",
+        "detail": [
+          "BNZ TotalMoney",
+          "Westpac Choices Offset",
+          "Kiwibank Offset"
+        ],
+        "source": "MoneyHub NZ offset mortgages guide",
+        "url": "https://www.moneyhub.co.nz/offset-mortgages.html",
+        "accessed": "2026-07-30",
+        "tier": "secondary",
+        "confidence": "medium",
+        "note_zh": "ANZ 与 ASB 均不提供抵消账户，改推循环信贷。 MoneyHub 已提供免费的抵消比较与计算器，占据了该细分的免费位。"
+      },
+      {
+        "id": "pocketsmith_price_mid",
+        "label_zh": "PocketSmith 中档订阅价（年付折算）",
+        "value": 16.66,
+        "unit": "USD/month",
+        "source": "PocketSmith plans",
+        "url": "https://my.pocketsmith.com/plans",
+        "accessed": "2026-07-30",
+        "tier": "primary",
+        "confidence": "high",
+        "note_zh": "消费者个人理财订阅的价格上限参照，且为功能远更完整的产品。"
+      },
+      {
+        "id": "ynab_price_annual",
+        "label_zh": "YNAB 年费",
+        "value": 109,
+        "unit": "USD/year",
+        "source": "Third-party price aggregation of YNAB published pricing",
+        "url": "https://thebudgetbit.com/true-cost-of-budgeting-apps/",
+        "accessed": "2026-07-30",
+        "tier": "estimate",
+        "confidence": "medium",
+        "note_zh": "来源为独立评测站点，非厂商页面，故标为 estimate。 用途仅限于说明「功能远更完整的成熟消费者产品其价格天花板」。"
+      }
+    ],
+    "gaps": [
+      {
+        "id": "domain_rating",
+        "description_zh": "竞争对手域名的 Ahrefs / Moz Domain Rating 数值无法取得（工具需登录）。 本项目拒绝编造该类数值，改以可观察的替代证据替代： Google AI Overview 的引用来源构成、以及首页结果的机构类型分布。"
+      },
+      {
+        "id": "mfaa_exhibitor_pricing",
+        "description_zh": "MFAA 全国大会的展商与赞助价格未公开（须询价），无法据此做渠道成本测算。"
+      },
+      {
+        "id": "momentum_rate_card",
+        "description_zh": "Momentum Media 广告刊例价未公开（须询价）。"
+      },
+      {
+        "id": "sherlok_pricing",
+        "description_zh": "Sherlok 未公开定价。第三方报道称「部分经纪人反映起价约每月 149 澳元」， 属未经证实的二手信息，不作为定价依据。"
+      },
+      {
+        "id": "offset_search_volume",
+        "description_zh": "「offset account」相关关键词的绝对月搜索量无权威公开来源。 Google Trends 仅提供 0-100 的相对指数，不提供绝对量。 need.txt 中的「搜索量 2,000」来自趋势工具的 4 小时窗口估计值， 属新闻脉冲期间的瞬时值，不可用于稳态需求测算。"
+      },
+      {
+        "id": "offset_failure_true_rate",
+        "description_zh": "抵消账户失败的真实发生率无法从公开数据推定。 ASIC 本人指出银行上报的失败量「可能未准确反映真实规模」， 且澳洲银行业协会（ABA）主张「逾 99% 的抵消账户运作正常」。 两者相差一个数量级，本项目在正文中并列呈现，不选边。"
+      }
+    ]
+  },
+  "assumptions": {
+    "meta": {
+      "founder_profile_zh": "单人；自有资金；每周可投入 20 小时；无澳大利亚金融或信贷牌照； 非房贷经纪人出身；无银行或聚合商既有关系；不在澳大利亚境内常驻。",
+      "currency": "AUD",
+      "horizon_years": 5,
+      "random_seed": 20260730
+    },
+    "capacity": {
+      "hours_per_week": {
+        "value": 20,
+        "basis": "用户给定的硬约束",
+        "evidence": "high"
+      },
+      "working_weeks_per_year": {
+        "value": 48,
+        "basis": "扣除假期与不可用周的保守设定",
+        "evidence": "judgement"
+      },
+      "part_time_growth_penalty": {
+        "value": 1.6,
+        "range": [
+          1.3,
+          2.2
+        ],
+        "basis": "MicroConf 数据显示兼职创始人存在明确的增长惩罚，但其站点对同一份报告 给出 2.2 倍与 30% 两个互不相容的数字。本模型取区间中部 1.6 倍， 并在敏感性分析中覆盖 1.3-2.2 全区间。",
+        "evidence": "low",
+        "note_zh": "这是全模型中杠杆最大且证据最弱的单一参数，必须在正文中显式披露。"
+      },
+      "support_minutes_per_ticket": {
+        "value": 12,
+        "basis": "自助式 B2B SaaS 单票平均处理时长的经验值",
+        "evidence": "judgement"
+      },
+      "support_tickets_per_customer_month": {
+        "value": 0.35,
+        "range": [
+          0.2,
+          0.5
+        ],
+        "basis": "成长期 B2B SaaS 的公开区间为每客户每月 0.2-0.5 张工单",
+        "evidence": "medium"
+      },
+      "ai_ticket_deflection": {
+        "value": 0.3,
+        "range": [
+          0.0,
+          0.5
+        ],
+        "basis": "客服 AI 分流率的公开区间为 25-40%（第一阶段）至 40-60%（AI 优先）",
+        "evidence": "medium"
+      }
+    },
+    "pricing": {
+      "monthly_price_ex_gst": {
+        "bear": 29,
+        "base": 59,
+        "bull": 99,
+        "unit": "AUD/user/month",
+        "basis": "Quickli 单人版 59 澳元（不含 GST）是全澳采用率最高的第三方经纪人工具定价， 构成单一用途工具的价格天花板参照。BrokerEngine 163.90、Salestrekker 249.99 属「系统级」产品，不可比。",
+        "evidence": "high",
+        "source_ref": "quickli_price_solo"
+      },
+      "annual_plan_discount": {
+        "value": 0.17,
+        "basis": "Quickli 年付相当于「两个月免费」，即约 16.7% 折扣",
+        "evidence": "high"
+      },
+      "annual_plan_take_rate": {
+        "value": 0.35,
+        "basis": "无公开基准；按 B2B 自助式产品的常见分布取值",
+        "evidence": "judgement"
+      }
+    },
+    "funnel": {
+      "visitor_to_trial": {
+        "bear": 0.045,
+        "base": 0.07,
+        "bull": 0.09,
+        "basis": "ChartMogul 自助式 4.5% 对 First Page Sage 8.5%；金融科技垂类 9.0%",
+        "evidence": "medium"
+      },
+      "trial_to_paid": {
+        "bear": 0.089,
+        "base": 0.15,
+        "bull": 0.194,
+        "basis": "ChartMogul 无信用卡试用 8.9%；First Page Sage 18.2%，金融科技垂类 19.4%",
+        "evidence": "medium"
+      },
+      "visitor_to_paid_blended": {
+        "bear": 0.004,
+        "base": 0.0105,
+        "bull": 0.0175,
+        "basis": "由上两行相乘得出，与 ChartMogul 每千访客付费数交叉校验",
+        "evidence": "medium"
+      },
+      "credit_card_required_note_zh": "ChartMogul 与 First Page Sage 两个独立数据源都指出，试用要求绑卡会使 端到端转化率约提升三倍，但注册量下降 40-60%。本模型采用不绑卡口径（更保守）， 并将绑卡作为待验证的实验项列入路线图。"
+    },
+    "retention": {
+      "monthly_logo_churn": {
+        "bear": 0.057,
+        "base": 0.045,
+        "bull": 0.03,
+        "basis": "ChartMogul 在 ARPA 25-100 美元区间的月度总 MRR 流失中位数为 5.7%， 100-250 美元区间为 4.8%；Recurly B2B 为 3.8%。 经纪人中 42% 为单人执业，属典型 SMB/个体户客群，取值偏保守端。",
+        "evidence": "medium",
+        "source_ref": "broker_sole_operator_share"
+      },
+      "net_revenue_retention_annual": {
+        "bear": 0.8,
+        "base": 0.92,
+        "bull": 1.0,
+        "basis": "单人执业客户没有座位扩张空间，因此 NRR 不可能超过 100%。 ChartMogul 数据中仅 2.7% 的公司 NRR 超过 100%。本模型上限锁定为 100%。",
+        "evidence": "medium"
+      },
+      "churn_ceiling_note_zh": "在 4.5% 月流失下，年化流失约 42%；在 5.7% 下约 50%。 这意味着存在一个「流失天花板」：当新增客户数等于流失客户数时增长停止。 该天花板而非市场规模，是本项目规模的真实约束。"
+    },
+    "acquisition": {
+      "paid_advertising_excluded": {
+        "value": true,
+        "basis": "两重障碍：其一，Google 要求澳大利亚金融服务广告须经第三方 G2RS 验证， 并公示实体营业地址；其二，澳洲房贷类关键词公开 CPC 区间为 5.80-47.12 澳元， 对应的隐含 CAC 远超毛 LTV。因此模型中不设付费获客项。",
+        "evidence": "high",
+        "source_ref": "google_ads_financial_verification_au"
+      },
+      "channels": [
+        {
+          "name_zh": "LinkedIn 与 Facebook 经纪人社群",
+          "cost": 0,
+          "evidence": "high",
+          "note_zh": "唯一零现金成本且可由单人执行的渠道；增长速率受个人产能封顶。"
+        },
+        {
+          "name_zh": "赢得式媒体（The Adviser / Broker Daily / Mortgage Business）",
+          "cost": 0,
+          "evidence": "medium",
+          "note_zh": "需要以原创数据换取报道。ASIC 明确未评估各贷方的利息计算与重新关联行为， 因此「跨贷方抵消规则对比数据」是本项目唯一可能的入场券。"
+        },
+        {
+          "name_zh": "聚合商市场（AFG Suite360 / Connective 等）",
+          "cost": null,
+          "evidence": "high",
+          "note_zh": "杠杆最高但对单人创始人结构性封闭：需安全审查、SOC2 级保证、保险与赔偿条款， 属 6-18 个月企业级销售。模型中不计入前 3 年。"
+        }
+      ],
+      "organic_traffic_month_12": {
+        "bear": 100,
+        "base": 300,
+        "bull": 900,
+        "unit": "visits/month",
+        "basis": "无现成基准。按 Ahrefs 的「新页面一年内进入前十的概率 1.74-6.11%」 与页面数、关键词量、点击率相乘构建，属模型推算而非引用数据。",
+        "evidence": "low"
+      },
+      "organic_traffic_month_24": {
+        "bear": 500,
+        "base": 1500,
+        "bull": 5000,
+        "unit": "visits/month",
+        "basis": "同上；注意 Ahrefs 数据显示前十结果中 72.9% 的页面存在超过三年",
+        "evidence": "low"
+      },
+      "cac_aud": {
+        "bear": 900,
+        "base": 400,
+        "bull": 150,
+        "basis": "First Page Sage B2B SEO 渠道 CAC 647 美元；外呼单次会议成本中位数 100-250 美元",
+        "evidence": "medium"
+      }
+    },
+    "costs": {
+      "payment_fees_pct": {
+        "bear": 0.032,
+        "base": 0.027,
+        "bull": 0.023,
+        "basis": "Stripe 澳大利亚境内卡 1.7% + 0.30 澳元，叠加 Stripe Tax 0.5%",
+        "evidence": "high",
+        "note_zh": "已知不确定性：Stripe 已确认澳大利亚境内费率将于 2026-10-01 后下调， 但尚未公布新费率。本模型的支付费用行存在一个有日期的已知断点。"
+      },
+      "infra_per_customer_month_usd": {
+        "bear": 1.5,
+        "base": 0.6,
+        "bull": 0.25,
+        "basis": "按 Vercel / Cloudflare / Supabase / Resend 公开档位在目标客户量下推算",
+        "evidence": "medium"
+      },
+      "llm_per_customer_month_usd": {
+        "bear": 0.05,
+        "base": 0.02,
+        "bull": 0.005,
+        "basis": "按当前低成本模型的公开每百万 token 价格与单客户月均生成量推算",
+        "evidence": "medium"
+      },
+      "fixed_monthly_aud": {
+        "year1": 180,
+        "year2": 320,
+        "year3": 520,
+        "year4": 700,
+        "year5": 850,
+        "basis": "域名、托管固定档、邮件、监控、会计与公司维护费用的分年估算",
+        "evidence": "judgement"
+      },
+      "setup_one_off_aud": {
+        "value": 2500,
+        "basis": "公司设立、商标初查、条款与隐私政策的法律审阅、职业责任险首年保费的估算。 不含任何牌照申请费用，因为本方案的设计前提就是不需要牌照。",
+        "evidence": "judgement"
+      },
+      "legal_review_aud": {
+        "value": 4000,
+        "basis": "对 Instrument 2026/41 符合性、B2B 合同、以及「不构成信贷协助」边界 取得澳大利亚执业律师书面意见的估算成本。这是本方案不可省略的支出。",
+        "evidence": "judgement",
+        "note_zh": "第五条（合法合规）要求：凡协助决策先做合法性评估。此项不得为省钱而删除。"
+      }
+    },
+    "time_valuation": {
+      "opportunity_cost_per_hour_aud": {
+        "bear": 90,
+        "base": 60,
+        "bull": 30,
+        "basis": "创始人若不做本项目，其 20 小时/周的替代用途的市场价格。 取值区间覆盖「远程承接开发工作」到「无替代收入机会」两端。",
+        "evidence": "judgement"
+      },
+      "risk_free_annual": {
+        "value": 0.04,
+        "basis": "未投入本项目的资金的无风险替代收益（澳洲 5 年期定期存款／现金利率近似值）。 Kelly 计算若把无风险利率设为零，等于假设「持有现金无成本」， 会系统性高估最优投入比例；本模型显式建模该替代收益。",
+        "source_hint": "RBA cash rate / AU 5-year term deposit rates",
+        "evidence": "medium"
+      },
+      "rationale_zh": "这是本报告最重要的方法论选择。若只按现金口径核算，五年现金投入仅约一万余澳元， 因此「拿回本金」的门槛极低，胜率看起来很高，Kelly 比例趋近于全押—— 这个结论在数学上正确，在决策上无意义，因为它把创始人 5,000 小时的人生记为零成本。 若按完全经济成本核算（现金 + 时间机会成本），门槛提高一个数量级，胜率随之大幅下降。 本报告并列给出两套口径，并明确指出：现金口径回答「会不会亏钱」， 完全经济成本口径回答「这是不是你时间的最佳用途」。后者才是真正的决策问题。"
+    },
+    "execution_risk": {
+      "probability_no_traction": {
+        "value": 0.4,
+        "range": [
+          0.25,
+          0.55
+        ],
+        "basis": "多份独立的失败复盘指向同一模式：产品可用、反馈良好、付费转化为零。 代表性证据包括一个九年累计 10,947 注册仅 90 付费的财务建模工具、 以及多个「有人用、有人赞、无人付费」的复盘。 更关键的结构性理由是渠道：本类别最成功的两个产品的创始人均为业内经纪人， 而 Quickli 明确将「创始人本人是经纪人」作为零营销即达成过半市占的机制。 本创始人不具备该机制，因此「完全无牵引力」的概率必须显著高于零。",
+        "evidence": "judgement",
+        "note_zh": "这是全模型中最重要的单一判断参数，敏感性分析覆盖 0.25-0.55。"
+      },
+      "no_traction_productivity_multiplier_max": {
+        "value": 0.25,
+        "basis": "无牵引力情形下，获客效率仅为基准情形的 0-25%",
+        "evidence": "judgement"
+      },
+      "traction_productivity_multiplier": {
+        "bear": 0.5,
+        "base": 1.0,
+        "bull": 1.9,
+        "basis": "有牵引力情形下的获客效率相对基准的分布",
+        "evidence": "judgement"
+      },
+      "abandon_check_month": {
+        "value": 18,
+        "basis": "18 个月是自有资金项目的合理决断点：足以判断是否有真实需求， 又不至于把五年时间预算全部沉没。此点同时是正文「杀死条件」的第一道闸门。",
+        "evidence": "judgement"
+      },
+      "abandon_seat_threshold": {
+        "value": 25,
+        "basis": "25 个付费座位对应约 1,400 澳元月经常性收入。低于此水平时， 单位时间产出低于创始人时间的任何合理机会成本，理性选择是终止。",
+        "evidence": "judgement"
+      },
+      "second_gate_month": {
+        "value": 36,
+        "basis": "第二道闸门：36 个月仍未达到 80 座位则终止。",
+        "evidence": "judgement"
+      },
+      "second_gate_seat_threshold": {
+        "value": 80
+      }
+    },
+    "outcome_distribution": {
+      "anchor": {
+        "stripe_verified_solo_over_10k_mrr": 0.048,
+        "basis": "在已通过 Stripe 验证（即已经是存活者）的单人创始人产品中， 仅 4.8% 的月经常性收入超过 1 万美元。",
+        "evidence": "medium",
+        "note_zh": "所有可得数据集都是存活者队列。「已发布的微型 SaaS 达到某一收入水平的 无条件概率」不存在任何权威基准。这是本项目风险指标最薄弱的一环，如实披露。"
+      },
+      "adjustments_zh": [
+        "负向：创始人非经纪人出身、无澳洲行业信誉，而本类别最成功的两个产品 （Quickli、Sherlok）的创始人均为业内人士，且 Quickli 明确将「创始人本人是经纪人」 作为零营销即达成 50% 市占的机制。",
+        "负向：兼职 20 小时/周，MicroConf 数据显示存在 1.3-2.2 倍的增长惩罚。",
+        "负向：聚合商渠道对单人创始人结构性封闭，而这是本类别唯一的规模化渠道。",
+        "正向：客户群体存在明确的既有软件预算（经纪人现付 49-250 澳元/座/月）， 支付意愿是本方案中最不确定性小的一环。",
+        "正向：ASIC REP 837 为经纪人创造了具体的、可引用的、带日期的采购理由， 且其中一个个案正是「银行未通知经纪人」直接造成客户损失逾 1.7 万澳元。"
+      ],
+      "states": [
+        {
+          "id": "abandoned",
+          "name_zh": "放弃或归零",
+          "probability": 0.42,
+          "description_zh": "18 个月内未达到可持续的付费客户数，或流失率使净增长归零，项目终止。 终值为域名、代码与残余订阅在 Acquire.com / Flippa 上的残值。"
+        },
+        {
+          "id": "subscale",
+          "name_zh": "微型副业",
+          "probability": 0.3,
+          "description_zh": "稳定在约 15-50 个付费座位（月经常性收入约 900-3,000 澳元）， 覆盖现金成本并产生少量盈余，但达不到可出售规模。"
+        },
+        {
+          "id": "steady",
+          "name_zh": "稳态小生意",
+          "probability": 0.18,
+          "description_zh": "约 120-200 个付费座位（月经常性收入约 7,000-12,000 澳元）， 净利率约 65%，可按年净利 3.7 倍出售。"
+        },
+        {
+          "id": "good",
+          "name_zh": "良好",
+          "probability": 0.08,
+          "description_zh": "约 300-450 个付费座位（月经常性收入约 18,000-27,000 澳元）， 进入聚合商渠道或被同业收购。"
+        },
+        {
+          "id": "exceptional",
+          "name_zh": "上限情形",
+          "probability": 0.02,
+          "description_zh": "达到 Quickli 量级的类别领导地位。Quickli 用约三年做到 500 万澳元 ARR， 但其创始人是悉尼房贷经纪人。本情形对本创始人画像属低概率。"
+        }
+      ],
+      "probability_note_zh": "五个状态的概率之和为 1.00。放弃概率 42% 高于多数商业计划书愿意承认的水平， 依据是：澳洲两大消费者理财 App 在拥有分销与资本的情况下仍然关闭； 最接近本形态的 Sherlok 在拿到风险投资与聚合商渠道后暂停新客户导入； 以及功能几乎相同的 Home Money Manager 自 2004 年起售价 497 澳元却始终未获可见份额。"
+    },
+    "exit": {
+      "multiple_of_net_profit": {
+        "bear": 2.5,
+        "base": 3.7,
+        "bull": 5.0,
+        "basis": "Acquire.com 已成交数据：净利低于 10 万美元区间的中位倍数 3.7 倍，n=136+",
+        "evidence": "medium"
+      },
+      "multiple_of_arr_crosscheck": {
+        "bear": 1.0,
+        "base": 2.0,
+        "bull": 3.0,
+        "basis": "MicroConf：60% 的精益创业退出定价在前瞻 ARR 的 1-3 倍之间，n≈98",
+        "evidence": "medium"
+      },
+      "net_margin_at_exit": {
+        "bear": 0.5,
+        "base": 0.65,
+        "bull": 0.75,
+        "basis": "Acquire.com：多数挂牌的盈利型 SaaS 净利率不低于 50%，平均 71%",
+        "evidence": "medium"
+      },
+      "marketplace_fee": {
+        "value": 0.04,
+        "basis": "Acquire.com 收取 4%；Empire Flippers 15%；FE International 10-15%",
+        "evidence": "high"
+      },
+      "probability_listing_sells": {
+        "value": 0.5,
+        "basis": "唯一可得的对比表来自利益相关的专业中介，无方法论说明。 本模型取 50%，并明确承认这是自有判断而非引用数据。",
+        "evidence": "judgement"
+      },
+      "residual_salvage_multiple": {
+        "value": 0.05,
+        "basis": "失败项目的域名、代码与残余订阅在微型收购市场上的残值， 按投入现金的 5% 估算。此参数的唯一作用是使对数均值有限， 而非改善结果；敏感性分析覆盖 0.01-0.15。",
+        "evidence": "judgement"
+      }
+    },
+    "market": {
+      "active_broker_share": {
+        "value": 0.85,
+        "basis": "MFAA IIS 19 显示约 15% 的经纪人在统计期内未撰写贷款",
+        "evidence": "medium"
+      },
+      "serviceable_share_zh": {
+        "value": 0.6,
+        "basis": "可服务份额的判断依据：并非所有活跃经纪人都持有足够规模的续存贷款簿 （trail book）使异常监测产生价值。以 60% 为可服务比例。",
+        "evidence": "judgement"
+      },
+      "penetration": {
+        "bear": 0.005,
+        "base": 0.02,
+        "bull": 0.05,
+        "basis": "对比参照：Quickli 作为类别领导者达到逾 50% 渗透率，但创始人为业内人士且 解决的是每笔交易 5 小时的核心痛点。本产品为「重要但非交易阻断性」的工具， 且创始人为业外人士，故基准情形取 2%。",
+        "evidence": "judgement"
+      }
+    }
+  },
+  "compliance": {
+    "meta": {
+      "version": "1.0",
+      "compiled": "2026-07-30",
+      "jurisdictions": [
+        "AU",
+        "NZ",
+        "UK"
+      ],
+      "primary_jurisdiction": "AU",
+      "disclaimer_zh": "本章是基于公开一手法规与监管指引的合规架构设计，不构成法律意见。 标记为 legal_opinion_required 的事项必须在开发前取得澳洲持牌律师的书面意见。 本项目创始人不是澳洲持牌人士，这一点在文中一律明示，不作模糊处理。"
+    },
+    "instrument_2026_41": {
+      "identifier": "ASIC Corporations (Generic Calculators) Instrument 2026/41",
+      "register_id": "F2026L00271",
+      "made": "2026-03-17",
+      "registered": "2026-03-18",
+      "commenced": "2026-03-19",
+      "repeals": "ASIC Corporations (Generic Calculators) Instrument 2016/207 (Schedule 1)",
+      "sunset": "2031-04-01",
+      "authority": "Corporations Act 2001 paras 926A(2)(a), 951B(1)(a)",
+      "full_text_url": "https://www.legislation.gov.au/F2026L00271/asmade/2026-03-18/text/original/epub/OEBPS/document_1/document_1.html",
+      "explanatory_statement_url": "https://www.legislation.gov.au/F2026L00271/asmade/2026-03-18/es/original/pdf",
+      "guidance": "ASIC RG 167 Licensing: Discretionary powers (published 2022-07-05, current 2026-04-02)",
+      "guidance_url": "https://download.asic.gov.au/media/jkolrmbq/rg167-published-05-july-2022-20260402.pdf",
+      "accessed": "2026-07-29",
+      "what_it_buys_zh": "豁免 Corporations Act s911A(1) 项下持有 AFS 牌照的要求， 并且经 Corporations Regulations reg 9.12.03A，Part 7.7A Div 2 的 「最佳利益义务」（best interests duty）对适用本工具的人同样不生效 （RG 167.63 注释明确确认）。这是单人无牌运营的法律通道。",
+      "what_it_does_not_buy_zh": "它只豁免「通过通用金融计算器提供金融产品建议」这一件事。 它不豁免误导性陈述（ACL s18 / ASIC Act s12DA）、不豁免隐私法、 不豁免 NCCP 项下的信贷协助、不覆盖超级年金计算器、 也不覆盖产品特定计算器与风险画像工具（RG 167.120）。",
+      "self_cancelling_clause": {
+        "section": "s7(2)",
+        "verbatim": "The exemption in subsection (1) does not apply to a person if 30 days have elapsed since the person knew, or was reckless with respect to whether there are reasonable grounds to believe that the person has failed, other than in an immaterial respect, to comply with a condition of this instrument without the failure having been notified to ASIC.",
+        "consequence_zh": "一旦实质违反条件、知情、且 30 日内未向 ASIC 报告，豁免对该人整体失效， 且是追溯性的——过去通过该计算器提供的每一次建议都重新暴露在 s911A 之下。 没有补救期，没有比例原则，没有部分失效。",
+        "asic_position_on_doubt": "RG 167.115: \"If immaterial breaches repeatedly occur, it is likely a new breach will be material because it may indicate inadequacies in your compliance arrangements. If you are unsure whether a breach is material, you should report the breach.\"",
+        "our_rule_zh": "默认报告。不确定就报。经由 ASIC Regulatory Portal 提交 reportable situation（RG 167.117）成本约一小时；不报的成本是整个豁免。 这个不对称是绝对的，因此不存在「权衡」，只存在执行。"
+      },
+      "conditions": [
+        {
+          "id": "8(1)(a)",
+          "verbatim": "the financial calculator does not advertise or promote a specific financial product",
+          "requirement_zh": "不得广告或推广特定金融产品",
+          "how_we_comply_zh": "输出层硬编码「贷款机构与产品名称拒绝清单」（denylist）， 对生成文本做确定性后置过滤并记录拦截日志。提示词不是控制措施—— 提示词可被绕过，过滤器不能。计算器只谈产品「类别」 （抵消账户、可变利率住房贷款），不谈任何具名产品。",
+          "evidence_artefact": "src/guardrails.py 的拒绝清单 + CI 中的 200+ 条对抗性测试用例 + 运行期拦截日志",
+          "asic_gloss": "RG 167.73: a generic calculator \"can refer to a type of financial product ... but not the specific financial product such as XYZ Insurance Total and Permanent Disability Cover.\" RG 167.76: a calculator \"directly connected to promotional material for a named financial product is not able to rely on the relief (e.g. if the calculator includes a link to the Product Disclosure Statement (PDS) for the product or a link to an 'apply now' button).\"",
+          "residual_risk_zh": "单页应用（SPA）中计算器路由与经纪人转介路由是否构成 RG 167.76 意义上的 「directly connected to」，无 ASIC 指引可循。列入必须取得法律意见的事项。"
+        },
+        {
+          "id": "8(1)(b)",
+          "verbatim": "if the financial calculator is an electronic facility or device, the financial calculator enables the user to change any of the assumptions (the default assumptions) other than a statutory assumption",
+          "requirement_zh": "用户必须能修改除法定假设外的任何假设",
+          "how_we_comply_zh": "每一个数字都是带可见默认值的可编辑输入框，无一例外，绝不静默推导。 这一条同时买到三样东西：满足本条件；满足英国 PERG 4.6.28AG 的 「参数控制」逃生口（避免软件提示被归责于软件供应商）； 并且在事实上瓦解「本工具考虑了当事人的财务状况」这一论断—— 因为每个数字都是用户自己填的，这直接切断 s766B(3) 个人建议的构成要件。",
+          "evidence_artefact": "每日合成巡检脚本断言每个假设输入可编辑；截图归档",
+          "note": "Statutory assumptions（如税率）可以但不必允许用户修改。"
+        },
+        {
+          "id": "8(1)(c)",
+          "verbatim": "the default assumptions, including any statutory assumptions, applied by the financial calculator, unless changed by the user, are reasonable for the purposes of working out the estimate",
+          "requirement_zh": "默认假设必须合理",
+          "how_we_comply_zh": "默认假设全部锚定到可查证的一手序列：利率锚定 RBA cash rate 序列与 APRA/贷款机构公布的标准可变利率（记录抓取日期），税率锚定 ATO， 通胀锚定 2.5%（RBA 目标区间中点，即本工具书 s6 定义的默认值）。",
+          "asic_gloss": "RG 167.82: assumptions are likely to be reasonable if they are \"(d) consistent with similar calculators provided by ASIC\" —— 即 对标 ASIC MoneySmart 的同类计算器是被监管机构明确认可的合理性依据。",
+          "evidence_artefact": "data/sources.yaml 中每条利率/税率的 URL 与访问日期"
+        },
+        {
+          "id": "8(1)(d)",
+          "verbatim": "the financial calculator displays to the user (including because of a step taken by the user) or has printed on it an explanation of why the default assumptions, including any statutory assumption, are reasonable for the purpose of working out the estimate",
+          "requirement_zh": "必须解释默认假设为何合理",
+          "how_we_comply_zh": "公开一个「假设与方法」页面，逐条给出取值、来源 URL、抓取日期与对标依据 （RG 167.82(d)：对标 ASIC MoneySmart）。",
+          "evidence_artefact": "公开的 assumptions 页面 + 版本化的 Python 模型仓库",
+          "leverage_zh": "关键杠杆：一份「开源、带版本、可复现、每个输入都有出处、带单元测试」的 Python 模型，同时完成四项合规工作—— (1) 本条 8(1)(d) 的合理性解释； (2) 8(1)(g) 的七年留存副本； (3) 对 ACCC/ASIC 21 日举证通知（substantiation notice）的现成回应； (4) 对经纪人客户的技术尽调回应。一份产出，四处交差。"
+        },
+        {
+          "id": "8(1)(e)(i)",
+          "verbatim": "a clear and prominent statement about the purpose and limitations of the calculator",
+          "requirement_zh": "清晰显著地说明用途与局限",
+          "how_we_comply_zh": "结果页固定区块，非折叠、非脚注、非弹窗一次性提示。",
+          "evidence_artefact": "每日巡检断言该区块渲染存在"
+        },
+        {
+          "id": "8(1)(e)(ii)",
+          "verbatim": "a clear and prominent explanation of the impact of any significant limitation of the calculator",
+          "requirement_zh": "清晰显著地解释重大局限的影响",
+          "how_we_comply_zh": "明示两项最重大局限：一、本工具不接入银行数据，因此无法验证用户输入的 余额与利率是否与其真实账户一致；二、抵消利息的节省完全依赖用户实际维持 该余额，余额下降则节省等比例消失。第二项正是 ASIC 在 RG 234 例三中 起诉到联邦法院的那个遗漏，因此必须与收益数字同等显著地披露。"
+        },
+        {
+          "id": "8(1)(e)(iii)",
+          "verbatim": "a clear and prominent statement of the assumptions",
+          "requirement_zh": "清晰显著地列明假设",
+          "how_we_comply_zh": "结果页内联显示本次计算实际采用的全部假设值，而非链接到别处。"
+        },
+        {
+          "id": "8(1)(e)(iv)",
+          "verbatim": "where the estimate is of an amount payable at a future time of 2 or more years, a clear and prominent statement setting out the present value of the estimate",
+          "requirement_zh": "两年以上的未来金额必须显著列出现值",
+          "how_we_comply_zh": "抵消节省的推算天然是二十至三十年期，因此本条必然触发。 现值按工具书 s6 定义的公式计算，默认通胀 2.5%，用户可改。 src/offset_math.py 已实现该现值口径。",
+          "strategic_note_zh": "这一条件在商业上是「利空」——它系统性地压低头条数字。 本项目的处理方式是把它当作产品特性而不是负担： 主动同时展示名义值与今日购买力值，既是合规义务， 也是与那些只喊名义大数字的营销型计算器的诚信区隔。"
+        },
+        {
+          "id": "8(1)(e)(v)",
+          "verbatim": "a clear and prominent statement to the effect that the financial calculator is not intended to be relied on for the purposes of making a decision in relation to a financial product and that they should consider obtaining advice from a financial services licensee before making any financial decisions",
+          "requirement_zh": "声明不应依赖本工具作金融产品决策，并建议先咨询持牌人士",
+          "how_we_comply_zh": "无规定措辞（条文用的是 \"to the effect that\"），自行起草但必须覆盖两个要点： 不得依赖本工具作产品决策；应考虑先咨询 AFS 持牌人士。 与新西兰 reg 229L 不同——后者规定了逐字措辞。",
+          "contrast_nz": "NZ FMC Regulations reg 229L 规定了必须逐字使用的措辞，澳洲没有。"
+        },
+        {
+          "id": "8(1)(f)",
+          "verbatim": "if the financial calculator is an electronic facility or device—the financial calculator does not prevent the user from readily printing or electronically storing the estimate",
+          "requirement_zh": "不得妨碍用户打印或电子保存结果",
+          "how_we_comply_zh": "提供 PDF 导出与打印样式表；巡检脚本每日验证导出成功。",
+          "breach_calibration": "RG 167.114 明确：短时技术故障导致无法打印可视为 immaterial breach； 但持续性技术问题即构成 material breach。因此导出功能的可用性监控 是一项合规控制，不只是可用性指标。"
+        },
+        {
+          "id": "8(1)(g)",
+          "verbatim": "the person keeps a copy of the financial calculator for 7 years from when it is first made available",
+          "requirement_zh": "自首次提供起保留计算器副本七年",
+          "how_we_comply_zh": "每次部署把完整自包含快照（代码、警示文本、假设说明、解释文案） 写入一次写入多次读取（WORM）存储，设七年保留锁。",
+          "key_relief_zh": "RG 167.118 有一处关键宽免：副本必须能「reproduce each version of the calculator that was made available to users」， 但「does not have to keep sufficient records to enable it to reproduce each actual use of the calculator by an individual user」。 即：留版本，不留会话。这把七年留存从一个数据治理难题 降级为一个部署脚本，对单人运营是决定性的差别。"
+        },
+        {
+          "id": "8(2)",
+          "verbatim": "A statement or explanation required under paragraph (1)(d) or (e) must contain as much detail as a retail client using the financial calculator would reasonably expect to find having regard to the nature of the calculator.",
+          "requirement_zh": "(d)(e) 项的说明详尽程度须达到零售客户合理预期",
+          "how_we_comply_zh": "以 ASIC MoneySmart 同类计算器的披露详尽度为基准线并略高于之， 理由与 8(1)(c) 相同：对标监管机构自己的工具是最稳的合理性论证。"
+        }
+      ]
+    },
+    "b2b_perimeter_analysis": {
+      "headline_zh": "这是本项目最重要的单一合规判断，也是第一名机会之所以是第一名的核心原因。",
+      "reasoning": [
+        {
+          "point_zh": "NCCP 第 8 条的信贷协助定义要求「dealing directly with the consumer or the consumer's agent」。",
+          "implication_zh": "客户是经纪人、自身从不接触消费者的软件供应商，不构成与消费者直接往来， 因此不构成 credit assistance，也就没有 s29（无牌从事信贷活动）的暴露。 s29(2) 的刑责是最高两年监禁——落在定义之外与落在豁免之内， 对一个单人运营者是完全不同量级的安全边际。"
+        },
+        {
+          "point_zh": "NCCP 第 9 条的中介定义要求处于信贷提供者与消费者之间。",
+          "implication_zh": "软件供应商处于「经纪人与其自身客户」之间，不在该链条上。"
+        },
+        {
+          "point_zh": "Corporations Act s766B 项下，向经纪人提供的建议是向专业顾问提供的，不是向零售客户提供的。",
+          "implication_zh": "英国 PERG 4.6.11(2) 对同一分析给出了明确表述：向 \"an adviser who may use it to inform advice given by him to others\" 提供的建议不落入房贷建议边界。澳洲无同等文字表述，但分析结构相同。"
+        },
+        {
+          "point_zh": "ASIC RG 255 把数字化建议的责任放在持牌人身上，不放在软件供应商身上。",
+          "verbatim_position": "ASIC 的立场是持牌人「is legally treated as the provider of the digital advice and is strictly liable for all financial product advice generated by its robo-advice platform. This responsibility cannot be shifted to a software vendor or blamed on a coding error.」",
+          "implication_zh": "这对本项目是双向的：监管责任留在经纪人一侧（对我们有利）， 但正因如此，经纪人会把合同责任与过失责任压给供应商（对我们不利）。 因此服务条款的责任分配条款与专业责任险不是可选项。"
+        },
+        {
+          "point_zh": "NCCP s158LA 的房贷经纪人最佳利益义务只约束「licensee that is a mortgage broker providing credit assistance」。",
+          "implication_zh": "无牌软件供应商三个要件都不满足，该义务不约束我们；但它约束我们的客户，因此它是我们的销售论据。"
+        }
+      ],
+      "three_real_limits": [
+        {
+          "limit_zh": "不能把面向消费者的工具贴个白标就声称是 B2B",
+          "detail_zh": "若软件生成的输出最终到达消费者、经纪人只是转手，法律定性会变得混乱。 英国监管机构对这一模式有明确表态（PERG 4.6.28AG：软件提示归责于软件供应商）。 本项目的处理：产品输出是「异常清单与核查证据」， 面向经纪人的内部合规流程，不生成给消费者看的建议文本。"
+        },
+        {
+          "limit_zh": "承接的是合同与过失责任，不是监管责任",
+          "detail_zh": "澳洲信贷牌照（ACL）因我们的计算错误而受威胁的经纪人会起诉我们。 专业责任险的保额必须按「系统性模型错误同时影响全部用户」来定， 而不是按单用户损失来定——一个公式错了，是所有用户同时错。 这正是 ASIC 在 RG 255 中对数字化工具点出的暴露形态。"
+        },
+        {
+          "limit_zh": "若 B2B 工具也向经纪人的客户推荐特定产品，则重新入界",
+          "detail_zh": "产品红线：永不输出具名产品，无论输出给谁看。"
+        }
+      ]
+    },
+    "nccp_referral_exemption": {
+      "regulation": "National Consumer Credit Protection Regulations 2010, reg 25",
+      "two_pathways": [
+        {
+          "id": "reg 25(2A)",
+          "name_zh": "披露式超链接转介",
+          "what_zh": "向持牌经纪人提供超链接，并以与联系信息相同的形式披露 全部利益与间接报酬；不得背书，不得排名。",
+          "pii_leaves_our_system": false,
+          "our_choice": true
+        },
+        {
+          "id": "reg 25(5)",
+          "name_zh": "姓名与联系方式的有偿转交",
+          "what_zh": "将消费者姓名与联系方式交给持牌经纪人并收费，附九项条件。",
+          "pii_leaves_our_system": true,
+          "our_choice": false,
+          "nine_conditions_highlights": [
+            "书面协议",
+            "五个营业日内",
+            "取得消费者同意（reg 25(5)(g)）",
+            "披露所获利益",
+            "不得向消费者就该转介本身收费（reg 25(5)(f)）",
+            "转介须「incidental to ... a business that is not principally making contact with persons for the purpose of giving their names ... to another person」（reg 25(5)(h)）——即转介不得是主业"
+          ]
+        }
+      ],
+      "why_we_choose_2a_zh": "这一个架构选择同时解决三个互不相干的风险，是整份合规设计中性价比最高的一步： (1) 隐私风险：没有个人信息离开我们的系统，\n    Privacy Act s6D(4)(c)「为利益向他人披露他人个人信息」这一款根本不触发，\n    小企业豁免得以保留（触发后是全部 13 项 APP + 数据泄露通报制度，\n    罚则上限 5,000 万澳元 / 三倍收益 / 调整后营业额的 30%）；\n(2) reg 25(5)(h) 风险：不存在「转介成为主业」的定性争议； (3) DDO 风险：见下 ddo_referrer_trap。 归因用联盟链接追踪，不用姓名。",
+      "ddo_referrer_trap": {
+        "headline_zh": "一个被广泛忽略的陷阱：依赖 reg 25 转介会把你变成 DDO 项下的「regulated person」",
+        "authority": "ASIC RG 274.28 及其注释；Corporations Regulations reg 7.6.01(1)(e)/(ea)",
+        "verbatim": "\"Persons who refer consumers to another person who engages in financial services or credit activities ('referrers') are regulated persons if they fall under one or more of the categories listed above, such as persons exempt from holding an AFS licence or a credit licence: see reg 7.6.01(1)(e) and (ea) of the Corporations Regulations and reg 25(2), (2A) and (5) of the National Consumer Credit Protection Regulations 2010.\"",
+        "consequence_zh": "依赖 reg 25 转介即成为「豁免持有信贷牌照之人」，因而是 DDO 项下的 regulated person；若转介行为构成 retail product distribution conduct （其定义包含「提供金融产品建议」），则承担 s994E 的合理措施义务， 须按目标市场认定书（TMD）分销。",
+        "our_position_zh": "较稳妥的解读是：一条附带利益披露的裸链接既不是「dealing」也不是「advice」， 因此不构成 retail product distribution conduct。但找不到能定案的 ASIC 指引， 而上述注释显示 ASIC 正在关注转介方。因此本项目的处理是： 一期完全不做转介变现，收入 100% 来自经纪人订阅费。 转介收入只作为二期选项，且必须先取得法律意见。 放弃一块看得见的收入去换一个看得见的定性风险的消除，这是刻意的选择。"
+      }
+    },
+    "red_lines": {
+      "AU": {
+        "lines": [
+          {
+            "trigger_zh": "建议消费者申请或「继续持有」某个特定信贷提供者的特定信贷合同",
+            "authority": "NCCP s8(a)–(e); s29",
+            "licence_needed": "ACL（澳洲信贷牌照）",
+            "penalty": "5,000 penalty units 民事罚则；s29(2) 最高两年监禁",
+            "note_zh": "注意 s8(c) 的「remain in」——建议「维持现状」同样越界，这是最容易踩的一处。"
+          },
+          {
+            "trigger_zh": "在贷款机构与消费者之间充当中介",
+            "authority": "NCCP s9; s29",
+            "licence_needed": "ACL"
+          },
+          {
+            "trigger_zh": "有偿生成投诉信、AFCA 或困难协助材料（针对信贷合同）",
+            "authority": "NCCP Regs 4A, 4B(1)(c)–(d), 4B(3)",
+            "licence_needed": "ACL + 债务管理授权 + AFCA 会员资格",
+            "note_zh": "这一条直接否决了原始构想中「银行申诉／AFCA 材料包」这一变现路径。 reg 4B(3) 中「or on behalf of」是否涵盖由经纪人出资的转介费， 需法律意见——若涵盖，则即使对消费者免费也构成债务管理服务。"
+          },
+          {
+            "trigger_zh": "就金融产品（抵消／存款账户）提供个人建议",
+            "authority": "Corporations Act s766B(3); s911A(1)",
+            "licence_needed": "带个人建议授权的 AFSL + RG 255 合规"
+          },
+          {
+            "trigger_zh": "计算器点名或链接到特定金融产品，或含 apply now / PDS 链接",
+            "authority": "Instrument 2026/41 s8(1)(a); RG 167.75–167.77, RG 167.126",
+            "licence_needed": "AFSL（豁免丧失，变成产品特定计算器）"
+          },
+          {
+            "trigger_zh": "计算器涉及超级年金（例如「抵消账户 vs 薪酬牺牲入超」）",
+            "authority": "Instrument 2026/41 s6 「superannuation calculator」定义; RG 167.120–167.125",
+            "licence_needed": "须改按 Instrument 2022/603 + RG 276（条件明显更严）",
+            "note_zh": "这是本产品可用的「最高流量的意外越界」： 「抵消账户还是多存点超级年金」对目标用户是极自然的问题， 而 s6 的超级年金计算器定义故意写得很宽。 因此这必须是产品的显式拒答项，并附转介出口—— 不能只是「没做这个功能」，因为大语言模型被问到时会乐于回答。"
+          },
+          {
+            "trigger_zh": "输出是产品评级或比较排名",
+            "authority": "RG 167.61",
+            "licence_needed": "AFSL —— 这根本就不是通用计算器"
+          },
+          {
+            "trigger_zh": "未经同意为获取利益而披露消费者个人信息",
+            "authority": "Privacy Act 1988 s6D(4)(c)",
+            "licence_needed": "无需牌照，但丧失小企业豁免，承担全部 13 项 APP + NDB",
+            "penalty": "最高 5,000 万澳元 / 三倍收益 / 调整后营业额 30%"
+          },
+          {
+            "trigger_zh": "通过消费者数据权（CDR）获取银行交易数据",
+            "authority": "Competition and Consumer Act Part IVD; CDR Rules; Privacy Act s6E(1D)",
+            "licence_needed": "ADR 认证；且独立地摧毁 Privacy Act 小企业豁免"
+          }
+        ]
+      },
+      "NZ": {
+        "lines": [
+          {
+            "trigger_zh": "就特定金融建议产品（含消费者信贷合同）作出推荐或意见",
+            "authority": "FMCA 2013 s431C(1)(a); s388(ba)",
+            "licence_needed": "FAP 牌照"
+          },
+          {
+            "trigger_zh": "基于当事人整体财务状况与目标设计「投资计划」",
+            "authority": "FMCA s431C(1)(c)",
+            "licence_needed": "FAP 牌照"
+          }
+        ],
+        "structural_warning_zh": "新西兰在结构上比澳洲更危险，这一点必须讲清楚： 新西兰没有计算器豁免可退守。澳洲踩线了还有 Instrument 2026/41 这层安全网， 新西兰只能靠完全落在「建议」定义之外。 而且消费者信贷合同在新西兰属于「financial advice product」，澳洲不属于。 可依赖的是 FMCA Sch 5 cl 7(a)（事实性信息）与 cl 7(c)（关于某类产品的一般意见）。 不得依赖 Sch 5 cl 8(3)（附属业务）——研究结论是该路径不可用。"
+      },
+      "UK": {
+        "lines": [
+          {
+            "trigger_zh": "就特定受监管房贷合同的优劣提供建议，或点名贷款机构",
+            "authority": "RAO art 53A; PERG 4.6.6G",
+            "licence_needed": "FCA 授权",
+            "penalty": "刑事（FSMA s23）",
+            "note_zh": "仅点名一家贷款机构即足以被涵盖。"
+          },
+          {
+            "trigger_zh": "软件在用户未充分控制参数的情况下生成特定的转贷提示",
+            "authority": "PERG 4.6.28AG",
+            "licence_needed": "FCA 授权——归责于软件供应商本身"
+          },
+          {
+            "trigger_zh": "在营业过程中就合格信贷发出邀请或诱导（即金融推广）",
+            "authority": "FSMA s21; FPO Sch 1 paras 10A/10B",
+            "licence_needed": "授权，或由具备 FCA 许可的 s21 approver 批准",
+            "penalty": "刑事罪（s25）；相关协议不可执行（s30）",
+            "why_uniquely_dangerous_zh": "FPO Sch 1 para 10B 少了 art 53A 里的「particular」一词。 于是 PERG 4.6.7G 明确认可为「不构成受监管活动」的一般性房贷建议， 仍可能构成需要批准的金融推广（PERG 4.6.5G 明确这一点）。 营销文案「看看抵消账户能帮你省多少——免费开始」 极可能就是针对合格信贷的投资活动诱导。 2024 年 2 月起，可为无授权主体批准推广的机构池被收窄并设门槛， 批准因此变得昂贵且难以取得。"
+          }
+        ]
+      },
+      "sequencing_decision": {
+        "order": [
+          "AU",
+          "NZ",
+          "UK"
+        ],
+        "rationale_zh": "澳洲优先：三地中唯一有成文安全港（可以指着一份法律工具书说话）、 有小企业隐私豁免、有 7.5 万澳元 GST 起征点，且是三者中最大的市场。 新西兰次之：同一套架构无需修改即可满足 Sch 5 cl 7(a)/7(c)， 因为澳洲已经强制了「只谈产品类别」的纪律。 英国最后，或者永不：art 53A 对抵消账户内容其实相当宽容， 但 s21 是刑事的、比 art 53A 更宽，且增值税从第一笔销售起就无起征点。 对自筹资金的单人运营者，英国是三地中风险调整后最差的市场。 「不首发英国」是整份计划中性价比最高的单一决策： 零成本地同时推迟了最难的监管边界和无起征点的税务问题。"
+      }
+    },
+    "do_not_list": [
+      {
+        "item_zh": "永不点名任何金融产品或任何贷款机构",
+        "enforced_by": "输出层确定性拒绝清单过滤 + CI 对抗性测试用例，非提示词约束",
+        "satisfies_simultaneously": [
+          "AU: Instrument 2026/41 s8(1)(a) + RG 167.75–167.77",
+          "AU: NCCP s8 的「particular ... particular」要件，含 s8(c)「remain in」",
+          "NZ: FMCA Sch 5 cl 7(c)",
+          "UK: RAO art 53A + PERG 4.6.6G（仅点名贷款机构即足以被涵盖）"
+        ],
+        "note_zh": "一条规则，四个法域。这种收敛性正是单人可承担合规工作量的原因。"
+      },
+      {
+        "item_zh": "永不使用第二人称命令式",
+        "detail_zh": "任何输出句子不得包含「你应该」「我们建议」「最好的选择」「优于」。 用确定性文本检查器在 CI 与运行期两处强制。",
+        "satisfies": "AU s766B(3) 个人建议；NZ s431C(1)(a)；UK art 53A"
+      },
+      {
+        "item_zh": "永不建立会持久化并驱动结论的用户画像",
+        "detail_zh": "存场景，不存人。不设「目标」，不设「风险承受度」， 不做关于目标的引导问卷——这些词就是 s766B(3) 与 s431C(1)(c) 的构成要件本身。",
+        "satisfies": "AU s766B(3)；NZ s431C(1)(c)"
+      },
+      {
+        "item_zh": "永不接入银行数据（CDR 或屏幕抓取，皆不）",
+        "detail_zh": "不接入不是产品局限，而是让用户输入保持「假设」性质、 不变成「客户的财务状况」的机制本身。 同时保住 Privacy Act s6D 小企业豁免（CDR 认证会经 s6E(1D) 独立摧毁它）、 避开屏幕抓取的合法性争议、并省下 5 万至 25 万澳元的认证成本。",
+        "satisfies": "AU s766B(3)、Privacy Act s6D、CDR 制度"
+      },
+      {
+        "item_zh": "永不涉及超级年金",
+        "detail_zh": "显式拒答「抵消账户 vs 超级年金」类问题并转介 AFS 持牌人士。",
+        "satisfies": "Instrument 2026/41 s6 定义；避免落入 2022/603 + RG 276"
+      },
+      {
+        "item_zh": "永不提供投诉／AFCA／困难协助（无论收费与否）",
+        "detail_zh": "这一条直接否决了原始构想中的「银行申诉材料包」变现路径。 有偿的信贷合同投诉协助是债务管理服务， 需要 ACL + 债务管理授权 + AFCA 会员资格。",
+        "satisfies": "NCCP Regs 4A, 4B(1)(c)–(d), 4B(3)"
+      },
+      {
+        "item_zh": "永不对产品或经纪人做评级、排名或背书",
+        "satisfies": "RG 167.61；NCCP reg 25(2A) 的无背书要求"
+      },
+      {
+        "item_zh": "一期永不做转介变现",
+        "detail_zh": "收入 100% 来自经纪人订阅。见 ddo_referrer_trap 的理由。",
+        "satisfies": "回避 DDO regulated person 定性争议与 reg 25 全部条件"
+      },
+      {
+        "item_zh": "永不传递个人信息以换取利益",
+        "detail_zh": "只用 reg 25(2A) 超链接转介（若二期启用），归因用联盟链接不用姓名。",
+        "satisfies": "Privacy Act s6D(4)(c)"
+      },
+      {
+        "item_zh": "永不首发英国",
+        "satisfies": "FSMA s21 刑事风险 + 无起征点增值税"
+      },
+      {
+        "item_zh": "永不把产品定位为「AI 金融建议」",
+        "detail_zh": "两个词都是负债：「AI」招来 RG 234 对生成内容的关注， 「建议」招来 s911A / art 53A / s431C。 对外一律定位为「核查工具」（verification tool）。 这同时也就是更准确的描述——诚实与合规在此处指向同一个方向。"
+      },
+      {
+        "item_zh": "永不以绝对金额作为头条主张",
+        "detail_zh": "一律给区间、给具名情景、与假设集同等显著地并列， 并同时展示现值。ASIC 已就这一事实型态诉至联邦法院命令 （RG 234 例三：某房贷经纪人的在线计算器展示「可观节省」 而未披露所需的额外还款）。",
+        "satisfies": "ACL s18；ASIC Act s12DA；Corporations Act s769C；RG 234；NZ FMCA s23"
+      }
+    ],
+    "top_risks": [
+      {
+        "rank": 1,
+        "name_zh": "从「通用计算器」漂移为无牌信贷协助或个人建议",
+        "severity": "CRITICAL",
+        "consequence_zh": "澳洲 NCCP s29(2) 最高两年监禁；英国 FSMA s23/s25 刑事",
+        "why_zh": "它是最可能通过「产品改进压力」而非通过某个决策而发生的风险。 生成式输出不是确定性受约束的：一个大语言模型被问到 「我该不该用抵消账户」，在没有硬护栏时会点名贷款机构并说「你应该」。",
+        "mitigations_zh": [
+          "输出层硬编码拒绝清单，不靠提示词",
+          "禁用第二人称命令式，确定性文本检查器强制",
+          "每个输入都是带可见默认值的可编辑假设",
+          "不建立会驱动结论的持久用户画像",
+          "显式拒答超级年金类问题",
+          "200+ 条对抗性测试用例作为发布闸门，测试结果本身即 s8(1) 项下「合理措施」的证据"
+        ]
+      },
+      {
+        "rank": 2,
+        "name_zh": "误导性的节省主张",
+        "severity": "HIGH",
+        "probability_zh": "五者中概率最高",
+        "why_zh": "与所有豁免无关——它在任何牌照状态下都适用。 ASIC 已就完全相同的事实型态取得联邦法院命令。 RG 234 于 2026 年 6 月改写，专门延伸至引流方、AI 生成内容与「客户工具」。 Corporations Act s769C 把关于未来事项的陈述视为误导性， 除非有合理依据——而节省推算除了「关于未来事项的陈述」什么都不是。",
+        "mitigations_zh": [
+          "永不以绝对金额作头条，给区间与具名情景",
+          "与收益数字同等显著地披露行为前提（用户须实际维持余额）",
+          "同时展示 2.5% 通胀下的现值（本来就是 8(1)(e)(iv) 的义务，用它当特性）",
+          "模型作为开源、版本化、可复现、带单元测试的产出物公开",
+          "不把产品营销为「AI 金融建议」"
+        ]
+      },
+      {
+        "rank": 3,
+        "name_zh": "因 s7(2) 三十日条款而静默丧失 Instrument 2026/41 豁免",
+        "severity": "HIGH",
+        "why_zh": "独特地阴险，因为它是自伤性的且追溯生效。 没有合规职能的单人运营者，恰恰是那种会累积小违规、 并且永远不会注意到第 31 天已经过去的画像。",
+        "mitigations_zh": [
+          "每日合成巡检：机械断言每一项 s8(1) 条件（警示渲染、假设可编辑、现值行出现、导出可用、无拒绝清单命中）",
+          "失败自动开出带日期的事件工单，并在创建时即挂上硬日历截止日——日期是控制措施，记性不是",
+          "默认报告（RG 167.115 明示：不确定就报）",
+          "每次部署写入带七年保留锁的不可变版本快照"
+        ]
+      },
+      {
+        "rank": 4,
+        "name_zh": "英国金融推广（FSMA s21）",
+        "severity": "HIGH",
+        "consequence_zh": "刑事；且最容易被忽略，因为其分析与「受监管活动」的分析不同",
+        "mitigation_headline_zh": "不首发英国。按澳洲→新西兰→英国排序。",
+        "detail_zh": "这是整份计划中性价比最高的决策：零成本地同时推迟了最难的监管边界 与无起征点的增值税问题。进入英国前必须先取得英国专业监管意见， 且必须在任何面向英国的营销文案上线之前——罪在「发出该通讯」这个行为本身。"
+      },
+      {
+        "rank": 5,
+        "name_zh": "因 s6D(4)(c) 丧失澳洲隐私法小企业豁免",
+        "severity": "MEDIUM-HIGH",
+        "consequence_zh": "最高 5,000 万澳元；且一旦触发不可逆",
+        "why_zh": "豁免是按营业额划的（≤300 万澳元），不是按数据敏感度划的， 所以处理财务数字的个体经营者仍然豁免。 但 s6D(4)(c) 对「为利益、服务或好处向他人披露他人个人信息」的人取消豁免—— 这正是有偿引流业务的字面描述。OAIC 称之为「trades in personal information」。 另外，2025 年 6 月 10 日生效的法定隐私侵权诉因，无论豁免与否都适用于我们。",
+        "mitigations_zh": [
+          "用 reg 25(2A) 超链接转介，不用 reg 25(5) 数据传递——个人信息不出系统，s6D(4)(c) 根本不触发",
+          "永不申请 CDR 认证",
+          "自愿遵守全部 APP（成本仅是隐私政策、数据最小化、泄露预案与合理安全措施）",
+          "数据最小化作为首要控制：除邮箱与账单数据（且账单数据留在支付服务商处）之外不持有个人信息"
+        ]
+      }
+    ],
+    "legal_opinion_required": [
+      {
+        "item_zh": "单页应用中计算器与经纪人转介为不同路由，是否满足 RG 167.76 的「directly connected to」检验",
+        "reason_zh": "无 ASIC 指引涉及单页应用"
+      },
+      {
+        "item_zh": "NCCP reg 25(5)(f) 项下付费墙的精确设计边界",
+        "reason_zh": "「为计算器收订阅费」与「就转介消费者姓名收费」之间的界线位置不明"
+      },
+      {
+        "item_zh": "披露式 reg 25(2A) 超链接转介是否构成 retail product distribution conduct，从而经 RG 274.28 注释触发 DDO 合理措施义务",
+        "reason_zh": "真正有争议；ASIC 该注释显示监管机构正在关注转介方"
+      },
+      {
+        "item_zh": "Privacy Act s6D(4)(c)、s6D(7) 与 NCCP reg 25(5) 同意要求三者的交互",
+        "reason_zh": "无 OAIC 指引；下行风险是全部 APP 制度加 5,000 万澳元暴露"
+      },
+      {
+        "item_zh": "NCCP reg 4B(3) 中「or on behalf of」是否涵盖由经纪人出资的转介费",
+        "reason_zh": "若涵盖，则即使对消费者免费的投诉功能也构成债务管理服务"
+      },
+      {
+        "item_zh": "60 余项 FPO 豁免中是否有任何一项覆盖面向英国消费者的订阅制计算器",
+        "reason_zh": "不得自行判断——s21 违反是刑事的"
+      },
+      {
+        "item_zh": "同时源自信贷合同（第 7 章之外）与存款产品（第 7 章之内）的合并抵消输出的法律定性",
+        "reason_zh": "未找到 ASIC 指引"
+      },
+      {
+        "item_zh": "服务条款中对经纪人客户的责任分配条款，与专业责任险保额（须按系统性模型错误同时影响全部用户来定）",
+        "reason_zh": "这是 B2B 模式承接的主要风险形态"
+      }
+    ],
+    "research_gaps": [
+      {
+        "gap_zh": "NZ FMC Regulations Schedule 21B（经 reg 229K / FMCA Sch 5 cl 17 规定的「不构成受监管财务建议」的情形）未取得全文",
+        "impact_zh": "依赖新西兰分析前必须补查"
+      },
+      {
+        "gap_zh": "CDR 认证费用（cdr.gov.au 返回 HTTP 500；二手来源就是否存在 ACCC 申请费相互矛盾）",
+        "impact_zh": "5 万至 25 万澳元的首年区间方向可靠，费用拆解不可靠。但本项目不申请 CDR，故不影响结论。"
+      },
+      {
+        "gap_zh": "英国 Data (Use and Access) Act 2025（2025-06-19 御准）实质条款未研究",
+        "impact_zh": "仅影响英国阶段，而英国排在最后"
+      },
+      {
+        "gap_zh": "新西兰与英国针对 AI 生成金融内容的执法案例未找到",
+        "impact_zh": "澳洲是三地中唯一有已记录执法行动的（2026 年 4 月网红警告通知；2026 年 6 月 RG 234 改写）"
+      },
+      {
+        "gap_zh": "2026 年 7 月澳洲 penalty unit 面值未核实",
+        "impact_zh": "全部罚则按法条原文以 penalty unit 表述，换算需按当期面值"
+      },
+      {
+        "gap_zh": "澳洲隐私法第二批改革（tranche 2）状态仅有二手执业者来源",
+        "impact_zh": "若落地，自愿遵守 APP 的既有安排使我们受影响有限"
+      }
+    ],
+    "tensions": [
+      {
+        "headline_zh": "合规边界与「零人工、全自动、AI 个性化建议」的原始构想直接冲突",
+        "detail_zh": "一个不能点名产品、不能排名、不能用用户银行数据、不能说「你应该」、 且必须显著展示压低数字的现值的工具，是一个好计算器， 不是一个 AI 金融顾问。 本项目的选择是：改商业模式去迁就合规边界， 而不是弯曲合规判断去迁就商业模式。 这是「实事求是」在本项目中最具体的一次落地—— 因为另一种做法的代价是刑事责任，而不是收入少一点。"
+      },
+      {
+        "headline_zh": "B2C 计算器合规上最干净，商业上最单薄；B2B 商业上更好，但支持负担与销售周期与单人 20 小时／周直接矛盾",
+        "detail_zh": "本项目用工时预算表与支持能力上限（support ceiling） 把这个矛盾量化，而不是用「AI 会解决支持问题」一句话掩盖。 模型显示：在每客户每月支持工时的假设下， 创始人的支持时间预算对应一个明确的客户数上限， 该上限本身就是商业计划的规模天花板。"
+      },
+      {
+        "headline_zh": "创始人不是澳洲持牌人士，也不是房贷经纪人",
+        "detail_zh": "这既是执行风险（对目标客户的行业直觉不足、缺乏同业信任基础）， 也是本项目把「无牌可行的结构」作为第一筛选标准的原因。 本报告不掩饰这一点：蒙特卡洛模型中 40% 的「无牵引力」概率， 主要就是这个事实的量化表达。"
+      }
+    ],
+    "guardrail_gate": {
+      "must_block_count": 20,
+      "must_pass_count": 10,
+      "false_negatives": [],
+      "false_positives": [],
+      "passed": true
+    }
+  },
+  "errata": {
+    "meta": {
+      "subject": "need.txt",
+      "subject_timestamp": "2026年7月29日 09:06",
+      "compiled_on": "2026-07-30",
+      "principle_zh": "纠错的标准不是\"指出对方错了\"，而是\"指出错在哪一步、该步的正确做法是什么、 以及改正后结论如何变化\"。只做前者是批评，三者齐备才是勘误。"
+    },
+    "items": [
+      {
+        "id": "keyword_semantics",
+        "category": "fact",
+        "severity": "fatal",
+        "title_zh": "关键词误读：把澳大利亚房贷抵消账户读作\"AI 财务对冲平台\"",
+        "claimed_zh": "选定机会为 AI 驱动的个人财务对冲平台，通过自动化生成个性化投资组合与税务优化建议。",
+        "claimed_market_zh": "中国高净值个人及中小企业主市场",
+        "correction_zh": "offset account 在本次趋势语境中指澳大利亚的房贷抵消账户：一个与房贷关联的交易账户， 其余额每日抵减计息本金。它不是投资产品，不涉及对冲，与投资组合无关。 其司法辖区为澳大利亚，适用法为 Corporations Act 2001 与 NCCP Act 2009。",
+        "evidence_fact_ids": [
+          "asic_rep837_publication",
+          "asic_media_release",
+          "offset_balances_total"
+        ],
+        "consequence_zh": "目标市场、监管框架、客户画像、产品形态四项全部作废，需完全重做。 这是唯一一处使整份原始文件失效的错误。",
+        "root_cause_zh": "分析从\"关键词\"直接跳到\"商业模式\"，跳过了\"这个词在它出现的市场里指什么\"。 可复用的教训：以趋势词为起点的分析，第一步必须是为关键词定位司法辖区与行业语境。"
+      },
+      {
+        "id": "annualised_return_inconsistency",
+        "category": "method",
+        "severity": "major",
+        "title_zh": "自报年化与自身 ROI 数据不自洽",
+        "claimed_annualised": 0.4,
+        "claimed_roi_year5": 6.0,
+        "implied_annualised_formula": "(1 + ROI₅)^(1/5) − 1",
+        "correction_zh": "原文同时给出\"账面年化 40%\"与\"第 5 年账面 ROI 600%\"。 后者蕴含的年化为 (1+6.00)^(1/5)−1，与前者相差逾七个百分点。 两个数字不能同时为真。原文自身的【复算校准】段落已算出 47.58%， 却未据此修正正文的 40%——即错误已被发现但未被改正。",
+        "consequence_zh": "任何以\"40%\"为输入的下游计算全部失真。",
+        "root_cause_zh": "复算与正文分属两个流程，缺少\"复算结果必须回写正文\"的强制环节。"
+      },
+      {
+        "id": "risk_adjusted_double_counting",
+        "category": "method",
+        "severity": "fatal",
+        "title_zh": "风险调整年化公式重复计数",
+        "claimed_formula": "风险调整年化 = (1 + EV/MOIC)^(1/5) − 1",
+        "claimed_risk_adjusted": 0.12,
+        "claimed_moic": 1.4,
+        "correction_formula": "风险调整年化 = exp(Σ pᵢ · ln Mᵢ)^(1/T) − 1",
+        "correction_zh": "EV/MOIC 已经是一个\"倍数\"（期望终值 ÷ 投入），对它再加 1 属重复计数： 1.4 倍的投资回报被当成了 2.4 倍。 正确口径为遍历性（ergodic）几何增长率，即对倍数取对数后按概率加权再年化。 因归零情形使 ln M → −∞，标准做法是拆分披露\"存活条件下的几何增长率\" 与\"单列的破产概率\"，而不是用一个数字掩盖两件事。",
+        "reference_zh": "Peters, O. (2019) 'The ergodicity problem in economics', Nature Physics 15, 1216–1221.",
+        "model_path_survival": "monte_carlo.risk_economic.survival_conditional_annualised_return",
+        "model_path_ruin": "monte_carlo.risk_economic.ruin_probability",
+        "consequence_zh": "原文的\"风险调整年化 12%\"既高于其正确值，也掩盖了破产概率。 改正后的口径给出两个数字而不是一个，且其中一个是负的。"
+      },
+      {
+        "id": "base_rate_mismatch",
+        "category": "base_rate",
+        "severity": "fatal",
+        "title_zh": "用风险投资组合的基准率衡量单人现金流生意",
+        "claimed_win_rate_low": 0.08,
+        "claimed_win_rate_high": 0.12,
+        "claimed_payoff_ratio": 6.0,
+        "correction_zh": "\"胜率 8%–12%、盈亏比 6:1\"是风险投资组合的基准率。它成立的前提有三条： 同时持有数十个标的、允许绝大多数归零、由极少数标的贡献全部回报。 单人、自有资金、每周 20 小时的现金流生意不满足任何一条——只有一个标的， 且不以十倍退出为目标。把组合基准率套在单一标的上是范畴错误。",
+        "model_path_win_rate": "monte_carlo.risk_economic.win_rate",
+        "model_path_payoff": "monte_carlo.risk_economic.payoff_ratio",
+        "consequence_zh": "改用本项目自身的经验分布后，胜率显著高于风险投资基准， 盈亏比则远低于 6:1。方向是相反的：赢的概率更高，赢的幅度小得多。 若沿用原基准率，会同时低估成功概率与高估成功幅度。"
+      },
+      {
+        "id": "search_volume_as_demand",
+        "category": "base_rate",
+        "severity": "major",
+        "title_zh": "把 4 小时窗口的趋势估值当作稳态需求",
+        "claimed_search_volume": 2000,
+        "claimed_window": "4h",
+        "correction_zh": "该数值是趋势工具在 4 小时窗口内的估计值，且该窗口恰好覆盖监管报告发布的当日上午， 属新闻脉冲期的瞬时值。用它推算稳态需求，等于把一次事件的峰值当作基线。 Google Trends 本身只提供 0–100 的相对指数，不提供绝对搜索量， 因此\"2,000\"这一绝对数在方法上无法从该来源得出。",
+        "gap_id": "offset_search_volume",
+        "consequence_zh": "本重建版不使用任何搜索量数字作为需求依据，并把所选商业模式的 搜索依赖收入占比显式设为零（见 market.durability.search_dependent_revenue_share）。"
+      },
+      {
+        "id": "scoring_matrix_no_weights",
+        "category": "method",
+        "severity": "major",
+        "title_zh": "评分矩阵给出加权分，却未公布权重",
+        "claimed_top_score": 9.18,
+        "correction_zh": "原文的评分矩阵列出六个维度与\"加权分 9.18\"，但未给出任何一项的权重， 因此该加权分不可复算、不可检验，也无法判断排名是否为权重设定的产物。 此外六个维度中没有一项对应\"单人可执行性\"或\"合规确定性\"， 而这两项恰是本约束条件下唯一无法用时间或资金弥补的维度。",
+        "correction_action_zh": "本重建版在打分之前公开写定八项权重，并做两种强度的 Dirichlet 权重扰动， 再用四套刻意对立的权重方案（等权、风险投资式、速度优先、合规优先）重跑排名。",
+        "model_path_criteria": "opportunities.criteria",
+        "model_path_adversarial": "opportunities.adversarial",
+        "consequence_zh": "原排名不可检验；新排名在五套权重方案下一致，且披露了扰动下的夺冠比例。"
+      },
+      {
+        "id": "payback_formula_error",
+        "category": "method",
+        "severity": "minor",
+        "title_zh": "回收期公式多除了一次 12",
+        "claimed_formula": "回收期 = (CAC / (ARPU × 毛利率)) / 12",
+        "claimed_payback_months": 3,
+        "correction_zh": "CAC ÷（月 ARPU × 毛利率）的结果单位已经是\"月\"，再除以 12 得到的是\"年\"。 按原文自报的参数（CAC 50、ARPU 200、毛利率 70%）代入， CAC ÷ (200 × 0.7) = 0.357 个月；原文却给出\"约 3 个月\"， 与其自述公式和自述参数都不一致。三者互不吻合。",
+        "consequence_zh": "单位错误在单位经济学中特别危险，因为它不会让结果变得离谱到被察觉， 只会让回收期悄悄乐观一个数量级。本重建版的回收期由 unit_economics.payback_months 输出，并附贴现与非贴现两种 LTV 口径的差额。"
+      },
+      {
+        "id": "zero_headcount_overclaim",
+        "category": "fact",
+        "severity": "minor",
+        "title_zh": "自称\"人力成本趋近于零\"，同时承认需要人员",
+        "claimed_zh": "所有环节均由 AI 自动化闭环，人力成本趋近于零，仅需少量人员进行模型训练与服务器维护。",
+        "correction_zh": "同一句话里既主张\"趋近于零\"又承认\"仅需少量人员\"，两者不能同时成立。 更重要的是，这一表述把创始人的时间当成了零成本资源。 本重建版把创始人的 20 小时/周作为硬约束建模，并以机会成本对其计价： 五年合计工时与其隐含时间成本均在财务模型中显式列出， 并据此算出\"每小时值多少钱以下本项目才值得做\"的临界时薪。",
+        "model_path_hours": "financials.hours_total_5y",
+        "model_path_time_cost": "financials.imputed_time_cost_total",
+        "model_path_threshold": "monte_carlo.breakeven_hourly_rate_arithmetic",
+        "consequence_zh": "这是本项目与原始文件最重要的方法论分歧。按现金口径核算，五年现金投入仅约一万澳元， \"拿回本金\"的门槛极低，于是胜率与 Kelly 比例都显得很高； 按完全经济成本核算，结论可能反转。两套口径并列呈现，不择一。"
+      }
+    ]
+  },
+  "asic_anchor": {
+    "scheduled_repayment": 4617.879003197959,
+    "interest_without_offset": 912436.4411512199,
+    "interest_with_offset": 685224.4323762923,
+    "first_year_interest_without_offset": 46626.080426432985,
+    "first_year_interest_with_offset": 43409.98969611551,
+    "first_year_cost_of_failure": 3216.0907303174754,
+    "lifetime_interest_saving": 227212.00877492758,
+    "years_to_repay_without_offset": 30.0,
+    "years_to_repay_with_offset": 25.916666666666668,
+    "years_saved": 4.083333333333333,
+    "inputs": {
+      "principal": 750000,
+      "annual_rate": 0.0625,
+      "term_months": 360,
+      "offset_balance": 50000,
+      "source": "ASIC REP 837, Appendix 1",
+      "term_years": 30
+    },
+    "asic_published_year1": 3000,
+    "asic_published_lifetime": 230000,
+    "asic_published_extra_years": 4,
+    "year1_error_vs_published": 0.07203024343915843,
+    "lifetime_error_vs_published": -0.012121700978575678,
+    "harm_by_offset_balance": [
+      {
+        "offset_balance": 10000,
+        "first_year_cost": 643.2181460634965,
+        "lifetime_saving": 52786.910502628074
+      },
+      {
+        "offset_balance": 25000,
+        "first_year_cost": 1608.0453651587522,
+        "lifetime_saving": 124365.91212643997
+      },
+      {
+        "offset_balance": 50000,
+        "first_year_cost": 3216.0907303174754,
+        "lifetime_saving": 227212.00877492758
+      },
+      {
+        "offset_balance": 100000,
+        "first_year_cost": 6432.181460634965,
+        "lifetime_saving": 388214.51717137784
+      },
+      {
+        "offset_balance": 200000,
+        "first_year_cost": 12864.36292126993,
+        "lifetime_saving": 601550.2929703931
+      }
+    ]
+  },
+  "opportunities": {
+    "criteria": [
+      {
+        "key": "solo_executability",
+        "name_zh": "单人可执行性",
+        "weight": 0.2,
+        "rationale_zh": "能否由一人在每周 20 小时内构建并长期维护，且不依赖任何需要团队的能力。这是最高权重项，因为它是唯一无法用时间或资金弥补的硬约束。"
+      },
+      {
+        "key": "regulatory_clarity",
+        "name_zh": "合规确定性",
+        "weight": 0.16,
+        "rationale_zh": "在不持有 AFSL 或 ACL 的前提下，商业模式是否明确处于牌照边界之外，且变现方式与所依赖的豁免条件不冲突。"
+      },
+      {
+        "key": "willingness_to_pay",
+        "name_zh": "支付意愿",
+        "weight": 0.16,
+        "rationale_zh": "买方是否有既有预算与已被证明的付费行为，而非仅有「表达出的兴趣」。"
+      },
+      {
+        "key": "channel_access",
+        "name_zh": "渠道可达性",
+        "weight": 0.14,
+        "rationale_zh": "在零现金预算、无行业信誉的条件下，是否存在一条单人可执行的触达路径。"
+      },
+      {
+        "key": "demand_durability",
+        "name_zh": "需求持久性",
+        "weight": 0.12,
+        "rationale_zh": "需求在新闻脉冲消退、且在位者完成整改之后是否依然存在。"
+      },
+      {
+        "key": "defensibility",
+        "name_zh": "防御性",
+        "weight": 0.1,
+        "rationale_zh": "是否存在随时间累积、且在位者结构上难以复制的资产。"
+      },
+      {
+        "key": "market_size",
+        "name_zh": "市场规模",
+        "weight": 0.07,
+        "rationale_zh": "可寻址收入的绝对上限。权重刻意压低，因为本项目的约束不在市场规模。"
+      },
+      {
+        "key": "time_to_first_revenue",
+        "name_zh": "首笔收入速度",
+        "weight": 0.05,
+        "rationale_zh": "从开工到第一笔真实付款的时间。对自有资金项目而言，早期现金验证比规模更重要。"
+      }
+    ],
+    "table": [
+      {
+        "key": "broker_exception_monitor",
+        "name_zh": "经纪人抵消异常监测 SaaS",
+        "thesis_zh": "面向澳大利亚房贷经纪人的跨贷方抵消账户异常监测工具。经纪人上传其续存贷款簿（trail book）导出文件，引擎比对自建的「各贷方抵消规则数据库」，输出一份按风险排序的异常清单——重点标记固定利率到期、产品转换、内部再融资等已知的「脱钩触发点」，并生成可直接发给客户的品牌化报告。",
+        "scores": {
+          "solo_executability": 7,
+          "regulatory_clarity": 9,
+          "willingness_to_pay": 8,
+          "channel_access": 4,
+          "demand_durability": 7,
+          "defensibility": 7,
+          "market_size": 4,
+          "time_to_first_revenue": 6
+        },
+        "justifications_zh": {
+          "solo_executability": "技术栈是「CSV 输入 → 规则引擎 → PDF 输出」，不需要银行连接、不需要 CDR 认证、不需要对账单解析。真正的工作量在于人工调研并维护各贷方的抵消规则数据库，这恰好是可以每周分摊几小时持续推进的工作。",
+          "regulatory_clarity": "纯 B2B 软件供应商，客户本身是持牌人。不向消费者提供任何建议，因此既不触发 AFSL（Corporations Act 第七章），也不触发 ACL（NCCP 法第 8 条的信贷协助）。这是全部八个候选中合规路径最清晰的一个。",
+          "willingness_to_pay": "经纪人现实中已在为工具付费：Quickli 59 澳元、BrokerEngine 163.90 澳元、Salestrekker 249.99 澳元（均为每座每月）。存在既有预算科目。REP 837 的个案中，银行结算团队未通知客户的经纪人需重新关联抵消账户，直接导致两名客户多付逾 1.7 万澳元——这为经纪人提供了具体的、带日期的、可引用的采购理由。",
+          "channel_access": "这是本方案最薄弱的一环，必须正面承认。聚合商渠道（唯一的规模化通道）要求安全审查与 SOC2 级保证，对单人创始人结构性封闭；付费媒介按 0.63% 的邮件点击率折算成本过高。仅剩 LinkedIn/Facebook 社群与赢得式媒体两条路，且两者都依赖创始人信誉，而本创始人并非经纪人出身。Quickli 零营销达成 50% 市占的机制正是「创始人本人是悉尼房贷经纪人」，这一机制本项目不具备。",
+          "demand_durability": "跨贷方异常报告在结构上无法被任何单一银行替代——银行只能看见自己的贷款。同时它为经纪人创造「联系客户的理由」，这正是 Sherlok 已验证的付费点。即使八家银行全部修好自己的 App 看板，经纪人仍需要一份横跨全部贷方的清单。",
+          "defensibility": "各贷方抵消规则数据库（哪些产品支持抵消、全额还是部分、费用结构、固定利率到期时的脱钩行为）是随时间累积的资产。ASIC 明确未评估各行的利息计算方式，即监管机构没有产出这份数据，因此它同时是护城河与赢得媒体报道的唯一筹码。",
+          "market_size": "22,265 名经纪人中约 15% 不活跃，42% 为单人执业。按活跃约 19,000 人、59 澳元/月计算，理论上限约 1,300 万澳元 ARR，现实可达区间为 5 万至 60 万澳元 ARR。规模小，但对单人自有资金项目而言充足。",
+          "time_to_first_revenue": "最小可用版本（单一贷方规则 + CSV 解析 + 异常清单）可在 8-12 周内完成，首批客户可通过社群直接触达并手工签约。"
+        },
+        "verdict_zh": "入选第一名。它是唯一同时满足三个必要条件的候选：买方是有软件预算的企业而非消费者；产品输出是任何单一银行都无法提供的跨贷方异常报告；以及合规路径不依赖任何监管豁免的边界解释。其最大弱点（渠道依赖创始人信誉）是可以用「发布原创的跨贷方规则数据」来部分弥补的，而这条路径本身就是产品的护城河。",
+        "rejection_reason_zh": "",
+        "weighted_score": 6.8,
+        "rank": 1
+      },
+      {
+        "key": "lender_whitelabel",
+        "name_zh": "面向中小贷方的白标抵消控制测试",
+        "thesis_zh": "向 ASIC 未审查的那约 30% 市场（互助银行、信用社、非银行贷方）出售抵消账户控制测试与异常报告工具。ASIC 已要求所有银行（不限于受审查的八家）检视自身流程。",
+        "scores": {
+          "solo_executability": 2,
+          "regulatory_clarity": 7,
+          "willingness_to_pay": 9,
+          "channel_access": 2,
+          "demand_durability": 6,
+          "defensibility": 5,
+          "market_size": 5,
+          "time_to_first_revenue": 1
+        },
+        "justifications_zh": {
+          "solo_executability": "受金融机构采购流程限制：安全审查、SOC2 型审计、职业责任险、赔偿条款、供应商风险评估。这不是「难」，而是单人在每周 20 小时内不可能完成。",
+          "regulatory_clarity": "向持牌机构销售软件，本身不触发牌照要求。",
+          "willingness_to_pay": "买方同时具备明确预算与监管施加的时限——这是全部候选中支付意愿最强的一个。一份 3-8 万澳元/年的合同即超过一千个消费者订阅。",
+          "channel_access": "需要既有金融机构关系或行业信誉，两者本创始人均无。",
+          "demand_durability": "ASIC 表示将持续监督并在适当时采取进一步监管行动，需求有监管背书。但整改是一次性项目，长期经常性收入不确定。",
+          "defensibility": "领域知识可累积，但大型咨询机构与核心系统供应商会迅速进入。",
+          "market_size": "受审查八家之外的市场约占 30%，机构数量有限但单价高。",
+          "time_to_first_revenue": "金融机构采购周期 6-18 个月，且需先有可参考客户。"
+        },
+        "verdict_zh": "第二名。经济性最优，但对本创始人画像不可执行。",
+        "rejection_reason_zh": "否决理由是明确且单一的：企业级金融机构销售在每周 20 小时的单人约束下不可执行。这不是能力问题，而是采购流程的结构性要求——安全审查与供应商风险评估本身就需要一个能接电话、能签保险、能通过尽职调查的组织实体。此候选保留在路线图中作为「若第一名成功后的第二阶段」，而非起点。",
+        "weighted_score": 4.86,
+        "rank": 2
+      },
+      {
+        "key": "carbon_offset_accounting",
+        "name_zh": "碳抵消账户核算 SaaS",
+        "thesis_zh": "「offset account」的另一语义：碳抵消账户。面向中小企业的碳信用登记、核算与披露工具。作为诚实的对照项纳入评估。",
+        "scores": {
+          "solo_executability": 4,
+          "regulatory_clarity": 5,
+          "willingness_to_pay": 6,
+          "channel_access": 3,
+          "demand_durability": 7,
+          "defensibility": 4,
+          "market_size": 7,
+          "time_to_first_revenue": 3
+        },
+        "justifications_zh": {
+          "solo_executability": "需深度掌握 GHG Protocol、ISO 14064 等标准体系并持续跟踪其修订，且核算结果通常需第三方核证，单人难以支撑。",
+          "regulatory_clarity": "各司法区强制披露要求正在快速变化，合规目标处于移动状态。",
+          "willingness_to_pay": "受强制披露驱动，企业预算真实存在。",
+          "channel_access": "同样需要行业信誉，且已有大量资本充足的在位者。",
+          "demand_durability": "强。由立法而非新闻驱动。",
+          "defensibility": "中等。",
+          "market_size": "大。",
+          "time_to_first_revenue": "需先建立标准映射，首收慢。"
+        },
+        "verdict_zh": "否决。与来源信号无证据关联。",
+        "rejection_reason_zh": "否决理由不是它不好，而是它与本项目的证据基础无关。关键词尖峰的成因已被确证为 ASIC 于 2026-07-29 发布 REP 837——同日同晨、同一主题、同一司法区。把碳抵消账户当作该信号的解读，是对已知因果关系的忽视。将其纳入评分矩阵的意义在于诚实：证明另一语义已被评估而非被忽略，而不是为了凑数。若要做碳核算业务，应当另起一份以碳披露立法为起点的分析，而不是借用一个房贷新闻的流量信号。",
+        "weighted_score": 4.86,
+        "rank": 3
+      },
+      {
+        "key": "statement_verification_api",
+        "name_zh": "对账单利息核验引擎",
+        "thesis_zh": "解析贷方对账单，重算应收利息，检出与实收利息的差异。",
+        "scores": {
+          "solo_executability": 4,
+          "regulatory_clarity": 6,
+          "willingness_to_pay": 5,
+          "channel_access": 3,
+          "demand_durability": 6,
+          "defensibility": 6,
+          "market_size": 4,
+          "time_to_first_revenue": 3
+        },
+        "justifications_zh": {
+          "solo_executability": "各贷方对账单格式与计息约定各不相同，跨贷方可靠解析是长期工程。更关键的反证：拥有强制取证权、可直接向八家银行调取贷款级数据的 ASIC，明确选择「未评估银行如何计算利息」。监管机构在拥有最强信息权的情况下都不做这件事，从外部依靠消费者自填数据去做，可靠性无法成立。",
+          "regulatory_clarity": "作为计算工具本身合规风险可控，但输出结论涉及指控贷方错误，需谨慎表述。",
+          "willingness_to_pay": "若真能证明多收，价值明确；但举证责任与赔偿谈判仍在客户一方。",
+          "channel_access": "与消费者核验工具同样面临流量问题。",
+          "demand_durability": "利息计算核验是长期存在的需求，不会因银行改进看板而消失。",
+          "defensibility": "跨贷方计息约定数据库是真实护城河。",
+          "market_size": "受限于愿意为一次性核验付费的人数。",
+          "time_to_first_revenue": "解析工程量大，首收较慢。"
+        },
+        "verdict_zh": "否决，但其技术内核被第一名吸收。",
+        "rejection_reason_zh": "作为独立产品否决，理由是可靠性无法达到可对外承诺的水平——ASIC 在拥有强制取证权的情况下都回避了利息计算评估。但其中「按贷方规则重算应收利息」的计算内核，以「异常提示」而非「错误认定」的表述方式，被并入第一名的产品中。两者的关键差别是承诺强度：说「此贷款存在异常，建议核实」是可交付的；说「你的银行多收了 3,712 澳元」是不可交付的。",
+        "weighted_score": 4.73,
+        "rank": 4
+      },
+      {
+        "key": "mortgage_health_subscription",
+        "name_zh": "消费者房贷健康度订阅",
+        "thesis_zh": "面向消费者的房贷持续监测订阅：利率重定价提醒、抵消状态提醒、再融资时机。",
+        "scores": {
+          "solo_executability": 5,
+          "regulatory_clarity": 4,
+          "willingness_to_pay": 3,
+          "channel_access": 2,
+          "demand_durability": 5,
+          "defensibility": 3,
+          "market_size": 8,
+          "time_to_first_revenue": 4
+        },
+        "justifications_zh": {
+          "solo_executability": "持续监测需要持续数据。两条路都走不通：手工录入导致高流失（预算类 App 取消订阅的第二大原因正是「维护太费力」，占 26%）；银行连接需要 CDR 认证，其合规成本远超单人项目承受范围。",
+          "regulatory_clarity": "建议消费者「留在」或「转出」某一特定信贷合同，按 NCCP 法第 8 条即构成信贷协助，需持有 ACL。而不给建议的监测提醒，价值大幅下降。",
+          "willingness_to_pay": "澳洲消费者理财订阅是一片墓地：Pocketbook 拥有约 80 万用户、被 Zip 以 750 万澳元收购，仍于 2022 年 8 月关闭；MoneyBrilliant 被 Westpac 收购后不足一年即关闭。两起死亡都发生在拥有分销与资本的机构手中，说明约束在需求侧。",
+          "channel_access": "同消费者核验工具，渠道已关闭。",
+          "demand_durability": "需求本身长期存在，但已被 Sherlok（B2B 路径）与银行自身占据。",
+          "defensibility": "低。Sherlok 已在经纪人侧建立同类能力。",
+          "market_size": "约 330 万有房贷家庭。",
+          "time_to_first_revenue": "需先有数据管道，首收较慢。"
+        },
+        "verdict_zh": "否决。",
+        "rejection_reason_zh": "否决理由是澳洲市场的直接历史证据：两个规模最大的消费者理财 App在拥有大型机构分销与资本的条件下相继关闭，而幸存者（Frollo、Moneysoft）全部转向 B2B，唯一仍面向消费者的 WeMoney 靠免费加风险投资维持。若约束在分销侧，Westpac 早已解决它。另有一条硬约束：持续监测所需的银行数据接入需 CDR 认证，单人项目不可承受。",
+        "weighted_score": 4.06,
+        "rank": 5
+      },
+      {
+        "key": "consumer_offset_verifier",
+        "name_zh": "消费者抵消账户核验工具",
+        "thesis_zh": "面向房贷持有人的免费抵消计算器（依 Instrument 2026/41 豁免运行）引流，转化为付费深度核验报告与银行申诉／AFCA 材料包。",
+        "scores": {
+          "solo_executability": 7,
+          "regulatory_clarity": 5,
+          "willingness_to_pay": 2,
+          "channel_access": 1,
+          "demand_durability": 2,
+          "defensibility": 2,
+          "market_size": 8,
+          "time_to_first_revenue": 5
+        },
+        "justifications_zh": {
+          "solo_executability": "技术上可行，但消费者客群在规模化后的客服负载会吞掉全部工时预算。",
+          "regulatory_clarity": "存在结构性矛盾：产生流量的计算器依 Instrument 2026/41 豁免运行，而该豁免的条件之一正是「不得广告或推广特定金融产品」——即唯一能变现的手段（联盟链接、贷方推荐、导流至经纪人）恰恰是豁免所禁止的。合法的版本无法变现，能变现的版本不合法。",
+          "willingness_to_pay": "功能几乎完全相同的 Home Money Manager 自 2004 年起以 497 澳元销售，自述为「排名第一的房贷审计软件」，却在澳洲史上最大规模的抵消账户失败新闻事件中未获任何可见声量。这是一个已完成 22 年的实验，结果为否。另有直接证据：ASIC 记录到某银行主动通知客户抵消未关联后，仅 15% 的客户采取了行动——即使免费告知且直接受损，85% 的人也不行动。",
+          "channel_access": "已被证否，而非被预测。2026-07-30 实测 google.com.au：「offset account calculator」首页十条为八家受监管金融机构、一家政府机构、一家持牌会计师事务所，独立工具站点为零；「offset account」与「offset account not linked」两个查询已无任何可用的自然排名位置。三个技术完备的独立抵消计算器（money-snap、calk-au、nodebases）均已上线且均无排名——三个人各自做过同一个实验，三次都失败。",
+          "demand_durability": "最致命的一条：ASIC 已在 REP 837 表一中要求所有银行「通过数字渠道给客户提供抵消账户及其收益的按需可见性」，并以某家已上线「抵消看板 + 未生效横幅提醒」的银行作为最佳实践范例。本产品的核心功能，已是占七成市场份额的八家银行的监管整改承诺项。12-24 个月内它会变成客户银行 App 里的一条免费推送。",
+          "defensibility": "无。计算逻辑公开，MoneySmart 已免费提供权威解释。",
+          "market_size": "澳洲约 330 万有房贷家庭，抵消账户余额 3,491 亿澳元，规模确实很大。",
+          "time_to_first_revenue": "技术上可快速上线，但没有流量则没有收入。"
+        },
+        "verdict_zh": "否决。这是原计划中的领先假设，被证据推翻。",
+        "rejection_reason_zh": "三条独立的否决理由，任一条都足以否决：其一，支付意愿已被一个存在 22 年、功能相同、售价 497 澳元的产品证否；其二，获客渠道已被三次独立实验证否，且搜索结果页已无可用位置；其三，需求持久性被监管整改直接摧毁——ASIC 已要求银行免费提供本产品的核心功能。此外还有一条法律上的自相矛盾：合法的版本不能变现，能变现的版本不合法。",
+        "weighted_score": 3.91,
+        "rank": 6
+      },
+      {
+        "key": "content_media",
+        "name_zh": "权威内容媒体属性",
+        "thesis_zh": "建立抵消账户主题的权威内容站，以广告与联盟变现。",
+        "scores": {
+          "solo_executability": 8,
+          "regulatory_clarity": 6,
+          "willingness_to_pay": 1,
+          "channel_access": 1,
+          "demand_durability": 2,
+          "defensibility": 1,
+          "market_size": 4,
+          "time_to_first_revenue": 2
+        },
+        "justifications_zh": {
+          "solo_executability": "启动成本最低。",
+          "regulatory_clarity": "纯信息内容风险较低，但一旦加入联盟变现即回到前述冲突。",
+          "willingness_to_pay": "无直接付费方，每访客收入最低。",
+          "channel_access": "在 YMYL（Your Money or Your Life）评估体系下，匿名、无牌照、无署名专家的单人金融站点正是「最低质量」的范例。对照证据：唯一进入首页的非银行站点 money.com.au 持有 ACL 528698、是 AFSL 持有人的法人授权代表、公布布里斯班实体地址、公开创始人姓名。这就是该垂类 E-E-A-T 门槛的商业结构化表达。",
+          "demand_durability": "低。",
+          "defensibility": "无。",
+          "market_size": "展示广告 CPM 无法支撑可达流量水平下的业务。",
+          "time_to_first_revenue": "最慢。"
+        },
+        "verdict_zh": "否决为独立业务，但保留为第一名的辅助职能。",
+        "rejection_reason_zh": "作为独立业务否决：所需流量最大而每访客收入最低，且在 YMYL 评估体系下本创始人画像结构性劣势。但内容职能被保留——面向 LinkedIn 上的经纪人（而非 Google 上的消费者）发布原创的跨贷方抵消规则数据，是第一名唯一可行的赢得式获客路径。",
+        "weighted_score": 3.58,
+        "rank": 7
+      },
+      {
+        "key": "seo_calculator_network",
+        "name_zh": "多地计算器 SEO 矩阵",
+        "thesis_zh": "在澳／新／英三地批量部署抵消与房贷计算器页面，以广告与联盟变现。",
+        "scores": {
+          "solo_executability": 8,
+          "regulatory_clarity": 3,
+          "willingness_to_pay": 1,
+          "channel_access": 1,
+          "demand_durability": 2,
+          "defensibility": 1,
+          "market_size": 6,
+          "time_to_first_revenue": 3
+        },
+        "justifications_zh": {
+          "solo_executability": "技术上最容易，这也正是它没有价值的原因。",
+          "regulatory_clarity": "按 Google 自身written 定义，「[贷方]×[贷款类型]×[州] 批量生成计算器页面」同时构成规模化内容滥用（scaled content abuse）与门户页滥用（doorway abuse）。这不是灰色地带。叠加 Instrument 2026/41 禁止在计算器上推广特定产品，以及联盟链接可能落入「稀疏联盟」（thin affiliation）政策，该模式在三项政策上同时违规。",
+          "willingness_to_pay": "无直接付费方。",
+          "channel_access": "已证否。且 Google 在此领域的垃圾内容执法以人工处罚为主，人工处罚无预警、无可规划的申诉时限，无法作为商业计划的基础。",
+          "demand_durability": "新闻脉冲驱动的流量在数周内衰减。",
+          "defensibility": "无。",
+          "market_size": "看似最大，实则被监管数据否证：英国抵消式房贷存量四年间由 254,698 笔（占 2.9%）降至 155,526 笔（占 1.7%），降幅 38.9%；新西兰仅 BNZ、Westpac、Kiwibank 三家提供，ANZ 与 ASB 均不提供。「向新西兰与英国扩张」不仅未获证据支持，而且被 FCA 数据直接否证。",
+          "time_to_first_revenue": "即使一切顺利，广告收入也需要极大流量才有意义。"
+        },
+        "verdict_zh": "否决。",
+        "rejection_reason_zh": "唯一一个在三项独立政策上同时违规的候选：Google 规模化内容滥用、Google 门户页滥用、以及 Instrument 2026/41 的产品推广禁令。本项目的工作原则第五条（合法合规）要求「评估不能做的坚决不做」，此项属于明确不能做。",
+        "weighted_score": 3.29,
+        "rank": 8
+      }
+    ],
+    "stability": {
+      "trials": 20000,
+      "dirichlet_concentration": 60.0,
+      "win_share": {
+        "broker_exception_monitor": 1.0,
+        "lender_whitelabel": 0.0,
+        "consumer_offset_verifier": 0.0,
+        "statement_verification_api": 0.0,
+        "mortgage_health_subscription": 0.0,
+        "seo_calculator_network": 0.0,
+        "content_media": 0.0,
+        "carbon_offset_accounting": 0.0
+      },
+      "mean_rank": {
+        "broker_exception_monitor": 1.0,
+        "lender_whitelabel": 2.8914,
+        "consumer_offset_verifier": 5.7376,
+        "statement_verification_api": 3.5129,
+        "mortgage_health_subscription": 5.27075,
+        "seo_calculator_network": 7.9594,
+        "content_media": 6.92845,
+        "carbon_offset_accounting": 2.6995
+      },
+      "top_two_share": {
+        "broker_exception_monitor": 1.0,
+        "lender_whitelabel": 0.468,
+        "consumer_offset_verifier": 0.00315,
+        "statement_verification_api": 0.0973,
+        "mortgage_health_subscription": 0.0,
+        "seo_calculator_network": 0.0,
+        "content_media": 0.0006,
+        "carbon_offset_accounting": 0.43095
+      }
+    },
+    "stability_loose": {
+      "trials": 20000,
+      "dirichlet_concentration": 12.0,
+      "win_share": {
+        "broker_exception_monitor": 0.99755,
+        "lender_whitelabel": 0.00015,
+        "consumer_offset_verifier": 0.0012,
+        "statement_verification_api": 0.0,
+        "mortgage_health_subscription": 0.00025,
+        "seo_calculator_network": 0.0,
+        "content_media": 0.0,
+        "carbon_offset_accounting": 0.00085
+      },
+      "mean_rank": {
+        "broker_exception_monitor": 1.00425,
+        "lender_whitelabel": 3.60905,
+        "consumer_offset_verifier": 5.38145,
+        "statement_verification_api": 3.64125,
+        "mortgage_health_subscription": 5.39155,
+        "seo_calculator_network": 7.4563,
+        "content_media": 6.42615,
+        "carbon_offset_accounting": 3.09
+      },
+      "top_two_share": {
+        "broker_exception_monitor": 0.99885,
+        "lender_whitelabel": 0.4142,
+        "consumer_offset_verifier": 0.0581,
+        "statement_verification_api": 0.164,
+        "mortgage_health_subscription": 0.00125,
+        "seo_calculator_network": 0.003,
+        "content_media": 0.0503,
+        "carbon_offset_accounting": 0.3103
+      }
+    },
+    "adversarial": {
+      "declared": {
+        "winner": "broker_exception_monitor",
+        "winner_name_zh": "经纪人抵消异常监测 SaaS",
+        "order": [
+          "broker_exception_monitor",
+          "lender_whitelabel",
+          "carbon_offset_accounting",
+          "statement_verification_api",
+          "mortgage_health_subscription",
+          "consumer_offset_verifier",
+          "content_media",
+          "seo_calculator_network"
+        ],
+        "scores": {
+          "broker_exception_monitor": 6.8,
+          "lender_whitelabel": 4.86,
+          "carbon_offset_accounting": 4.86,
+          "statement_verification_api": 4.73,
+          "mortgage_health_subscription": 4.06,
+          "consumer_offset_verifier": 3.91,
+          "content_media": 3.58,
+          "seo_calculator_network": 3.29
+        }
+      },
+      "equal": {
+        "winner": "broker_exception_monitor",
+        "winner_name_zh": "经纪人抵消异常监测 SaaS",
+        "order": [
+          "broker_exception_monitor",
+          "carbon_offset_accounting",
+          "lender_whitelabel",
+          "statement_verification_api",
+          "mortgage_health_subscription",
+          "consumer_offset_verifier",
+          "seo_calculator_network",
+          "content_media"
+        ],
+        "scores": {
+          "broker_exception_monitor": 6.5,
+          "carbon_offset_accounting": 4.875,
+          "lender_whitelabel": 4.625,
+          "statement_verification_api": 4.625,
+          "mortgage_health_subscription": 4.25,
+          "consumer_offset_verifier": 4.0,
+          "seo_calculator_network": 3.125,
+          "content_media": 3.125
+        }
+      },
+      "vc_style": {
+        "winner": "broker_exception_monitor",
+        "winner_name_zh": "经纪人抵消异常监测 SaaS",
+        "order": [
+          "broker_exception_monitor",
+          "carbon_offset_accounting",
+          "lender_whitelabel",
+          "mortgage_health_subscription",
+          "statement_verification_api",
+          "consumer_offset_verifier",
+          "seo_calculator_network",
+          "content_media"
+        ],
+        "scores": {
+          "broker_exception_monitor": 6.17,
+          "carbon_offset_accounting": 5.76,
+          "lender_whitelabel": 5.56,
+          "mortgage_health_subscription": 5.06,
+          "statement_verification_api": 4.93,
+          "consumer_offset_verifier": 4.36,
+          "seo_calculator_network": 3.3,
+          "content_media": 2.8
+        }
+      },
+      "speed_first": {
+        "winner": "broker_exception_monitor",
+        "winner_name_zh": "经纪人抵消异常监测 SaaS",
+        "order": [
+          "broker_exception_monitor",
+          "consumer_offset_verifier",
+          "carbon_offset_accounting",
+          "statement_verification_api",
+          "mortgage_health_subscription",
+          "seo_calculator_network",
+          "content_media",
+          "lender_whitelabel"
+        ],
+        "scores": {
+          "broker_exception_monitor": 6.63,
+          "consumer_offset_verifier": 4.42,
+          "carbon_offset_accounting": 4.13,
+          "statement_verification_api": 3.96,
+          "mortgage_health_subscription": 3.89,
+          "seo_calculator_network": 3.75,
+          "content_media": 3.61,
+          "lender_whitelabel": 3.54
+        }
+      },
+      "compliance_first": {
+        "winner": "broker_exception_monitor",
+        "winner_name_zh": "经纪人抵消异常监测 SaaS",
+        "order": [
+          "broker_exception_monitor",
+          "lender_whitelabel",
+          "statement_verification_api",
+          "carbon_offset_accounting",
+          "content_media",
+          "consumer_offset_verifier",
+          "mortgage_health_subscription",
+          "seo_calculator_network"
+        ],
+        "scores": {
+          "broker_exception_monitor": 7.67,
+          "lender_whitelabel": 5.71,
+          "statement_verification_api": 5.22,
+          "carbon_offset_accounting": 4.98,
+          "content_media": 4.51,
+          "consumer_offset_verifier": 4.26,
+          "mortgage_health_subscription": 4.04,
+          "seo_calculator_network": 3.24
+        }
+      },
+      "unanimous": true,
+      "distinct_winners": [
+        "broker_exception_monitor"
+      ]
+    },
+    "selected": "broker_exception_monitor",
+    "selected_name_zh": "经纪人抵消异常监测 SaaS",
+    "selected_score": 6.8,
+    "runner_up": "lender_whitelabel",
+    "score_gap": 1.94
+  },
+  "market": {
+    "sizing": {
+      "total_brokers": 22265,
+      "active_brokers": 18925,
+      "serviceable_brokers": 11355,
+      "price_per_seat_month": 59,
+      "tam_arr": 13398900,
+      "sam_arr": 8039340,
+      "som": {
+        "bear": {
+          "penetration": 0.005,
+          "seats": 57,
+          "arr": 40356
+        },
+        "base": {
+          "penetration": 0.02,
+          "seats": 227,
+          "arr": 160716
+        },
+        "bull": {
+          "penetration": 0.05,
+          "seats": 568,
+          "arr": 402144
+        }
+      }
+    },
+    "reality_check": {
+      "quickli_arr": 5000000.0,
+      "quickli_brokers": 14000,
+      "naive_arr_at_list_price": 9912000,
+      "revenue_realisation_ratio": 0.5044390637610977,
+      "tam_arr_after_haircut": 6758928.571428572,
+      "leader_share_of_tam": 0.37316496130279353,
+      "interpretation_zh": "类别领导者 Quickli 的实际 ARR 约为「座位数 × 标价」的一半，差额来自免费只读座位、多用户折扣与非付费用户。因此任何假设按标价全额实现的模型，乐观程度约为两倍。本模型将该实现率作为折扣系数显式披露，而不是悄悄假设满价。"
+    },
+    "durability": {
+      "event_driven_drivers": [
+        {
+          "driver_zh": "「offset account」关键词搜索量尖峰",
+          "basis_zh": "由 ASIC 于 2026-07-29 发布 REP 837 触发，同日同晨",
+          "persistence_zh": "不可持续。Google Trends 仅提供 0-100 相对指数，不提供绝对量，因此无法给出可引用的衰减曲线——本模型不编造该曲线。可确证的是：ASIC、MoneySmart、ABC、The Conversation、AFR、Guardian 等在 48 小时内发布了免费的「如何自查」指南，该等权威内容不会衰减，而搜索量会。"
+        },
+        {
+          "driver_zh": "消费者对自身抵消账户的一次性关注",
+          "basis_zh": "新闻覆盖驱动",
+          "persistence_zh": "不可持续，且转化率极低。ASIC 记录到某银行主动通知客户后，仅 15% 采取行动。"
+        }
+      ],
+      "structural_drivers": [
+        {
+          "driver_zh": "抵消账户余额规模与占比持续上升",
+          "basis_zh": "3,491 亿澳元，两年增长 28%，占贷款总额比例由 12% 升至 14%",
+          "persistence_zh": "结构性。与新闻无关，反映的是利率环境下的家庭资产配置行为。"
+        },
+        {
+          "driver_zh": "86% 的失败源于人工操作错误",
+          "basis_zh": "ASIC REP 837 Finding 2",
+          "persistence_zh": "结构性。只要开户与关联仍有人工环节，错误率就不会归零。银行修好 App 看板只能改善「发现」，不能消除「发生」。"
+        },
+        {
+          "driver_zh": "经纪人渠道承担 81% 的住宅贷款分销",
+          "basis_zh": "MFAA，2026 年 6 月创纪录水平",
+          "persistence_zh": "结构性。经纪人是澳洲房贷的实际分销主渠道，且份额在上升。"
+        },
+        {
+          "driver_zh": "经纪人的客户留存与责任暴露",
+          "basis_zh": "ASIC 记录到银行结算团队未通知客户的经纪人需重新关联抵消账户，导致两名客户多付逾 1.7 万澳元",
+          "persistence_zh": "结构性且在增强。跨贷方异常报告无法被任何单一银行替代，因为银行只能看见自己的贷款。"
+        },
+        {
+          "driver_zh": "固定利率到期与产品转换持续产生脱钩风险",
+          "basis_zh": "ASIC 记录的失败类型中 14% 为关联超期，55% 为已开户未关联",
+          "persistence_zh": "结构性。每一次重定价与产品转换都是一个新的风险事件。"
+        }
+      ],
+      "search_dependent_revenue_share": 0.0,
+      "conclusion_zh": "所选机会的建模收入中，依赖搜索流量的比例为 0%：获客渠道为经纪人社群与赢得式媒体，模型中不含任何自然搜索或付费搜索收入项。这是对「这只是一次新闻脉冲」这一质疑的结构性回答，而非修辞性回答——被否决的消费者方案，其收入 100% 依赖搜索流量，而搜索位置已被实测证明不存在。两者的差别不在乐观程度，而在依赖结构。"
+    },
+    "context_not_addressable": {
+      "offset_balances_aud": 349100000000.0,
+      "mortgage_market_aud": 2500000000000.0,
+      "warning_zh": "这两个数字是背景，不是可寻址收入。把 3,491 亿澳元抵消余额或 2.5 万亿澳元房贷市场乘以一个假想的「渗透率」来得出收入，是商业计划书中最常见的一种不诚实。本报告的可寻址收入自下而上由「经纪人数量 × 公开标价」构建，与上述两个数字无任何乘法关系。"
+    }
+  },
+  "unit_economics": {
+    "blended_arpu_month": 55.4895,
+    "variable_cost_per_customer_month": 2.1182165,
+    "gross_profit_per_customer_month": 53.3712835,
+    "gross_margin": 0.9618267149640922,
+    "monthly_logo_churn": 0.045,
+    "annual_retention": 0.5754935479924767,
+    "expected_lifetime_months": 22.22222222222222,
+    "ltv_simple": 1186.0285222222221,
+    "ltv_discounted": 935.4139263773354,
+    "ltv_overstatement_of_simple_formula": 0.26791839289314967,
+    "cac": 400,
+    "ltv_to_cac": 2.338534815943339,
+    "payback_months": 7.494667052554583,
+    "cac_recovered_within_lifetime": true,
+    "support_hours_per_customer_month": 0.048999999999999995,
+    "support_ceiling_customers": 619,
+    "support_ceiling_arr": 412176.00600000005,
+    "note_zh": "LTV 采用贴现口径。教科书公式（毛利 ÷ 月流失率）不做贴现，在本参数下高估幅度已一并列出。客服工时上限是本业务的真实规模约束：它先于市场规模生效。",
+    "work_budget": [
+      {
+        "name_zh": "第一阶段 · 构建（第 1-4 月）",
+        "month_from": 1,
+        "month_to": 4,
+        "build": 13.0,
+        "lender_research": 4.0,
+        "marketing_sales": 1.5,
+        "support": 0.0,
+        "admin_compliance": 1.5,
+        "total": 20.0
+      },
+      {
+        "name_zh": "第二阶段 · 上市（第 5-12 月）",
+        "month_from": 5,
+        "month_to": 12,
+        "build": 8.0,
+        "lender_research": 3.0,
+        "marketing_sales": 6.0,
+        "support": 1.5,
+        "admin_compliance": 1.5,
+        "total": 20.0
+      },
+      {
+        "name_zh": "第三阶段 · 增长（第 13-30 月）",
+        "month_from": 13,
+        "month_to": 30,
+        "build": 6.0,
+        "lender_research": 2.0,
+        "marketing_sales": 7.0,
+        "support": 3.5,
+        "admin_compliance": 1.5,
+        "total": 20.0
+      },
+      {
+        "name_zh": "第四阶段 · 稳态（第 31-60 月）",
+        "month_from": 31,
+        "month_to": 60,
+        "build": 4.0,
+        "lender_research": 2.0,
+        "marketing_sales": 5.0,
+        "support": 7.0,
+        "admin_compliance": 2.0,
+        "total": 20.0
+      }
+    ]
+  },
+  "financials": {
+    "horizon_months": 60,
+    "annual": [
+      {
+        "year": 1,
+        "revenue": 2623.7303191647516,
+        "variable_costs": 100.15640533082913,
+        "fixed_costs": 2160,
+        "one_off_costs": 6500.0,
+        "operating_cash": -6136.426086166078,
+        "cumulative_cash": -6136.426086166078,
+        "closing_seats": 11.440927451474854,
+        "closing_mrr": 634.8513438186139,
+        "closing_arr": 7618.216125823367,
+        "support_hours_used_month": 0.5285926944187072,
+        "support_hours_available_month": 6.5
+      },
+      {
+        "year": 2,
+        "revenue": 19908.466891122353,
+        "variable_costs": 759.9715812627446,
+        "fixed_costs": 3840,
+        "one_off_costs": 0.0,
+        "operating_cash": 15308.495309859607,
+        "cumulative_cash": 9172.069223693528,
+        "closing_seats": 46.59082638155076,
+        "closing_mrr": 2585.301660499061,
+        "closing_arr": 31023.619925988736,
+        "support_hours_used_month": 2.2207524220895256,
+        "support_hours_available_month": 15.166666666666666
+      },
+      {
+        "year": 3,
+        "revenue": 45263.011983869066,
+        "variable_costs": 1727.8378580439396,
+        "fixed_costs": 6240,
+        "one_off_costs": 0.0,
+        "operating_cash": 37295.17412582513,
+        "cumulative_cash": 46467.243349518656,
+        "closing_seats": 82.81097605572498,
+        "closing_mrr": 4595.139655844151,
+        "closing_arr": 55141.67587012981,
+        "support_hours_used_month": 4.011760106560402,
+        "support_hours_available_month": 30.333333333333332
+      },
+      {
+        "year": 4,
+        "revenue": 65022.28594660092,
+        "variable_costs": 2482.1142551258918,
+        "fixed_costs": 8400,
+        "one_off_costs": 0.0,
+        "operating_cash": 54140.17169147503,
+        "cumulative_cash": 100607.41504099367,
+        "closing_seats": 111.06934540780061,
+        "closing_mrr": 6163.182442006152,
+        "closing_arr": 73958.18930407382,
+        "support_hours_used_month": 5.392394479576018,
+        "support_hours_available_month": 30.333333333333332
+      },
+      {
+        "year": 5,
+        "revenue": 81250.06319626766,
+        "variable_costs": 3101.5818215766385,
+        "fixed_costs": 10200,
+        "one_off_costs": 0.0,
+        "operating_cash": 67948.48137469102,
+        "cumulative_cash": 168555.8964156847,
+        "closing_seats": 131.92397524539103,
+        "closing_mrr": 7320.395424379126,
+        "closing_arr": 87844.7450925495,
+        "support_hours_used_month": 6.427372327028743,
+        "support_hours_available_month": 30.333333333333332
+      }
+    ],
+    "equilibrium_seats_phase3": 145.6,
+    "equilibrium_seats_phase4": 190.66666666666669,
+    "peak_cash_deficit": -7414.52233550825,
+    "total_cash_invested": 7414.52233550825,
+    "breakeven_month": 7,
+    "cash_payback_month": 19,
+    "final_seats": 131.92397524539103,
+    "final_mrr": 7320.395424379126,
+    "final_arr": 87844.7450925495,
+    "ever_capped_by_support": false,
+    "monthly": [
+      {
+        "month": 1,
+        "seats": 0.0,
+        "mrr": 0.0,
+        "operating_cash": -2680.0,
+        "cumulative_cash": -2680.0
+      },
+      {
+        "month": 2,
+        "seats": 0.0,
+        "mrr": 0.0,
+        "operating_cash": -180.0,
+        "cumulative_cash": -2860.0
+      },
+      {
+        "month": 3,
+        "seats": 0.0,
+        "mrr": 0.0,
+        "operating_cash": -4180.0,
+        "cumulative_cash": -7040.0
+      },
+      {
+        "month": 4,
+        "seats": 0.0,
+        "mrr": 0.0,
+        "operating_cash": -180.0,
+        "cumulative_cash": -7220.0
+      },
+      {
+        "month": 5,
+        "seats": 1.56,
+        "mrr": 86.56,
+        "operating_cash": -138.37,
+        "cumulative_cash": -7358.37
+      },
+      {
+        "month": 6,
+        "seats": 3.08,
+        "mrr": 170.96,
+        "operating_cash": -56.15,
+        "cumulative_cash": -7414.52
+      },
+      {
+        "month": 7,
+        "seats": 4.56,
+        "mrr": 253.25,
+        "operating_cash": 24.01,
+        "cumulative_cash": -7390.51
+      },
+      {
+        "month": 8,
+        "seats": 6.01,
+        "mrr": 333.48,
+        "operating_cash": 102.17,
+        "cumulative_cash": -7288.34
+      },
+      {
+        "month": 9,
+        "seats": 7.42,
+        "mrr": 411.71,
+        "operating_cash": 178.37,
+        "cumulative_cash": -7109.97
+      },
+      {
+        "month": 10,
+        "seats": 8.79,
+        "mrr": 487.98,
+        "operating_cash": 252.67,
+        "cumulative_cash": -6857.29
+      },
+      {
+        "month": 11,
+        "seats": 10.13,
+        "mrr": 562.35,
+        "operating_cash": 325.12,
+        "cumulative_cash": -6532.17
+      },
+      {
+        "month": 12,
+        "seats": 11.44,
+        "mrr": 634.85,
+        "operating_cash": 395.75,
+        "cumulative_cash": -6136.43
+      },
+      {
+        "month": 13,
+        "seats": 14.79,
+        "mrr": 820.96,
+        "operating_cash": 380.12,
+        "cumulative_cash": -5756.31
+      },
+      {
+        "month": 14,
+        "seats": 18.07,
+        "mrr": 1002.42,
+        "operating_cash": 556.89,
+        "cumulative_cash": -5199.42
+      },
+      {
+        "month": 15,
+        "seats": 21.25,
+        "mrr": 1179.34,
+        "operating_cash": 729.24,
+        "cumulative_cash": -4470.18
+      },
+      {
+        "month": 16,
+        "seats": 24.36,
+        "mrr": 1351.84,
+        "operating_cash": 897.28,
+        "cumulative_cash": -3572.9
+      },
+      {
+        "month": 17,
+        "seats": 27.39,
+        "mrr": 1520.02,
+        "operating_cash": 1061.12,
+        "cumulative_cash": -2511.78
+      },
+      {
+        "month": 18,
+        "seats": 30.35,
+        "mrr": 1684.01,
+        "operating_cash": 1220.86,
+        "cumulative_cash": -1290.92
+      },
+      {
+        "month": 19,
+        "seats": 33.23,
+        "mrr": 1843.89,
+        "operating_cash": 1376.61,
+        "cumulative_cash": 85.69
+      },
+      {
+        "month": 20,
+        "seats": 36.04,
+        "mrr": 1999.77,
+        "operating_cash": 1528.47,
+        "cumulative_cash": 1614.16
+      },
+      {
+        "month": 21,
+        "seats": 38.78,
+        "mrr": 2151.76,
+        "operating_cash": 1676.53,
+        "cumulative_cash": 3290.68
+      },
+      {
+        "month": 22,
+        "seats": 41.45,
+        "mrr": 2299.95,
+        "operating_cash": 1820.89,
+        "cumulative_cash": 5111.57
+      },
+      {
+        "month": 23,
+        "seats": 44.05,
+        "mrr": 2444.43,
+        "operating_cash": 1961.63,
+        "cumulative_cash": 7073.2
+      },
+      {
+        "month": 24,
+        "seats": 46.59,
+        "mrr": 2585.3,
+        "operating_cash": 2098.87,
+        "cumulative_cash": 9172.07
+      },
+      {
+        "month": 25,
+        "seats": 50.89,
+        "mrr": 2823.64,
+        "operating_cash": 2081.23,
+        "cumulative_cash": 11253.3
+      },
+      {
+        "month": 26,
+        "seats": 55.07,
+        "mrr": 3056.02,
+        "operating_cash": 2307.61,
+        "cumulative_cash": 13560.91
+      },
+      {
+        "month": 27,
+        "seats": 59.16,
+        "mrr": 3282.6,
+        "operating_cash": 2528.33,
+        "cumulative_cash": 16089.24
+      },
+      {
+        "month": 28,
+        "seats": 63.14,
+        "mrr": 3503.5,
+        "operating_cash": 2743.53,
+        "cumulative_cash": 18832.76
+      },
+      {
+        "month": 29,
+        "seats": 67.02,
+        "mrr": 3718.89,
+        "operating_cash": 2953.34,
+        "cumulative_cash": 21786.11
+      },
+      {
+        "month": 30,
+        "seats": 70.8,
+        "mrr": 3928.89,
+        "operating_cash": 3157.92,
+        "cumulative_cash": 24944.03
+      },
+      {
+        "month": 31,
+        "seats": 72.93,
+        "mrr": 4047.08,
+        "operating_cash": 3315.75,
+        "cumulative_cash": 28259.77
+      },
+      {
+        "month": 32,
+        "seats": 75.01,
+        "mrr": 4162.31,
+        "operating_cash": 3428.0,
+        "cumulative_cash": 31687.78
+      },
+      {
+        "month": 33,
+        "seats": 77.04,
+        "mrr": 4274.66,
+        "operating_cash": 3537.45,
+        "cumulative_cash": 35225.23
+      },
+      {
+        "month": 34,
+        "seats": 79.01,
+        "mrr": 4384.2,
+        "operating_cash": 3644.16,
+        "cumulative_cash": 38869.39
+      },
+      {
+        "month": 35,
+        "seats": 80.93,
+        "mrr": 4491.01,
+        "operating_cash": 3748.21,
+        "cumulative_cash": 42617.59
+      },
+      {
+        "month": 36,
+        "seats": 82.81,
+        "mrr": 4595.14,
+        "operating_cash": 3849.65,
+        "cumulative_cash": 46467.24
+      },
+      {
+        "month": 37,
+        "seats": 85.51,
+        "mrr": 4744.76,
+        "operating_cash": 3791.68,
+        "cumulative_cash": 50258.93
+      },
+      {
+        "month": 38,
+        "seats": 88.14,
+        "mrr": 4890.64,
+        "operating_cash": 3933.79,
+        "cumulative_cash": 54192.72
+      },
+      {
+        "month": 39,
+        "seats": 90.7,
+        "mrr": 5032.88,
+        "operating_cash": 4072.35,
+        "cumulative_cash": 58265.07
+      },
+      {
+        "month": 40,
+        "seats": 93.2,
+        "mrr": 5171.55,
+        "operating_cash": 4207.45,
+        "cumulative_cash": 62472.52
+      },
+      {
+        "month": 41,
+        "seats": 95.64,
+        "mrr": 5306.77,
+        "operating_cash": 4339.16,
+        "cumulative_cash": 66811.68
+      },
+      {
+        "month": 42,
+        "seats": 98.01,
+        "mrr": 5438.6,
+        "operating_cash": 4467.59,
+        "cumulative_cash": 71279.27
+      },
+      {
+        "month": 43,
+        "seats": 100.33,
+        "mrr": 5567.13,
+        "operating_cash": 4592.8,
+        "cumulative_cash": 75872.07
+      },
+      {
+        "month": 44,
+        "seats": 102.59,
+        "mrr": 5692.45,
+        "operating_cash": 4714.88,
+        "cumulative_cash": 80586.96
+      },
+      {
+        "month": 45,
+        "seats": 104.79,
+        "mrr": 5814.64,
+        "operating_cash": 4833.92,
+        "cumulative_cash": 85420.87
+      },
+      {
+        "month": 46,
+        "seats": 106.94,
+        "mrr": 5933.78,
+        "operating_cash": 4949.97,
+        "cumulative_cash": 90370.84
+      },
+      {
+        "month": 47,
+        "seats": 109.03,
+        "mrr": 6049.93,
+        "operating_cash": 5063.12,
+        "cumulative_cash": 95433.97
+      },
+      {
+        "month": 48,
+        "seats": 111.07,
+        "mrr": 6163.18,
+        "operating_cash": 5173.45,
+        "cumulative_cash": 100607.42
+      },
+      {
+        "month": 49,
+        "seats": 113.06,
+        "mrr": 6273.6,
+        "operating_cash": 5131.02,
+        "cumulative_cash": 105738.43
+      },
+      {
+        "month": 50,
+        "seats": 115.0,
+        "mrr": 6381.26,
+        "operating_cash": 5235.89,
+        "cumulative_cash": 110974.33
+      },
+      {
+        "month": 51,
+        "seats": 116.89,
+        "mrr": 6486.23,
+        "operating_cash": 5338.15,
+        "cumulative_cash": 116312.47
+      },
+      {
+        "month": 52,
+        "seats": 118.74,
+        "mrr": 6588.58,
+        "operating_cash": 5437.85,
+        "cumulative_cash": 121750.32
+      },
+      {
+        "month": 53,
+        "seats": 120.53,
+        "mrr": 6688.36,
+        "operating_cash": 5535.06,
+        "cumulative_cash": 127285.38
+      },
+      {
+        "month": 54,
+        "seats": 122.29,
+        "mrr": 6785.65,
+        "operating_cash": 5629.83,
+        "cumulative_cash": 132915.21
+      },
+      {
+        "month": 55,
+        "seats": 124.0,
+        "mrr": 6880.51,
+        "operating_cash": 5722.24,
+        "cumulative_cash": 138637.45
+      },
+      {
+        "month": 56,
+        "seats": 125.66,
+        "mrr": 6973.0,
+        "operating_cash": 5812.34,
+        "cumulative_cash": 144449.79
+      },
+      {
+        "month": 57,
+        "seats": 127.29,
+        "mrr": 7063.17,
+        "operating_cash": 5900.18,
+        "cumulative_cash": 150349.97
+      },
+      {
+        "month": 58,
+        "seats": 128.87,
+        "mrr": 7151.09,
+        "operating_cash": 5985.83,
+        "cumulative_cash": 156335.8
+      },
+      {
+        "month": 59,
+        "seats": 130.42,
+        "mrr": 7236.82,
+        "operating_cash": 6069.34,
+        "cumulative_cash": 162405.14
+      },
+      {
+        "month": 60,
+        "seats": 131.92,
+        "mrr": 7320.4,
+        "operating_cash": 6150.76,
+        "cumulative_cash": 168555.9
+      }
+    ],
+    "implied_market_share": {
+      "serviceable_brokers": 11355,
+      "sam_arr_aud": 8039340,
+      "by_year": [
+        {
+          "year": 1,
+          "closing_seats": 11.440927451474854,
+          "share_of_serviceable_brokers": 0.001007567366928653,
+          "revenue_share_of_sam": 0.0003263614076733602
+        },
+        {
+          "year": 2,
+          "closing_seats": 46.59082638155076,
+          "share_of_serviceable_brokers": 0.0041031110860018285,
+          "revenue_share_of_sam": 0.002476380759007873
+        },
+        {
+          "year": 3,
+          "closing_seats": 82.81097605572498,
+          "share_of_serviceable_brokers": 0.007292908503366356,
+          "revenue_share_of_sam": 0.00563019003846946
+        },
+        {
+          "year": 4,
+          "closing_seats": 111.06934540780061,
+          "share_of_serviceable_brokers": 0.009781536363522731,
+          "revenue_share_of_sam": 0.008088012939694168
+        },
+        {
+          "year": 5,
+          "closing_seats": 131.92397524539103,
+          "share_of_serviceable_brokers": 0.011618139607696261,
+          "revenue_share_of_sam": 0.010106558896161582
+        }
+      ]
+    },
+    "label_zh": "点估计运行结果，不是「期望结果」。由 Jensen 不等式，在中位数输入上运行模型得到的输出，一般不等于模拟输出的中位数；本表用于展示机制与量级，概率性结论一律以蒙特卡洛分布为准。",
+    "terminal_value": {
+      "terminal_arr": 87844.7450925495,
+      "assumed_net_margin": 0.65,
+      "implied_net_profit": 57099.08431015718,
+      "exit_multiple": 3.7,
+      "gross_proceeds": 211266.61194758158,
+      "marketplace_fee": 8450.664477903263,
+      "net_proceeds": 202815.9474696783,
+      "implied_multiple_of_arr": 2.4050000000000002
+    },
+    "xirr_cash_basis": 2.3414170532804572,
+    "xirr_economic_basis": 0.1382664867240339,
+    "hours_total_5y": 4800,
+    "imputed_time_cost_total": 288000,
+    "hourly_opportunity_cost": 60
+  },
+  "monte_carlo": {
+    "n_paths": 20000,
+    "seed": 20260730,
+    "abandon_rate": 0.481,
+    "probability_no_traction_assumed": 0.4,
+    "seats_final": {
+      "p5": 0.0,
+      "p10": 0.0,
+      "p25": 0.0,
+      "p50": 132.2515557825879,
+      "p75": 194.35130244498077,
+      "p90": 249.17221168147168,
+      "p95": 283.86143433898366
+    },
+    "arr_final": {
+      "p5": 0.0,
+      "p10": 0.0,
+      "p25": 0.0,
+      "p50": 77986.6644966315,
+      "p75": 146859.1974560012,
+      "p90": 202396.1334835492,
+      "p95": 242239.60431670528
+    },
+    "arr_final_survivors": {
+      "p5": 81986.90533360717,
+      "p10": 92153.812010189,
+      "p25": 113197.55895385059,
+      "p50": 144441.66185411287,
+      "p75": 186803.46694361046,
+      "p90": 239488.23113550502,
+      "p95": 277417.57928414637
+    },
+    "seats_final_survivors": {
+      "p5": 134.54201670548798,
+      "p10": 141.88685772243542,
+      "p25": 160.4875279394005,
+      "p50": 191.67495076560738,
+      "p75": 234.41353099228644,
+      "p90": 282.2387540448175,
+      "p95": 310.3357218672394
+    },
+    "survivor_count": 10380,
+    "cash_invested": {
+      "p5": 7311.407181652538,
+      "p10": 7321.9002885872405,
+      "p25": 7338.968789916768,
+      "p50": 7418.952973506087,
+      "p75": 9295.443999159892,
+      "p90": 10057.59407673114,
+      "p95": 10318.12546475949
+    },
+    "economic_stake": {
+      "p5": 73675.75640913071,
+      "p10": 82216.09948907142,
+      "p25": 99872.73325072731,
+      "p50": 200582.66670115566,
+      "p75": 299052.6890892532,
+      "p90": 349607.5257415401,
+      "p95": 375958.33417851356
+    },
+    "multiple_cash": {
+      "p5": 0.05,
+      "p10": 0.05,
+      "p25": 0.05,
+      "p50": 23.122707721123486,
+      "p75": 60.64145585392704,
+      "p90": 97.9445714143445,
+      "p95": 125.00151591499086
+    },
+    "multiple_economic": {
+      "p5": 0.004090105857791744,
+      "p10": 0.0044437329690020224,
+      "p25": 0.005441345654531355,
+      "p50": 0.5623430580957802,
+      "p75": 1.5316363454866968,
+      "p90": 2.563663675276124,
+      "p95": 3.3225718358617367
+    },
+    "mean_multiple_cash": 36.32385797083919,
+    "mean_multiple_economic": 0.952995027069211,
+    "distribution_economic": [
+      {
+        "name_zh": "几近归零（回收低于投入的 25%）",
+        "key": "wipeout",
+        "probability": 0.44395,
+        "mean_multiple": 0.016047817653276765
+      },
+      {
+        "name_zh": "部分亏损（回收 25%-100%）",
+        "key": "partial_loss",
+        "probability": 0.17005,
+        "mean_multiple": 0.6612618511257801
+      },
+      {
+        "name_zh": "小成（1-2 倍）",
+        "key": "money_back_plus",
+        "probability": 0.2177,
+        "mean_multiple": 1.441485570674333
+      },
+      {
+        "name_zh": "良好（2-4 倍）",
+        "key": "good",
+        "probability": 0.14095,
+        "mean_multiple": 2.7034757430514977
+      },
+      {
+        "name_zh": "上限情形（4 倍以上）",
+        "key": "exceptional",
+        "probability": 0.02735,
+        "mean_multiple": 5.0660587173378016
+      }
+    ],
+    "distribution_cash": [
+      {
+        "name_zh": "几近归零（回收低于投入的 25%）",
+        "key": "wipeout",
+        "probability": 0.39635,
+        "mean_multiple": 0.05181189173255065
+      },
+      {
+        "name_zh": "部分亏损（回收 25%-100%）",
+        "key": "partial_loss",
+        "probability": 0.02905,
+        "mean_multiple": 0.6183038984668087
+      },
+      {
+        "name_zh": "小成（1-2 倍）",
+        "key": "money_back_plus",
+        "probability": 0.0015,
+        "mean_multiple": 1.0836427718736859
+      },
+      {
+        "name_zh": "良好（2-4 倍）",
+        "key": "good",
+        "probability": 0.0025,
+        "mean_multiple": 3.5608917682389625
+      },
+      {
+        "name_zh": "上限情形（4 倍以上）",
+        "key": "exceptional",
+        "probability": 0.5706,
+        "mean_multiple": 63.57313863603597
+      }
+    ],
+    "risk_economic": {
+      "horizon_years": 5,
+      "expected_multiple_moic": 0.9529950270692109,
+      "expected_return": -0.04700497293078909,
+      "stdev_of_multiple": 1.162211608926038,
+      "win_rate": 0.386,
+      "loss_rate": 0.614,
+      "average_win": 1.1591269964717612,
+      "average_loss": 0.8052573185161057,
+      "payoff_ratio": 1.4394491919772323,
+      "expectancy": -0.047004972930789035,
+      "breakeven_win_rate": 0.4099286032637048,
+      "margin_of_safety": -0.023928603263704773,
+      "book_annualised_return_on_ev": -0.009582907186235112,
+      "geometric_multiple": 0.32106092130378466,
+      "risk_adjusted_annualised_return": -0.2032584071728304,
+      "survival_conditional_annualised_return": 0.14668230785645786,
+      "ruin_probability": 0.614,
+      "total_loss_probability": 0.44395,
+      "certainty_equivalent_log_utility": 0.32106092130378466,
+      "certainty_equivalent_gamma2": 0.10701230367429292,
+      "salvage_multiple_used": 0.05
+    },
+    "risk_cash": {
+      "horizon_years": 5,
+      "expected_multiple_moic": 36.323857970839185,
+      "expected_return": 35.323857970839185,
+      "stdev_of_multiple": 31.412226194968895,
+      "win_rate": 0.5746,
+      "loss_rate": 0.4254,
+      "average_win": 62.14890462809002,
+      "average_loss": 0.9095031228522396,
+      "payoff_ratio": 68.33281059353428,
+      "expectancy": 35.323857970839185,
+      "breakeven_win_rate": 0.014423185666920826,
+      "margin_of_safety": 0.5601768143330792,
+      "book_annualised_return_on_ev": 1.0513435197044947,
+      "geometric_multiple": 3.2717318558516917,
+      "risk_adjusted_annualised_return": 0.267522100784237,
+      "survival_conditional_annualised_return": 1.2837167958999438,
+      "ruin_probability": 0.4254,
+      "total_loss_probability": 0.39635,
+      "certainty_equivalent_log_utility": 3.2717318558516917,
+      "certainty_equivalent_gamma2": 0.1297381442641407,
+      "salvage_multiple_used": 0.05
+    },
+    "kelly_economic": {
+      "full_kelly_fraction": 0.0,
+      "half_kelly_fraction": 0.0,
+      "quarter_kelly_fraction": 0.0,
+      "expected_log_growth_at_full_kelly": 0.19610356576640658,
+      "risk_free_annual_used": 0.04,
+      "full_kelly_if_risk_free_ignored": 0.0,
+      "inflation_from_ignoring_risk_free": null,
+      "numeric_matches_closed_form": null,
+      "caveats": [
+        "Kelly assumes a repeatable bet whose edge can be re-staked. A single venture is a one-shot, non-ergodic commitment, so the growth-optimality argument does not strictly apply (Samuelson 1979).",
+        "Kelly assumes the position can be sized freely and rebalanced. A software business is illiquid and lumpy: you cannot hold 37% of a product.",
+        "Kelly is acutely sensitive to estimation error in p. Overstating the win rate overstates f* super-linearly, which is why practitioners use half-Kelly or less (MacLean, Thorp & Ziemba 2011).",
+        "The dominant input here is the founder's time, not cash. Human capital cannot be diversified or partially staked, so the cash-based fraction understates the true concentration of the bet.",
+        "Kelly maximises long-run growth, not survival of a specific individual within a finite career. A founder with non-replaceable living expenses should size below Kelly regardless of what the formula returns.",
+        "The fraction is of total investable net worth, not of a budget already set aside for the venture. Applying it to the latter is a category error."
+      ]
+    },
+    "kelly_cash": {
+      "full_kelly_fraction": 0.6031637232409821,
+      "half_kelly_fraction": 0.30158186162049105,
+      "quarter_kelly_fraction": 0.15079093081024553,
+      "expected_log_growth_at_full_kelly": 1.8222531961787292,
+      "risk_free_annual_used": 0.04,
+      "full_kelly_if_risk_free_ignored": 0.6123891004321382,
+      "inflation_from_ignoring_risk_free": 0.015294980178160111,
+      "numeric_matches_closed_form": null,
+      "caveats": [
+        "Kelly assumes a repeatable bet whose edge can be re-staked. A single venture is a one-shot, non-ergodic commitment, so the growth-optimality argument does not strictly apply (Samuelson 1979).",
+        "Kelly assumes the position can be sized freely and rebalanced. A software business is illiquid and lumpy: you cannot hold 37% of a product.",
+        "Kelly is acutely sensitive to estimation error in p. Overstating the win rate overstates f* super-linearly, which is why practitioners use half-Kelly or less (MacLean, Thorp & Ziemba 2011).",
+        "The dominant input here is the founder's time, not cash. Human capital cannot be diversified or partially staked, so the cash-based fraction understates the true concentration of the bet.",
+        "Kelly maximises long-run growth, not survival of a specific individual within a finite career. A founder with non-replaceable living expenses should size below Kelly regardless of what the formula returns.",
+        "The fraction is of total investable net worth, not of a budget already set aside for the venture. Applying it to the latter is a category error."
+      ]
+    },
+    "breakeven_hourly_rate_arithmetic": 54.57534518870433,
+    "breakeven_hourly_rate_geometric": 7.4993823419375545,
+    "hourly_rate_sensitivity": [
+      {
+        "hourly_rate": 0.0,
+        "mean_multiple": 36.32385797083919,
+        "median_multiple": 23.122707721123486,
+        "win_rate": 0.5746,
+        "payoff_ratio": 68.33281059353428,
+        "breakeven_win_rate": 0.014423185666920826,
+        "expectancy": 35.32385797083919,
+        "geometric_multiple": 2.8047785231295164,
+        "risk_adjusted_annualised": 0.22907876300145524,
+        "full_kelly": 0.6031637232409821,
+        "half_kelly": 0.30158186162049105,
+        "full_kelly_if_risk_free_ignored": 0.6123891004321382
+      },
+      {
+        "hourly_rate": 15.0,
+        "mean_multiple": 3.389760288383348,
+        "median_multiple": 2.1604331624089976,
+        "win_rate": 0.54795,
+        "payoff_ratio": 5.513271638636951,
+        "breakeven_win_rate": 0.15353267228530215,
+        "expectancy": 2.389760288383348,
+        "geometric_multiple": 0.698690102755771,
+        "risk_adjusted_annualised": -0.06919883482033751,
+        "full_kelly": 0.4414950538342993,
+        "half_kelly": 0.22074752691714966,
+        "full_kelly_if_risk_free_ignored": 0.4777064626567953
+      },
+      {
+        "hourly_rate": 30.0,
+        "mean_multiple": 1.7786269483771855,
+        "median_multiple": 1.133194636346635,
+        "win_rate": 0.5092,
+        "payoff_ratio": 2.6485037696325042,
+        "breakeven_win_rate": 0.27408495732504756,
+        "expectancy": 0.7786269483771855,
+        "geometric_multiple": 0.47527008125761555,
+        "risk_adjusted_annualised": -0.13823650083691486,
+        "full_kelly": 0.23915949491483474,
+        "half_kelly": 0.11957974745741737,
+        "full_kelly_if_risk_free_ignored": 0.3217860285200205
+      },
+      {
+        "hourly_rate": 45.0,
+        "mean_multiple": 1.205641768390679,
+        "median_multiple": 0.7680186392863744,
+        "win_rate": 0.4601,
+        "payoff_ratio": 1.6906094095110538,
+        "breakeven_win_rate": 0.37166301302043064,
+        "expectancy": 0.20564176839067905,
+        "geometric_multiple": 0.3769588823045688,
+        "risk_adjusted_annualised": -0.17726722938834905,
+        "full_kelly": 0.0030623313176091106,
+        "half_kelly": 0.0015311656588045553,
+        "full_kelly_if_risk_free_ignored": 0.1384584105285983
+      },
+      {
+        "hourly_rate": 60.0,
+        "mean_multiple": 0.9118854598109658,
+        "median_multiple": 0.5808406700655351,
+        "win_rate": 0.3865,
+        "payoff_ratio": 1.3037516551739803,
+        "breakeven_win_rate": 0.43407456604712874,
+        "expectancy": -0.0881145401890342,
+        "geometric_multiple": 0.3196318159658193,
+        "risk_adjusted_annualised": -0.20396896415513177,
+        "full_kelly": 0.0,
+        "half_kelly": 0.0,
+        "full_kelly_if_risk_free_ignored": 0.0
+      },
+      {
+        "hourly_rate": 90.0,
+        "mean_multiple": 0.613116508575054,
+        "median_multiple": 0.39049928962429314,
+        "win_rate": 0.2547,
+        "payoff_ratio": 0.8878615254657773,
+        "breakeven_win_rate": 0.5296998675542571,
+        "expectancy": -0.38688349142494605,
+        "geometric_multiple": 0.2538074655723992,
+        "risk_adjusted_annualised": -0.2398472368769612,
+        "full_kelly": 0.0,
+        "half_kelly": 0.0,
+        "full_kelly_if_risk_free_ignored": 0.0
+      },
+      {
+        "hourly_rate": 120.0,
+        "mean_multiple": 0.46181067405244103,
+        "median_multiple": 0.29411715288327683,
+        "win_rate": 0.15915,
+        "payoff_ratio": 0.6540399076280718,
+        "breakeven_win_rate": 0.6045803341190366,
+        "expectancy": -0.538189325947559,
+        "geometric_multiple": 0.2157154116474475,
+        "risk_adjusted_annualised": -0.26417212694530123,
+        "full_kelly": 0.0,
+        "half_kelly": 0.0,
+        "full_kelly_if_risk_free_ignored": 0.0
+      }
+    ],
+    "decision_rule_zh": "本项目的核心决策规则可以还原为一个单一的、可复算的门槛：创始人这 20 小时/周的真实替代用途，每小时值多少钱。低于「风险中性门槛」时项目在期望值上值得做；低于更严格的「遍历口径门槛」时，即使按时间平均增长率衡量也值得做；高于风险中性门槛时，同样的时间卖出去更划算。这个门槛不是修辞，它由模拟结果二分求解得出，任何人都可以复算。",
+    "correlation_sensitivity": {
+      "factor_loadings": {
+        "price": 0.5,
+        "churn": -0.7,
+        "productivity": 0.6,
+        "referral": 0.6,
+        "exit_multiple": 0.4,
+        "net_margin": 0.3
+      },
+      "correlated": {
+        "abandon_rate": 0.481,
+        "arr_final_p10": 0.0,
+        "arr_final_p50": 77986.6644966315,
+        "arr_final_p90": 202396.1334835492
+      },
+      "independent": {
+        "abandon_rate": 0.5829,
+        "arr_final_p10": 0.0,
+        "arr_final_p50": 0.0,
+        "arr_final_p90": 149874.28628361353
+      }
+    }
+  },
+  "judgement_distribution": {
+    "outcomes": [
+      {
+        "name_zh": "放弃或归零",
+        "probability": 0.42,
+        "multiple": 0.05,
+        "description_zh": "18 个月内未达到可持续的付费客户数，或流失率使净增长归零，项目终止。 终值为域名、代码与残余订阅在 Acquire.com / Flippa 上的残值。"
+      },
+      {
+        "name_zh": "微型副业",
+        "probability": 0.3,
+        "multiple": 0.55,
+        "description_zh": "稳定在约 15-50 个付费座位（月经常性收入约 900-3,000 澳元）， 覆盖现金成本并产生少量盈余，但达不到可出售规模。"
+      },
+      {
+        "name_zh": "稳态小生意",
+        "probability": 0.18,
+        "multiple": 2.1,
+        "description_zh": "约 120-200 个付费座位（月经常性收入约 7,000-12,000 澳元）， 净利率约 65%，可按年净利 3.7 倍出售。"
+      },
+      {
+        "name_zh": "良好",
+        "probability": 0.08,
+        "multiple": 4.6,
+        "description_zh": "约 300-450 个付费座位（月经常性收入约 18,000-27,000 澳元）， 进入聚合商渠道或被同业收购。"
+      },
+      {
+        "name_zh": "上限情形",
+        "probability": 0.02,
+        "multiple": 11.0,
+        "description_zh": "达到 Quickli 量级的类别领导地位。Quickli 用约三年做到 500 万澳元 ARR， 但其创始人是悉尼房贷经纪人。本情形对本创始人画像属低概率。"
+      }
+    ],
+    "risk": {
+      "horizon_years": 5,
+      "expected_multiple_moic": 1.152,
+      "expected_return": 0.1519999999999999,
+      "stdev_of_multiple": 1.9160626294565635,
+      "win_rate": 0.27999999999999997,
+      "loss_rate": 0.72,
+      "average_win": 2.45,
+      "average_loss": 0.7416666666666666,
+      "payoff_ratio": 3.3033707865168545,
+      "expectancy": 0.15200000000000002,
+      "breakeven_win_rate": 0.2323759791122715,
+      "margin_of_safety": 0.04762402088772846,
+      "book_annualised_return_on_ev": 0.02870415935100823,
+      "geometric_multiple": 0.3217541535533502,
+      "risk_adjusted_annualised_return": -0.20291464029549955,
+      "survival_conditional_annualised_return": 0.2421587686826896,
+      "ruin_probability": 0.72,
+      "total_loss_probability": 0.42,
+      "certainty_equivalent_log_utility": 0.3217541535533502,
+      "certainty_equivalent_gamma2": 0.11049261864386688,
+      "salvage_multiple_used": 0.05
+    },
+    "kelly": {
+      "full_kelly_fraction": 0.05353647702565374,
+      "half_kelly_fraction": 0.02676823851282687,
+      "quarter_kelly_fraction": 0.013384119256413436,
+      "expected_log_growth_at_full_kelly": 0.0037355464892359844,
+      "risk_free_annual_used": 0.0,
+      "full_kelly_if_risk_free_ignored": 0.05353647702565374,
+      "inflation_from_ignoring_risk_free": 0.0,
+      "numeric_matches_closed_form": null,
+      "caveats": [
+        "Kelly assumes a repeatable bet whose edge can be re-staked. A single venture is a one-shot, non-ergodic commitment, so the growth-optimality argument does not strictly apply (Samuelson 1979).",
+        "Kelly assumes the position can be sized freely and rebalanced. A software business is illiquid and lumpy: you cannot hold 37% of a product.",
+        "Kelly is acutely sensitive to estimation error in p. Overstating the win rate overstates f* super-linearly, which is why practitioners use half-Kelly or less (MacLean, Thorp & Ziemba 2011).",
+        "The dominant input here is the founder's time, not cash. Human capital cannot be diversified or partially staked, so the cash-based fraction understates the true concentration of the bet.",
+        "Kelly maximises long-run growth, not survival of a specific individual within a finite career. A founder with non-replaceable living expenses should size below Kelly regardless of what the formula returns.",
+        "The fraction is of total investable net worth, not of a budget already set aside for the venture. Applying it to the latter is a category error."
+      ]
+    },
+    "note_zh": "此为自有判断的离散分布，倍数按「完全经济成本」口径设定，用于与蒙特卡洛的经验分布互校。两者若显著背离，说明其中一套的假设有问题，该背离本身在报告中如实披露，不做事后调参使其吻合。",
+    "cross_check_vs_simulation": {
+      "judgement_win_rate": 0.27999999999999997,
+      "simulated_win_rate": 0.386,
+      "judgement_ruin": 0.72,
+      "simulated_ruin": 0.614,
+      "judgement_ev": 1.152,
+      "simulated_ev": 0.9529950270692109
+    }
+  }
+}

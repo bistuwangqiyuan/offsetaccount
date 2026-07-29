@@ -1,0 +1,175 @@
+# =============================================================================
+# ERRATA REGISTER — need.txt 的原始主张与逐条纠正
+# -----------------------------------------------------------------------------
+# 为什么单独建一个文件：
+#   报告中要引用"原文声称 40%"这类数字。若把它们直接写进模板，
+#   就会出现两类无法区分的手打数字——一类是错误的原始主张，
+#   一类是本项目自己的疏漏。放进数据层之后，
+#   tests/test_consistency.py 可以继续禁止模板中出现任何裸数字，
+#   而原始主张仍然可以被逐字引用。
+#
+# claimed_*   = need.txt 的原文数值，逐字转录，不做修正
+# corrected_* = 本项目的计算结果；若来自模型，写明 results.json 中的路径
+# category    = fact（事实性）/ method（方法论）/ base_rate（基准率）
+# severity    = fatal（结论作废）/ major（结论方向可疑）/ minor（表述不严谨）
+# =============================================================================
+
+meta:
+  subject: need.txt
+  subject_timestamp: "2026年7月29日 09:06"
+  compiled_on: 2026-07-30
+  principle_zh: >-
+    纠错的标准不是"指出对方错了"，而是"指出错在哪一步、该步的正确做法是什么、
+    以及改正后结论如何变化"。只做前者是批评，三者齐备才是勘误。
+
+items:
+  # ---------------------------------------------------------------------------
+  - id: keyword_semantics
+    category: fact
+    severity: fatal
+    title_zh: 关键词误读：把澳大利亚房贷抵消账户读作"AI 财务对冲平台"
+    claimed_zh: >-
+      选定机会为 AI 驱动的个人财务对冲平台，通过自动化生成个性化投资组合与税务优化建议。
+    claimed_market_zh: 中国高净值个人及中小企业主市场
+    correction_zh: >-
+      offset account 在本次趋势语境中指澳大利亚的房贷抵消账户：一个与房贷关联的交易账户，
+      其余额每日抵减计息本金。它不是投资产品，不涉及对冲，与投资组合无关。
+      其司法辖区为澳大利亚，适用法为 Corporations Act 2001 与 NCCP Act 2009。
+    evidence_fact_ids: [asic_rep837_publication, asic_media_release, offset_balances_total]
+    consequence_zh: >-
+      目标市场、监管框架、客户画像、产品形态四项全部作废，需完全重做。
+      这是唯一一处使整份原始文件失效的错误。
+    root_cause_zh: >-
+      分析从"关键词"直接跳到"商业模式"，跳过了"这个词在它出现的市场里指什么"。
+      可复用的教训：以趋势词为起点的分析，第一步必须是为关键词定位司法辖区与行业语境。
+
+  # ---------------------------------------------------------------------------
+  - id: annualised_return_inconsistency
+    category: method
+    severity: major
+    title_zh: 自报年化与自身 ROI 数据不自洽
+    claimed_annualised: 0.40
+    claimed_roi_year5: 6.00
+    implied_annualised_formula: "(1 + ROI₅)^(1/5) − 1"
+    correction_zh: >-
+      原文同时给出"账面年化 40%"与"第 5 年账面 ROI 600%"。
+      后者蕴含的年化为 (1+6.00)^(1/5)−1，与前者相差逾七个百分点。
+      两个数字不能同时为真。原文自身的【复算校准】段落已算出 47.58%，
+      却未据此修正正文的 40%——即错误已被发现但未被改正。
+    consequence_zh: 任何以"40%"为输入的下游计算全部失真。
+    root_cause_zh: 复算与正文分属两个流程，缺少"复算结果必须回写正文"的强制环节。
+
+  # ---------------------------------------------------------------------------
+  - id: risk_adjusted_double_counting
+    category: method
+    severity: fatal
+    title_zh: 风险调整年化公式重复计数
+    claimed_formula: "风险调整年化 = (1 + EV/MOIC)^(1/5) − 1"
+    claimed_risk_adjusted: 0.12
+    claimed_moic: 1.40
+    correction_formula: "风险调整年化 = exp(Σ pᵢ · ln Mᵢ)^(1/T) − 1"
+    correction_zh: >-
+      EV/MOIC 已经是一个"倍数"（期望终值 ÷ 投入），对它再加 1 属重复计数：
+      1.4 倍的投资回报被当成了 2.4 倍。
+      正确口径为遍历性（ergodic）几何增长率，即对倍数取对数后按概率加权再年化。
+      因归零情形使 ln M → −∞，标准做法是拆分披露"存活条件下的几何增长率"
+      与"单列的破产概率"，而不是用一个数字掩盖两件事。
+    reference_zh: "Peters, O. (2019) 'The ergodicity problem in economics', Nature Physics 15, 1216–1221."
+    model_path_survival: monte_carlo.risk_economic.survival_conditional_annualised_return
+    model_path_ruin: monte_carlo.risk_economic.ruin_probability
+    consequence_zh: >-
+      原文的"风险调整年化 12%"既高于其正确值，也掩盖了破产概率。
+      改正后的口径给出两个数字而不是一个，且其中一个是负的。
+
+  # ---------------------------------------------------------------------------
+  - id: base_rate_mismatch
+    category: base_rate
+    severity: fatal
+    title_zh: 用风险投资组合的基准率衡量单人现金流生意
+    claimed_win_rate_low: 0.08
+    claimed_win_rate_high: 0.12
+    claimed_payoff_ratio: 6.0
+    correction_zh: >-
+      "胜率 8%–12%、盈亏比 6:1"是风险投资组合的基准率。它成立的前提有三条：
+      同时持有数十个标的、允许绝大多数归零、由极少数标的贡献全部回报。
+      单人、自有资金、每周 20 小时的现金流生意不满足任何一条——只有一个标的，
+      且不以十倍退出为目标。把组合基准率套在单一标的上是范畴错误。
+    model_path_win_rate: monte_carlo.risk_economic.win_rate
+    model_path_payoff: monte_carlo.risk_economic.payoff_ratio
+    consequence_zh: >-
+      改用本项目自身的经验分布后，胜率显著高于风险投资基准，
+      盈亏比则远低于 6:1。方向是相反的：赢的概率更高，赢的幅度小得多。
+      若沿用原基准率，会同时低估成功概率与高估成功幅度。
+
+  # ---------------------------------------------------------------------------
+  - id: search_volume_as_demand
+    category: base_rate
+    severity: major
+    title_zh: 把 4 小时窗口的趋势估值当作稳态需求
+    claimed_search_volume: 2000
+    claimed_window: 4h
+    correction_zh: >-
+      该数值是趋势工具在 4 小时窗口内的估计值，且该窗口恰好覆盖监管报告发布的当日上午，
+      属新闻脉冲期的瞬时值。用它推算稳态需求，等于把一次事件的峰值当作基线。
+      Google Trends 本身只提供 0–100 的相对指数，不提供绝对搜索量，
+      因此"2,000"这一绝对数在方法上无法从该来源得出。
+    gap_id: offset_search_volume
+    consequence_zh: >-
+      本重建版不使用任何搜索量数字作为需求依据，并把所选商业模式的
+      搜索依赖收入占比显式设为零（见 market.durability.search_dependent_revenue_share）。
+
+  # ---------------------------------------------------------------------------
+  - id: scoring_matrix_no_weights
+    category: method
+    severity: major
+    title_zh: 评分矩阵给出加权分，却未公布权重
+    claimed_top_score: 9.18
+    correction_zh: >-
+      原文的评分矩阵列出六个维度与"加权分 9.18"，但未给出任何一项的权重，
+      因此该加权分不可复算、不可检验，也无法判断排名是否为权重设定的产物。
+      此外六个维度中没有一项对应"单人可执行性"或"合规确定性"，
+      而这两项恰是本约束条件下唯一无法用时间或资金弥补的维度。
+    correction_action_zh: >-
+      本重建版在打分之前公开写定八项权重，并做两种强度的 Dirichlet 权重扰动，
+      再用四套刻意对立的权重方案（等权、风险投资式、速度优先、合规优先）重跑排名。
+    model_path_criteria: opportunities.criteria
+    model_path_adversarial: opportunities.adversarial
+    consequence_zh: 原排名不可检验；新排名在五套权重方案下一致，且披露了扰动下的夺冠比例。
+
+  # ---------------------------------------------------------------------------
+  - id: payback_formula_error
+    category: method
+    severity: minor
+    title_zh: 回收期公式多除了一次 12
+    claimed_formula: "回收期 = (CAC / (ARPU × 毛利率)) / 12"
+    claimed_payback_months: 3
+    correction_zh: >-
+      CAC ÷（月 ARPU × 毛利率）的结果单位已经是"月"，再除以 12 得到的是"年"。
+      按原文自报的参数（CAC 50、ARPU 200、毛利率 70%）代入，
+      CAC ÷ (200 × 0.7) = 0.357 个月；原文却给出"约 3 个月"，
+      与其自述公式和自述参数都不一致。三者互不吻合。
+    consequence_zh: >-
+      单位错误在单位经济学中特别危险，因为它不会让结果变得离谱到被察觉，
+      只会让回收期悄悄乐观一个数量级。本重建版的回收期由
+      unit_economics.payback_months 输出，并附贴现与非贴现两种 LTV 口径的差额。
+
+  # ---------------------------------------------------------------------------
+  - id: zero_headcount_overclaim
+    category: fact
+    severity: minor
+    title_zh: 自称"人力成本趋近于零"，同时承认需要人员
+    claimed_zh: >-
+      所有环节均由 AI 自动化闭环，人力成本趋近于零，仅需少量人员进行模型训练与服务器维护。
+    correction_zh: >-
+      同一句话里既主张"趋近于零"又承认"仅需少量人员"，两者不能同时成立。
+      更重要的是，这一表述把创始人的时间当成了零成本资源。
+      本重建版把创始人的 20 小时/周作为硬约束建模，并以机会成本对其计价：
+      五年合计工时与其隐含时间成本均在财务模型中显式列出，
+      并据此算出"每小时值多少钱以下本项目才值得做"的临界时薪。
+    model_path_hours: financials.hours_total_5y
+    model_path_time_cost: financials.imputed_time_cost_total
+    model_path_threshold: monte_carlo.breakeven_hourly_rate_arithmetic
+    consequence_zh: >-
+      这是本项目与原始文件最重要的方法论分歧。按现金口径核算，五年现金投入仅约一万澳元，
+      "拿回本金"的门槛极低，于是胜率与 Kelly 比例都显得很高；
+      按完全经济成本核算，结论可能反转。两套口径并列呈现，不择一。

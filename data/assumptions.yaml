@@ -1,0 +1,442 @@
+# =============================================================================
+# MODEL ASSUMPTIONS
+# -----------------------------------------------------------------------------
+# Every assumption carries `basis` (where it comes from) and `evidence`
+# (high / medium / low / judgement). Assumptions marked `evidence: judgement`
+# have NO published empirical benchmark and are owned explicitly rather than
+# dressed up with a citation. They are the first things a sceptical reader
+# should attack, so the documents flag them in the text.
+#
+# Compiled 2026-07-30.
+# =============================================================================
+
+meta:
+  founder_profile_zh: >-
+    单人；自有资金；每周可投入 20 小时；无澳大利亚金融或信贷牌照；
+    非房贷经纪人出身；无银行或聚合商既有关系；不在澳大利亚境内常驻。
+  currency: AUD
+  horizon_years: 5
+  random_seed: 20260730
+
+# =============================================================================
+# 1. FOUNDER CAPACITY — modelled as a hard constraint, not an expense line
+# =============================================================================
+capacity:
+  hours_per_week:
+    value: 20
+    basis: 用户给定的硬约束
+    evidence: high
+  working_weeks_per_year:
+    value: 48
+    basis: 扣除假期与不可用周的保守设定
+    evidence: judgement
+  part_time_growth_penalty:
+    value: 1.6
+    range: [1.3, 2.2]
+    basis: >-
+      MicroConf 数据显示兼职创始人存在明确的增长惩罚，但其站点对同一份报告
+      给出 2.2 倍与 30% 两个互不相容的数字。本模型取区间中部 1.6 倍，
+      并在敏感性分析中覆盖 1.3-2.2 全区间。
+    evidence: low
+    note_zh: 这是全模型中杠杆最大且证据最弱的单一参数，必须在正文中显式披露。
+  support_minutes_per_ticket:
+    value: 12
+    basis: 自助式 B2B SaaS 单票平均处理时长的经验值
+    evidence: judgement
+  support_tickets_per_customer_month:
+    value: 0.35
+    range: [0.20, 0.50]
+    basis: 成长期 B2B SaaS 的公开区间为每客户每月 0.2-0.5 张工单
+    evidence: medium
+  ai_ticket_deflection:
+    value: 0.30
+    range: [0.0, 0.50]
+    basis: 客服 AI 分流率的公开区间为 25-40%（第一阶段）至 40-60%（AI 优先）
+    evidence: medium
+
+# =============================================================================
+# 2. PRODUCT AND PRICING — B2B, sold to mortgage brokers
+# =============================================================================
+pricing:
+  monthly_price_ex_gst:
+    bear: 29
+    base: 59
+    bull: 99
+    unit: AUD/user/month
+    basis: >-
+      Quickli 单人版 59 澳元（不含 GST）是全澳采用率最高的第三方经纪人工具定价，
+      构成单一用途工具的价格天花板参照。BrokerEngine 163.90、Salestrekker 249.99
+      属「系统级」产品，不可比。
+    evidence: high
+    source_ref: quickli_price_solo
+  annual_plan_discount:
+    value: 0.17
+    basis: Quickli 年付相当于「两个月免费」，即约 16.7% 折扣
+    evidence: high
+  annual_plan_take_rate:
+    value: 0.35
+    basis: 无公开基准；按 B2B 自助式产品的常见分布取值
+    evidence: judgement
+
+# =============================================================================
+# 3. FUNNEL
+# =============================================================================
+funnel:
+  visitor_to_trial:
+    bear: 0.045
+    base: 0.070
+    bull: 0.090
+    basis: ChartMogul 自助式 4.5% 对 First Page Sage 8.5%；金融科技垂类 9.0%
+    evidence: medium
+  trial_to_paid:
+    bear: 0.089
+    base: 0.150
+    bull: 0.194
+    basis: ChartMogul 无信用卡试用 8.9%；First Page Sage 18.2%，金融科技垂类 19.4%
+    evidence: medium
+  visitor_to_paid_blended:
+    bear: 0.0040
+    base: 0.0105
+    bull: 0.0175
+    basis: 由上两行相乘得出，与 ChartMogul 每千访客付费数交叉校验
+    evidence: medium
+  credit_card_required_note_zh: >-
+    ChartMogul 与 First Page Sage 两个独立数据源都指出，试用要求绑卡会使
+    端到端转化率约提升三倍，但注册量下降 40-60%。本模型采用不绑卡口径（更保守），
+    并将绑卡作为待验证的实验项列入路线图。
+
+# =============================================================================
+# 4. RETENTION
+# =============================================================================
+retention:
+  monthly_logo_churn:
+    bear: 0.057
+    base: 0.045
+    bull: 0.030
+    basis: >-
+      ChartMogul 在 ARPA 25-100 美元区间的月度总 MRR 流失中位数为 5.7%，
+      100-250 美元区间为 4.8%；Recurly B2B 为 3.8%。
+      经纪人中 42% 为单人执业，属典型 SMB/个体户客群，取值偏保守端。
+    evidence: medium
+    source_ref: broker_sole_operator_share
+  net_revenue_retention_annual:
+    bear: 0.80
+    base: 0.92
+    bull: 1.00
+    basis: >-
+      单人执业客户没有座位扩张空间，因此 NRR 不可能超过 100%。
+      ChartMogul 数据中仅 2.7% 的公司 NRR 超过 100%。本模型上限锁定为 100%。
+    evidence: medium
+  churn_ceiling_note_zh: >-
+    在 4.5% 月流失下，年化流失约 42%；在 5.7% 下约 50%。
+    这意味着存在一个「流失天花板」：当新增客户数等于流失客户数时增长停止。
+    该天花板而非市场规模，是本项目规模的真实约束。
+
+# =============================================================================
+# 5. ACQUISITION — no paid channel is modelled
+# =============================================================================
+acquisition:
+  paid_advertising_excluded:
+    value: true
+    basis: >-
+      两重障碍：其一，Google 要求澳大利亚金融服务广告须经第三方 G2RS 验证，
+      并公示实体营业地址；其二，澳洲房贷类关键词公开 CPC 区间为 5.80-47.12 澳元，
+      对应的隐含 CAC 远超毛 LTV。因此模型中不设付费获客项。
+    evidence: high
+    source_ref: google_ads_financial_verification_au
+  channels:
+    - name_zh: LinkedIn 与 Facebook 经纪人社群
+      cost: 0
+      evidence: high
+      note_zh: 唯一零现金成本且可由单人执行的渠道；增长速率受个人产能封顶。
+    - name_zh: 赢得式媒体（The Adviser / Broker Daily / Mortgage Business）
+      cost: 0
+      evidence: medium
+      note_zh: >-
+        需要以原创数据换取报道。ASIC 明确未评估各贷方的利息计算与重新关联行为，
+        因此「跨贷方抵消规则对比数据」是本项目唯一可能的入场券。
+    - name_zh: 聚合商市场（AFG Suite360 / Connective 等）
+      cost: null
+      evidence: high
+      note_zh: >-
+        杠杆最高但对单人创始人结构性封闭：需安全审查、SOC2 级保证、保险与赔偿条款，
+        属 6-18 个月企业级销售。模型中不计入前 3 年。
+  organic_traffic_month_12:
+    bear: 100
+    base: 300
+    bull: 900
+    unit: visits/month
+    basis: >-
+      无现成基准。按 Ahrefs 的「新页面一年内进入前十的概率 1.74-6.11%」
+      与页面数、关键词量、点击率相乘构建，属模型推算而非引用数据。
+    evidence: low
+  organic_traffic_month_24:
+    bear: 500
+    base: 1500
+    bull: 5000
+    unit: visits/month
+    basis: 同上；注意 Ahrefs 数据显示前十结果中 72.9% 的页面存在超过三年
+    evidence: low
+  cac_aud:
+    bear: 900
+    base: 400
+    bull: 150
+    basis: First Page Sage B2B SEO 渠道 CAC 647 美元；外呼单次会议成本中位数 100-250 美元
+    evidence: medium
+
+# =============================================================================
+# 6. COST STACK
+# =============================================================================
+costs:
+  payment_fees_pct:
+    bear: 0.032
+    base: 0.027
+    bull: 0.023
+    basis: Stripe 澳大利亚境内卡 1.7% + 0.30 澳元，叠加 Stripe Tax 0.5%
+    evidence: high
+    note_zh: >-
+      已知不确定性：Stripe 已确认澳大利亚境内费率将于 2026-10-01 后下调，
+      但尚未公布新费率。本模型的支付费用行存在一个有日期的已知断点。
+  infra_per_customer_month_usd:
+    bear: 1.50
+    base: 0.60
+    bull: 0.25
+    basis: 按 Vercel / Cloudflare / Supabase / Resend 公开档位在目标客户量下推算
+    evidence: medium
+  llm_per_customer_month_usd:
+    bear: 0.05
+    base: 0.02
+    bull: 0.005
+    basis: 按当前低成本模型的公开每百万 token 价格与单客户月均生成量推算
+    evidence: medium
+  fixed_monthly_aud:
+    year1: 180
+    year2: 320
+    year3: 520
+    year4: 700
+    year5: 850
+    basis: 域名、托管固定档、邮件、监控、会计与公司维护费用的分年估算
+    evidence: judgement
+  setup_one_off_aud:
+    value: 2500
+    basis: >-
+      公司设立、商标初查、条款与隐私政策的法律审阅、职业责任险首年保费的估算。
+      不含任何牌照申请费用，因为本方案的设计前提就是不需要牌照。
+    evidence: judgement
+  legal_review_aud:
+    value: 4000
+    basis: >-
+      对 Instrument 2026/41 符合性、B2B 合同、以及「不构成信贷协助」边界
+      取得澳大利亚执业律师书面意见的估算成本。这是本方案不可省略的支出。
+    evidence: judgement
+    note_zh: 第五条（合法合规）要求：凡协助决策先做合法性评估。此项不得为省钱而删除。
+
+# =============================================================================
+# 7. FOUNDER TIME VALUATION — the decisive modelling choice
+# =============================================================================
+time_valuation:
+  opportunity_cost_per_hour_aud:
+    bear: 90
+    base: 60
+    bull: 30
+    basis: >-
+      创始人若不做本项目，其 20 小时/周的替代用途的市场价格。
+      取值区间覆盖「远程承接开发工作」到「无替代收入机会」两端。
+    evidence: judgement
+  risk_free_annual:
+    value: 0.04
+    basis: >-
+      未投入本项目的资金的无风险替代收益（澳洲 5 年期定期存款／现金利率近似值）。
+      Kelly 计算若把无风险利率设为零，等于假设「持有现金无成本」，
+      会系统性高估最优投入比例；本模型显式建模该替代收益。
+    source_hint: RBA cash rate / AU 5-year term deposit rates
+    evidence: medium
+  rationale_zh: >-
+    这是本报告最重要的方法论选择。若只按现金口径核算，五年现金投入仅约一万余澳元，
+    因此「拿回本金」的门槛极低，胜率看起来很高，Kelly 比例趋近于全押——
+    这个结论在数学上正确，在决策上无意义，因为它把创始人 5,000 小时的人生记为零成本。
+    若按完全经济成本核算（现金 + 时间机会成本），门槛提高一个数量级，胜率随之大幅下降。
+    本报告并列给出两套口径，并明确指出：现金口径回答「会不会亏钱」，
+    完全经济成本口径回答「这是不是你时间的最佳用途」。后者才是真正的决策问题。
+
+# =============================================================================
+# 7b. EXECUTION RISK — modelled as a discrete regime, not as smooth variance
+# =============================================================================
+# A smooth Monte Carlo over price, churn and productivity produced an implied
+# abandonment rate of under 2%, which is not credible. The reason is structural:
+# a continuous model assumes the product works and only its parameters are
+# uncertain. The dominant real risk is binary — brokers may simply not buy this
+# from an unknown non-broker. That risk is therefore modelled as an explicit
+# two-regime mixture rather than hidden inside a distribution's tail.
+# =============================================================================
+execution_risk:
+  probability_no_traction:
+    value: 0.40
+    range: [0.25, 0.55]
+    basis: >-
+      多份独立的失败复盘指向同一模式：产品可用、反馈良好、付费转化为零。
+      代表性证据包括一个九年累计 10,947 注册仅 90 付费的财务建模工具、
+      以及多个「有人用、有人赞、无人付费」的复盘。
+      更关键的结构性理由是渠道：本类别最成功的两个产品的创始人均为业内经纪人，
+      而 Quickli 明确将「创始人本人是经纪人」作为零营销即达成过半市占的机制。
+      本创始人不具备该机制，因此「完全无牵引力」的概率必须显著高于零。
+    evidence: judgement
+    note_zh: 这是全模型中最重要的单一判断参数，敏感性分析覆盖 0.25-0.55。
+  no_traction_productivity_multiplier_max:
+    value: 0.25
+    basis: 无牵引力情形下，获客效率仅为基准情形的 0-25%
+    evidence: judgement
+  traction_productivity_multiplier:
+    bear: 0.50
+    base: 1.00
+    bull: 1.90
+    basis: 有牵引力情形下的获客效率相对基准的分布
+    evidence: judgement
+  abandon_check_month:
+    value: 18
+    basis: >-
+      18 个月是自有资金项目的合理决断点：足以判断是否有真实需求，
+      又不至于把五年时间预算全部沉没。此点同时是正文「杀死条件」的第一道闸门。
+    evidence: judgement
+  abandon_seat_threshold:
+    value: 25
+    basis: >-
+      25 个付费座位对应约 1,400 澳元月经常性收入。低于此水平时，
+      单位时间产出低于创始人时间的任何合理机会成本，理性选择是终止。
+    evidence: judgement
+  second_gate_month:
+    value: 36
+    basis: 第二道闸门：36 个月仍未达到 80 座位则终止。
+    evidence: judgement
+  second_gate_seat_threshold:
+    value: 80
+
+# =============================================================================
+# 8. OUTCOME DISTRIBUTION (5-year terminal states)
+# =============================================================================
+# Probabilities are the load-bearing judgement in this document. They are
+# anchored to the only relevant published base rate — 4.8% of Stripe-verified
+# solo-founder products exceed USD 10k MRR — and then adjusted for four
+# project-specific factors, each stated so a reader can disagree with the
+# adjustment rather than with an opaque number.
+# =============================================================================
+outcome_distribution:
+  anchor:
+    stripe_verified_solo_over_10k_mrr: 0.048
+    basis: >-
+      在已通过 Stripe 验证（即已经是存活者）的单人创始人产品中，
+      仅 4.8% 的月经常性收入超过 1 万美元。
+    evidence: medium
+    note_zh: >-
+      所有可得数据集都是存活者队列。「已发布的微型 SaaS 达到某一收入水平的
+      无条件概率」不存在任何权威基准。这是本项目风险指标最薄弱的一环，如实披露。
+  adjustments_zh:
+    - 负向：创始人非经纪人出身、无澳洲行业信誉，而本类别最成功的两个产品
+      （Quickli、Sherlok）的创始人均为业内人士，且 Quickli 明确将「创始人本人是经纪人」
+      作为零营销即达成 50% 市占的机制。
+    - 负向：兼职 20 小时/周，MicroConf 数据显示存在 1.3-2.2 倍的增长惩罚。
+    - 负向：聚合商渠道对单人创始人结构性封闭，而这是本类别唯一的规模化渠道。
+    - 正向：客户群体存在明确的既有软件预算（经纪人现付 49-250 澳元/座/月），
+      支付意愿是本方案中最不确定性小的一环。
+    - 正向：ASIC REP 837 为经纪人创造了具体的、可引用的、带日期的采购理由，
+      且其中一个个案正是「银行未通知经纪人」直接造成客户损失逾 1.7 万澳元。
+  states:
+    - id: abandoned
+      name_zh: 放弃或归零
+      probability: 0.42
+      description_zh: >-
+        18 个月内未达到可持续的付费客户数，或流失率使净增长归零，项目终止。
+        终值为域名、代码与残余订阅在 Acquire.com / Flippa 上的残值。
+    - id: subscale
+      name_zh: 微型副业
+      probability: 0.30
+      description_zh: >-
+        稳定在约 15-50 个付费座位（月经常性收入约 900-3,000 澳元），
+        覆盖现金成本并产生少量盈余，但达不到可出售规模。
+    - id: steady
+      name_zh: 稳态小生意
+      probability: 0.18
+      description_zh: >-
+        约 120-200 个付费座位（月经常性收入约 7,000-12,000 澳元），
+        净利率约 65%，可按年净利 3.7 倍出售。
+    - id: good
+      name_zh: 良好
+      probability: 0.08
+      description_zh: >-
+        约 300-450 个付费座位（月经常性收入约 18,000-27,000 澳元），
+        进入聚合商渠道或被同业收购。
+    - id: exceptional
+      name_zh: 上限情形
+      probability: 0.02
+      description_zh: >-
+        达到 Quickli 量级的类别领导地位。Quickli 用约三年做到 500 万澳元 ARR，
+        但其创始人是悉尼房贷经纪人。本情形对本创始人画像属低概率。
+  probability_note_zh: >-
+    五个状态的概率之和为 1.00。放弃概率 42% 高于多数商业计划书愿意承认的水平，
+    依据是：澳洲两大消费者理财 App 在拥有分销与资本的情况下仍然关闭；
+    最接近本形态的 Sherlok 在拿到风险投资与聚合商渠道后暂停新客户导入；
+    以及功能几乎相同的 Home Money Manager 自 2004 年起售价 497 澳元却始终未获可见份额。
+
+# =============================================================================
+# 9. EXIT
+# =============================================================================
+exit:
+  multiple_of_net_profit:
+    bear: 2.5
+    base: 3.7
+    bull: 5.0
+    basis: Acquire.com 已成交数据：净利低于 10 万美元区间的中位倍数 3.7 倍，n=136+
+    evidence: medium
+  multiple_of_arr_crosscheck:
+    bear: 1.0
+    base: 2.0
+    bull: 3.0
+    basis: MicroConf：60% 的精益创业退出定价在前瞻 ARR 的 1-3 倍之间，n≈98
+    evidence: medium
+  net_margin_at_exit:
+    bear: 0.50
+    base: 0.65
+    bull: 0.75
+    basis: Acquire.com：多数挂牌的盈利型 SaaS 净利率不低于 50%，平均 71%
+    evidence: medium
+  marketplace_fee:
+    value: 0.04
+    basis: Acquire.com 收取 4%；Empire Flippers 15%；FE International 10-15%
+    evidence: high
+  probability_listing_sells:
+    value: 0.50
+    basis: >-
+      唯一可得的对比表来自利益相关的专业中介，无方法论说明。
+      本模型取 50%，并明确承认这是自有判断而非引用数据。
+    evidence: judgement
+  residual_salvage_multiple:
+    value: 0.05
+    basis: >-
+      失败项目的域名、代码与残余订阅在微型收购市场上的残值，
+      按投入现金的 5% 估算。此参数的唯一作用是使对数均值有限，
+      而非改善结果；敏感性分析覆盖 0.01-0.15。
+    evidence: judgement
+
+# =============================================================================
+# 10. MARKET SIZING INPUTS
+# =============================================================================
+market:
+  active_broker_share:
+    value: 0.85
+    basis: MFAA IIS 19 显示约 15% 的经纪人在统计期内未撰写贷款
+    evidence: medium
+  serviceable_share_zh:
+    value: 0.60
+    basis: >-
+      可服务份额的判断依据：并非所有活跃经纪人都持有足够规模的续存贷款簿
+      （trail book）使异常监测产生价值。以 60% 为可服务比例。
+    evidence: judgement
+  penetration:
+    bear: 0.005
+    base: 0.020
+    bull: 0.050
+    basis: >-
+      对比参照：Quickli 作为类别领导者达到逾 50% 渗透率，但创始人为业内人士且
+      解决的是每笔交易 5 小时的核心痛点。本产品为「重要但非交易阻断性」的工具，
+      且创始人为业外人士，故基准情形取 2%。
+    evidence: judgement

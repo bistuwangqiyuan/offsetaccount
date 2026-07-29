@@ -1,0 +1,793 @@
+/* =============================================================================
+   Offset Assurance — 印刷级文档样式表
+   =============================================================================
+   设计取向：Apple Human Interface Guidelines 的排版与色彩体系，
+   但字体一律使用可商用可再分发的开源字体（SIL OFL），
+   而不是 SF Pro 或微软雅黑——因为这两者的授权不允许随 PDF 对外分发。
+   这不是审美妥协，是发行前提：一份不能合法分发的 PDF 没有价值。
+
+   目标输出：A4，Paged.js 分页 + Chrome headless --print-to-pdf。
+   选用 Paged.js 的唯一理由：Chrome 不实现 CSS Paged Media 的 @page 边距框
+   与 target-counter()，因此没有它就无法生成真实页码与目录页码。
+   ========================================================================== */
+
+/* ---------- 字体 ---------- */
+/* 这里必须用静态字重实例，不能用变量字体。原因是可验证的：
+   Chrome 打印 PDF 时无法为变量字体实例做子集化，会退化为"每个字形一个
+   Type3 字体"，结果是 27 页 5.9 MB、且文字不可选择、不可搜索、不可复制。
+   换成静态实例后 Chrome 正常嵌入 TrueType 子集。
+   实例由 scripts/make_static_fonts.py 从随仓库分发的变量字体离线生成，
+   可复现，不依赖任何外部下载地址。 */
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/fonts/static/Inter-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/fonts/static/Inter-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/fonts/static/Inter-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/fonts/static/Inter-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: block;
+}
+
+/* 中文只用两个字重：单个 Noto Sans SC 实例 10.6 MB，而中文印刷排版本就以
+   Regular 与 Bold 两级为常规。浏览器会把 500 就近取到 400、600 取到 700，
+   与设计意图一致，体积却只有四级的一半。 */
+@font-face {
+  font-family: "Noto Sans SC";
+  src: url("../assets/fonts/static/NotoSansSC-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Noto Sans SC";
+  src: url("../assets/fonts/static/NotoSansSC-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: block;
+}
+
+/* ---------- 设计令牌 ---------- */
+:root {
+  /* Apple system colors（light appearance 的标称 sRGB 值） */
+  --blue: #007aff;
+  --green: #34c759;
+  --indigo: #5856d6;
+  --orange: #ff9500;
+  --pink: #ff2d55;
+  --purple: #af52de;
+  --red: #ff3b30;
+  --teal: #30b0c7;
+  --yellow: #ffcc00;
+
+  /* 灰阶（system gray 1–6） */
+  --gray: #8e8e93;
+  --gray2: #aeaeb2;
+  --gray3: #c7c7cc;
+  --gray4: #d1d1d6;
+  --gray5: #e5e5ea;
+  --gray6: #f2f2f7;
+
+  /* 语义色 */
+  --label: #000000;
+  --label-secondary: rgba(60, 60, 67, 0.72);
+  --label-tertiary: rgba(60, 60, 67, 0.5);
+  --label-quaternary: rgba(60, 60, 67, 0.32);
+  --separator: rgba(60, 60, 67, 0.29);
+  --separator-opaque: #c6c6c8;
+  --bg: #ffffff;
+  --bg-grouped: #f2f2f7;
+
+  /* 连续圆角（Apple 的 squircle 观感用较大圆角近似） */
+  --radius-s: 8px;
+  --radius-m: 12px;
+  --radius-l: 18px;
+
+  /* 版面 */
+  --measure: 100%;
+  --gutter: 16pt;
+}
+
+/* ---------- 页面 ---------- */
+@page {
+  size: A4;
+  /* 内侧留白略大，为装订与视觉重心留出余量。 */
+  margin: 20mm 18mm 18mm 18mm;
+
+  /* 页码与运行页脚由 Paged.js 实现的 @page 边距框生成。
+     这是唯一能让页码"真实"的做法：页码来自分页结果本身，
+     而不是由渲染脚本事后猜测再回填。 */
+  @bottom-left {
+    content: string(doc-title);
+    font-family: "Inter", "Noto Sans SC", sans-serif;
+    font-size: 7.5pt;
+    color: rgba(60, 60, 67, 0.32);
+    vertical-align: top;
+    padding-top: 5mm;
+  }
+
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: "Inter", "Noto Sans SC", sans-serif;
+    font-size: 7.5pt;
+    font-feature-settings: "tnum" 1;
+    color: rgba(60, 60, 67, 0.32);
+    vertical-align: top;
+    padding-top: 5mm;
+  }
+
+  @top-left {
+    content: string(chapter-title);
+    font-family: "Inter", "Noto Sans SC", sans-serif;
+    font-size: 7.5pt;
+    color: rgba(60, 60, 67, 0.32);
+    vertical-align: bottom;
+    padding-bottom: 4mm;
+  }
+}
+
+/* 封面无页码、无页眉、无留白。 */
+@page cover {
+  margin: 0;
+
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
+  @top-left { content: none; }
+}
+
+/* 目录页保留页码但不显示章节页眉（此时还没有章节）。 */
+@page frontmatter {
+  @top-left { content: none; }
+}
+
+/* 供 @page 边距框取值的命名字符串。 */
+.doc-title-string {
+  string-set: doc-title content();
+  /* 与封面同属 cover 命名页。若不指定，它作为封面之前的第一个元素会自成一页，
+     产出一张带页脚的空白首页——这个错误在预览图上才会暴露，
+     因为该页并非真的"空"（它含有本元素的文本），自动空白页检测查不出来。 */
+  page: cover;
+  /* 只为 string-set 存在，不参与版面。 */
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+h1 {
+  string-set: chapter-title content();
+}
+
+/* ---------- 基础排版 ---------- */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  /* 以 pt 为根单位，使 HIG 的 pt 阶梯可以直接落到印刷尺寸上。 */
+  font-size: 10.5pt;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--label);
+  /* Latin 走 Inter，中文回落到 Noto Sans SC。顺序即优先级，
+     这样中英混排时数字与拉丁字母保持 Inter 的字形与字距。 */
+  font-family: "Inter", "Noto Sans SC", system-ui, sans-serif;
+  font-weight: 400;
+  font-feature-settings: "kern" 1, "liga" 1, "tnum" 0;
+  line-height: 1.62;
+  letter-spacing: 0.005em;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  /* 保证背景色与色块在 PDF 中如实输出，而不是被打印优化掉。 */
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+/* ---------- HIG 字号 / 字重 / 行高阶梯 ---------- */
+/* 阶梯取自 HIG 的 macOS/iOS 文本样式，按印刷需要换算为 pt。
+   关键点是行高随字号反向收缩：大标题行高比例小，正文行高比例大。 */
+
+.large-title {
+  font-size: 30pt;
+  line-height: 1.14;
+  font-weight: 700;
+  letter-spacing: -0.021em;
+  margin: 0 0 6pt;
+}
+
+h1 {
+  font-size: 21pt;
+  line-height: 1.22;
+  font-weight: 700;
+  letter-spacing: -0.017em;
+  margin: 0 0 10pt;
+}
+
+h2 {
+  font-size: 15.5pt;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.011em;
+  margin: 22pt 0 8pt;
+}
+
+h3 {
+  font-size: 12.5pt;
+  line-height: 1.36;
+  font-weight: 600;
+  letter-spacing: -0.006em;
+  margin: 16pt 0 6pt;
+}
+
+h4 {
+  font-size: 10.5pt;
+  line-height: 1.4;
+  font-weight: 600;
+  margin: 12pt 0 4pt;
+  color: var(--label-secondary);
+}
+
+p {
+  margin: 0 0 8pt;
+  /* 中文段落不需要首行缩进与段间距同时存在，此处只用段间距。 */
+  orphans: 3;
+  widows: 3;
+}
+
+.callout {
+  font-size: 11.5pt;
+  line-height: 1.55;
+  color: var(--label-secondary);
+  font-weight: 400;
+}
+
+.footnote {
+  font-size: 8.5pt;
+  line-height: 1.45;
+  color: var(--label-tertiary);
+}
+
+.caption {
+  font-size: 8pt;
+  line-height: 1.4;
+  color: var(--label-tertiary);
+  margin-top: 4pt;
+}
+
+/* 等宽数字，用于所有表格与指标——比例数字会让列对不齐。 */
+.tnum,
+table,
+.metric-value,
+.mono {
+  font-feature-settings: "tnum" 1, "kern" 1;
+}
+
+/* 代码与标识符。这里刻意不引入第三方等宽字体：系统等宽字体不可随 PDF
+   再分发，再加一个开源等宽家族又要多嵌入一份子集。改用 Inter 的等宽数字
+   与斜线零，配合字距与底色区分，足以让 run_all.py 这类标识符读起来像代码。 */
+.mono {
+  font-family: "Inter", "Noto Sans SC", sans-serif;
+  font-size: 9pt;
+  letter-spacing: 0.01em;
+  font-feature-settings: "tnum" 1, "zero" 1, "ss02" 1;
+}
+
+strong,
+b {
+  font-weight: 600;
+}
+
+a {
+  color: var(--blue);
+  text-decoration: none;
+}
+
+/* 正文中的外部链接在纸上无法点击，因此把 URL 显式印出来。
+   这是印刷版必须做、屏幕版必须不做的一件事。 */
+@media print {
+  a.print-url::after {
+    content: " (" attr(href) ")";
+    font-size: 7.5pt;
+    color: var(--label-tertiary);
+    word-break: break-all;
+  }
+}
+
+/* ---------- 分组卡片 ---------- */
+.card {
+  background: var(--bg-grouped);
+  border-radius: var(--radius-l);
+  padding: 14pt 16pt;
+  margin: 12pt 0;
+  break-inside: avoid;
+}
+
+.card-tight {
+  padding: 10pt 12pt;
+  border-radius: var(--radius-m);
+}
+
+.card > :first-child {
+  margin-top: 0;
+}
+
+.card > :last-child {
+  margin-bottom: 0;
+}
+
+/* 语义化强调卡片：左侧色条承担全部语义，不用整块底色，
+   因为大面积饱和色在纸上会显得廉价。 */
+.note,
+.warn,
+.danger,
+.ok {
+  border-left: 3pt solid var(--gray3);
+  border-radius: 0 var(--radius-m) var(--radius-m) 0;
+  background: var(--bg-grouped);
+  padding: 10pt 14pt;
+  margin: 10pt 0;
+  break-inside: avoid;
+}
+
+.note { border-left-color: var(--blue); }
+.ok { border-left-color: var(--green); }
+.warn { border-left-color: var(--orange); }
+.danger { border-left-color: var(--red); }
+
+.label-tag {
+  display: inline-block;
+  font-size: 7.5pt;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 1.5pt 6pt;
+  border-radius: 4pt;
+  background: var(--gray5);
+  color: var(--label-secondary);
+  vertical-align: 1pt;
+}
+
+.tag-primary { background: rgba(0, 122, 255, 0.12); color: #0060d0; }
+.tag-ok { background: rgba(52, 199, 89, 0.14); color: #1f7a37; }
+.tag-warn { background: rgba(255, 149, 0, 0.14); color: #9a5a00; }
+.tag-danger { background: rgba(255, 59, 48, 0.12); color: #b3271e; }
+.tag-judgement { background: rgba(175, 82, 222, 0.12); color: #7a2ea3; }
+
+/* ---------- 指标块 ---------- */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(88pt, 1fr));
+  gap: 8pt;
+  margin: 12pt 0;
+  break-inside: avoid;
+}
+
+.metric {
+  background: var(--bg-grouped);
+  border-radius: var(--radius-m);
+  padding: 10pt 11pt;
+}
+
+.metric-label {
+  font-size: 7.5pt;
+  color: var(--label-tertiary);
+  line-height: 1.3;
+  margin-bottom: 3pt;
+}
+
+.metric-value {
+  font-size: 17pt;
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.metric-unit {
+  font-size: 9pt;
+  font-weight: 500;
+  color: var(--label-secondary);
+  margin-left: 1pt;
+}
+
+.metric-sub {
+  font-size: 7.5pt;
+  color: var(--label-tertiary);
+  margin-top: 3pt;
+  line-height: 1.35;
+}
+
+.metric-value.neg { color: var(--red); }
+.metric-value.pos { color: #1f7a37; }
+
+/* ---------- 表格 ---------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 8.5pt;
+  line-height: 1.45;
+  margin: 10pt 0;
+}
+
+thead th {
+  text-align: left;
+  font-weight: 600;
+  font-size: 7.5pt;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--label-tertiary);
+  padding: 0 6pt 5pt;
+  border-bottom: 0.75pt solid var(--separator-opaque);
+}
+
+tbody td {
+  padding: 5pt 6pt;
+  border-bottom: 0.4pt solid var(--gray5);
+  vertical-align: top;
+}
+
+tbody tr:last-child td {
+  border-bottom: 0.75pt solid var(--separator-opaque);
+}
+
+th:first-child,
+td:first-child { padding-left: 0; }
+
+th:last-child,
+td:last-child { padding-right: 0; }
+
+.num {
+  text-align: right;
+  font-feature-settings: "tnum" 1;
+  white-space: nowrap;
+}
+
+/* 长表格跨页时表头重复，否则第二页的表格无法阅读。 */
+thead { display: table-header-group; }
+tfoot { display: table-footer-group; }
+tr { break-inside: avoid; }
+
+table.compact { font-size: 7.5pt; }
+table.compact tbody td { padding: 3.5pt 5pt; }
+
+/* 逐条对照表：法条原文用较小字号并保留英文，译文在下。 */
+.verbatim {
+  font-size: 7.5pt;
+  line-height: 1.42;
+  color: var(--label-secondary);
+  font-style: normal;
+  padding-left: 6pt;
+  border-left: 1.5pt solid var(--gray4);
+  margin: 3pt 0;
+}
+
+/* ---------- 图表 ---------- */
+figure {
+  margin: 14pt 0;
+  break-inside: avoid;
+}
+
+figure img,
+figure svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ---------- 列表 ---------- */
+ul, ol {
+  margin: 0 0 8pt;
+  padding-left: 16pt;
+}
+
+li {
+  margin-bottom: 3pt;
+}
+
+li::marker {
+  color: var(--label-tertiary);
+}
+
+ul.clean {
+  list-style: none;
+  padding-left: 0;
+}
+
+ul.clean > li {
+  padding-left: 14pt;
+  position: relative;
+}
+
+ul.clean > li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--label-quaternary);
+}
+
+/* “不做什么”清单：用禁止号，语义比项目符号明确。 */
+ul.donot {
+  list-style: none;
+  padding-left: 0;
+}
+
+ul.donot > li {
+  padding-left: 16pt;
+  position: relative;
+  margin-bottom: 6pt;
+}
+
+ul.donot > li::before {
+  content: "×";
+  position: absolute;
+  left: 2pt;
+  top: -0.5pt;
+  color: var(--red);
+  font-weight: 700;
+}
+
+/* ---------- 封面 ---------- */
+/* 封面刻意不用 flex + margin-top:auto。Paged.js 无法切分 flex 项，
+   在容器高度等于页高时会因亚像素舍入把封面拆到两页上——实测第一页只剩
+   眉标，其余内容全部溢到第二页。改用固定高度加绝对定位把页脚信息钉在
+   底部：既确定，也少 4mm 余量以吸收舍入。 */
+.cover {
+  page: cover;
+  position: relative;
+  height: 293mm;
+  padding: 34mm 22mm 20mm;
+  break-after: page;
+}
+
+.cover-eyebrow {
+  font-size: 9pt;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--label-tertiary);
+  font-weight: 600;
+  margin-bottom: 12pt;
+}
+
+.cover-title {
+  font-size: 38pt;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.024em;
+  margin: 0 0 10pt;
+}
+
+.cover-subtitle {
+  font-size: 14pt;
+  line-height: 1.4;
+  color: var(--label-secondary);
+  font-weight: 400;
+  max-width: 118mm;
+  margin: 0 0 24pt;
+}
+
+.cover-rule {
+  height: 2.5pt;
+  width: 52pt;
+  background: var(--blue);
+  border-radius: 2pt;
+  margin: 0 0 24pt;
+}
+
+.cover-meta {
+  position: absolute;
+  left: 22mm;
+  right: 22mm;
+  bottom: 20mm;
+  margin: 0;
+  font-size: 8.5pt;
+  line-height: 1.7;
+  color: var(--label-tertiary);
+}
+
+.cover-meta dt {
+  display: inline;
+  font-weight: 600;
+  color: var(--label-secondary);
+}
+
+.cover-meta dd {
+  display: inline;
+  margin: 0 0 0 4pt;
+}
+
+.cover-meta div { margin-bottom: 2pt; }
+
+/* ---------- 目录 ---------- */
+.toc {
+  page: frontmatter;
+  break-after: page;
+}
+
+.toc ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 10pt;
+}
+
+.toc li {
+  display: flex;
+  align-items: baseline;
+  padding: 4.5pt 0;
+  border-bottom: 0.4pt solid var(--gray5);
+  margin: 0;
+}
+
+.toc .toc-num {
+  font-weight: 600;
+  color: var(--label-tertiary);
+  min-width: 22pt;
+  font-feature-settings: "tnum" 1;
+}
+
+/* 整行都是链接，因此在 PDF 中整行可点击，而不是只有标题几个字可点。 */
+.toc .toc-link {
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+  color: var(--label);
+  text-decoration: none;
+}
+
+/* 目录页码用 target-counter() 从分页结果直接取值（由 Paged.js 实现）。
+   这样目录页码与实际页码不可能不一致——两者是同一个计数器，
+   而不是由脚本事后猜测再回填的两个数字。
+   屏幕预览下 target-counter() 不生效，该位置为空，属预期行为。 */
+.toc .toc-link::after {
+  content: target-counter(attr(href), page);
+  margin-left: auto;
+  padding-left: 10pt;
+  color: var(--label-tertiary);
+  font-size: 9pt;
+  font-feature-settings: "tnum" 1;
+}
+
+.toc .toc-sub {
+  font-size: 9pt;
+  color: var(--label-secondary);
+}
+
+.toc .toc-sub .toc-num {
+  min-width: 32pt;
+  padding-left: 12pt;
+}
+
+.toc .toc-sub .toc-link {
+  color: var(--label-secondary);
+}
+
+/* ---------- 分页控制 ---------- */
+.page-break { break-after: page; }
+.avoid-break { break-inside: avoid; }
+
+/* 标题不得孤立在页底。 */
+h1, h2, h3, h4 {
+  break-after: avoid;
+  break-inside: avoid;
+}
+
+/* ---------- 章节头 ---------- */
+/* 换页写在 .section-head 上，不写在 h1 上。原因是 Paged.js 的分页处理并不做
+   级联：它按选择器收集所有声明了 break-before: page 的规则，逐一给匹配元素
+   打上分页标记，之后再用更高优先级的 break-before: auto 也撤不掉。因此
+   h1 { break-before: page } 会把封面标题和目录标题一起顶到新的一页，
+   表现为封面被拆成"只有眉标的第一页 + 其余内容的第二页"。 */
+.section-head {
+  break-before: page;
+  border-top: 2.5pt solid var(--label);
+  padding-top: 10pt;
+  margin-bottom: 14pt;
+}
+
+.section-head .section-num {
+  font-size: 8.5pt;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--label-tertiary);
+  font-weight: 600;
+  display: block;
+  margin-bottom: 4pt;
+}
+
+.section-head h1 {
+  margin-bottom: 4pt;
+}
+
+.section-head .section-standfirst {
+  font-size: 11pt;
+  line-height: 1.5;
+  color: var(--label-secondary);
+  margin: 0;
+}
+
+/* 页眉页脚一律走 @page 边距框（见文件开头），不用 position: fixed——
+   Paged.js 会把固定定位元素留在第一页上，那样的"页脚"只是个装饰。 */
+
+/* ---------- 溯源标记 ---------- */
+/* 每一个数字都必须能回答“从哪来”。三种证据等级用视觉区分，
+   使读者一眼能看出哪些是一手事实、哪些是模型推算、哪些是判断。 */
+.src {
+  font-size: 7pt;
+  vertical-align: 0.35em;
+  color: var(--blue);
+  font-weight: 600;
+  margin-left: 0.5pt;
+}
+
+.evidence-key {
+  display: flex;
+  gap: 14pt;
+  flex-wrap: wrap;
+  font-size: 8pt;
+  color: var(--label-secondary);
+  margin: 8pt 0;
+}
+
+.evidence-key span::before {
+  content: "";
+  display: inline-block;
+  width: 7pt;
+  height: 7pt;
+  border-radius: 2pt;
+  margin-right: 4pt;
+  vertical-align: -0.5pt;
+}
+
+.evidence-key .k-primary::before { background: var(--blue); }
+.evidence-key .k-derived::before { background: var(--teal); }
+.evidence-key .k-judgement::before { background: var(--purple); }
+
+/* ---------- Paged.js 分页结果的屏幕预览 ---------- */
+/* Paged.js 在屏幕上生成与 PDF 逐页等价的 .pagedjs_page 容器，
+   因此屏幕预览就是最终版面，不需要另一套"近似"的预览样式——
+   校对时看到的分页位置与 PDF 完全一致。 */
+.pagedjs_pages {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+@media screen {
+  body {
+    background: #e8e8ed;
+  }
+
+  .pagedjs_page {
+    background: #fff;
+    margin: 12px auto;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 8px 24px rgba(0, 0, 0, 0.1);
+  }
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+
+  .screen-only { display: none; }
+}

@@ -1,0 +1,843 @@
+# =============================================================================
+# EVIDENCE BASE
+# -----------------------------------------------------------------------------
+# Every externally-sourced number used anywhere in the two deliverables must
+# appear here first, with a URL and an access date. The renderer reads from this
+# file, so a figure that is not here cannot appear in the documents.
+#
+# tier:       primary   = regulator, statistical agency, legislation, or the
+#                         vendor's own published page
+#             secondary = reputable news organisation or industry body report
+#             estimate  = third-party estimate; must be labelled as such in text
+# confidence: high / medium / low
+#
+# Compiled 2026-07-30. All URLs accessed 2026-07-29 or 2026-07-30.
+# =============================================================================
+
+meta:
+  compiled_on: 2026-07-30
+  base_currency: AUD
+  fx_note_zh: >-
+    本文档以澳元（AUD）为基准货币，因为全部一手市场数据均由澳大利亚监管机构与统计机构以澳元发布。
+    换算为其他货币会引入汇率噪音并降低可核验性，故正文保留澳元原值，仅在必要处附注换算。
+  methodology_zh: >-
+    事实分为三级：primary（监管机构、立法、统计机构或厂商自有公开页面）、
+    secondary（权威媒体或行业协会报告）、estimate（第三方估算）。
+    estimate 级别的数字在正文中一律显式标注为估算，且不作为结论的唯一支撑。
+    凡查不到权威来源的数字，在 gaps 段落中如实列出，不以推测充数。
+
+# =============================================================================
+# 1. THE TRIGGERING EVENT — ASIC REP 837
+# =============================================================================
+facts:
+  - id: asic_rep837_publication
+    label_zh: ASIC REP 837《Offsets, out of mind》发布日期
+    value: 2026-07-29
+    unit: date
+    source: "ASIC, REP 837 'Offsets, out of mind: Banks fall short on mortgage offset account promises'"
+    url: https://download.asic.gov.au/media/piwpapu5/rep837-published-29-july-2026.pdf
+    accessed: 2026-07-29
+    tier: primary
+    confidence: high
+    note_zh: >-
+      与 need.txt 中记录的趋势时间戳「2026年7月29日 09:06」为同日同晨，
+      是关键词尖峰的直接成因。
+
+  - id: asic_media_release
+    label_zh: ASIC 配套媒体稿编号
+    value: "26-173MR"
+    unit: identifier
+    source: "ASIC media release 26-173MR, 'Hidden mortgage offset failures costing Australians millions in lost interest savings'"
+    url: https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-173mr-hidden-mortgage-offset-failures-costing-australians-millions-in-lost-interest-savings/
+    accessed: 2026-07-29
+    tier: primary
+    confidence: high
+
+  - id: offset_balances_total
+    label_zh: 澳大利亚抵消账户余额总额
+    value: 349100000000
+    unit: AUD
+    as_at: 2026-03-31
+    source: "ASIC REP 837, p.6"
+    url: https://download.asic.gov.au/media/piwpapu5/rep837-published-29-july-2026.pdf
+    accessed: 2026-07-29
+    tier: primary
+    confidence: high
+
+  - id: offset_balances_growth_2y
+    label_zh: 抵消账户余额两年增幅
+    value: 0.28
+    unit: ratio
+    as_at: 2026-03-31
+    source: "ASIC REP 837, p.6"
+    url: https://download.asic.gov.au/media/piwpapu5/rep837-published-29-july-2026.pdf
+    accessed: 2026-07-29
+    tier: primary
+    confidence: high
+
+  - id: offset_share_of_total_loans_2026
+    label_zh: 抵消账户余额占贷款总额比例
+    value: 0.14
+    unit: ratio
+    as_at: 2026-03-31
+    source: "ASIC REP 837, p.6"
+    url: https://download.asic.gov.au/media/piwpapu5/rep837-published-29-july-2026.pdf
+    accessed: 2026-07-29
+    tier: primary
+    confidence: high
+
+  - id: offset_share_of_total_loans_2024
+    label_zh: 抵消账户余额占贷款总额比例（两年前）
+    value: 0.12
+    unit: ratio
+    as_at: 2024-03-31
+    source: "ASIC REP 837, p.6"
+    url: https://download.asic.gov.au/media/piwpapu5/rep837-published-29-july-2026.pdf
+    accessed: 2026-07-29
+    tier: primary
+    confidence: high
+
+  - id: au_home_loan_market_size
+    label_zh: 澳大利亚房贷市场规模
+    value: 2500000000000
+    unit: AUD
+    source: "ASIC media release 26-173MR"
+    url: https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-173mr-hidden-mortgage-offset-failures-costing-australians-millions-in-lost-interest-savings/
+    accessed: 2026-07-29
+    tier: primary
+    confidence: high
+
+  - id: compensation_paid
+    label_zh: 银行已支付的抵消账户失败赔偿金
+    value: 55000000
+    unit: AUD
+    period: 2023-09-01 to 2025-08-31
+    source: "ASIC REP 837, Executive summary (compensation amount as at 2026-05-31)"
+    url: https://download.asic.gov.au/media/piwpapu5/rep837-published-29-july-2026.pdf
+    accessed: 2026-07-29
+    tier: primary
+    confidence: high
+    note_zh: 原文为「over $55 million」，属下限值；ASIC 明确预期该金额将继续上升。
+
+  - id: banks_reviewed
+    label_zh: 受审查银行数量
+    value: 8
+    unit: count
+    source: "ASIC REP 837, Appendix 2"
+    url: https://download.asic.gov.au/media/piwpapu5/rep837-published-29-july-2026.pdf
+    accessed: 2026-07-29
+    tier: primary
+    confidence: high
+    detail: [AMP Bank, ANZ, Commonwealth Bank, Credit Union Australia, HSBC Australia, ING Australia, Macquarie, Westpac]
+
+  - id: banks_reviewed_market_share
+    label_zh: 受审查银行合计市场份额
+    value: 0.70
+    unit: ratio
+    source: "ASIC REP 837, Appendix 2 (\"more than 70%\")"
+    url: https://download.asic.gov.au/media/piwpapu5/rep837-published-29-july-2026.pdf
+    accessed: 2026-07-29
+    tier: primary
+    confidence: high
+
+  - id: loans_reviewed
+    label_zh: ASIC 抽查的贷款笔数
+    value: 204000
+    unit: count
+    period: settled 2025-03-01 to 2025-08-31
+    source: "ASIC REP 837, Key findings"
+    url: https://download.asic.gov.au/media/piwpapu5/rep837-published-29-july-2026.pdf
+    accessed: 2026-07-29
+    tier: primary
+    confidence: high
+
+  - id: failure_opened_not_linked
+    label_zh: 失败类型占比 - 已开户但未关联
+    value: 0.55
+    unit: ratio
+    source: "ASIC REP 837, 'Types of offset account failures identified by banks'"
+    url: https://download.asic.gov.au/media/piwpapu5/rep837-published-29-july-2026.pdf
+    accessed: 2026-07-29
+    tier: primary
+    confidence: high
+
+  - id: failure_not_opened
+    label_zh: 失败类型占比 - 根本未开户
+    value: 0.22
+    unit: ratio
+    source: "ASIC REP 837"
+    url: https://download.asic.gov.au/media/piwpapu5/rep837-published-29-july-2026.pdf
+    accessed: 2026-07-29
+    tier: primary
+    confidence: high
+
+  - id: failure_linked_late
+    label_zh: 失败类型占比 - 关联超出承诺时限
+    value: 0.14
+    unit: ratio
+    source: "ASIC REP 837"
+    url: https://download.asic.gov.au/media/piwpapu5/rep837-published-29-july-2026.pdf
+    accessed: 2026-07-29
+    tier: primary
+    confidence: high
+
+  - id: failure_other
+    label_zh: 失败类型占比 - 其他
+    value: 0.09
+    unit: ratio
+    source: "ASIC REP 837"
+    url: https://download.asic.gov.au/media/piwpapu5/rep837-published-29-july-2026.pdf
+    accessed: 2026-07-29
+    tier: primary
+    confidence: high
+
+  - id: manual_error_share
+    label_zh: 由人工操作错误导致的失败占比
+    value: 0.86
+    unit: ratio
+    source: "ASIC REP 837, Finding 2"
+    url: https://download.asic.gov.au/media/piwpapu5/rep837-published-29-july-2026.pdf
+    accessed: 2026-07-29
+    tier: primary
+    confidence: high
+    note_zh: >-
+      这是本项目最重要的结构性事实：失败源于人工流程，而非利息算法。
+      因此可自动化的价值点在「流程异常检测」，而不在「重算利息」。
+
+  - id: undetected_before_asic
+    label_zh: ASIC 索要数据前银行未自行发现的失败占比
+    value: 0.77
+    unit: ratio
+    source: "ASIC REP 837, Finding 2 (ASIC notes one bank accounted for most of these)"
+    url: https://download.asic.gov.au/media/piwpapu5/rep837-published-29-july-2026.pdf
+    accessed: 2026-07-29
+    tier: primary
+    confidence: high
+
+  - id: banks_with_remediation_programs
+    label_zh: 正在或已开展补救计划的银行数
+    value: 5
+    unit: count
+    source: "ASIC REP 837, Executive summary"
+    url: https://download.asic.gov.au/media/piwpapu5/rep837-published-29-july-2026.pdf
+    accessed: 2026-07-29
+    tier: primary
+    confidence: high
+
+  - id: banks_not_showing_interest_saved
+    label_zh: App 中不显示「已节省利息」的银行比例
+    value: 0.50
+    unit: ratio
+    source: "ASIC REP 837, Finding 4 (\"half of the banks did not show how much interest the offset account had saved\")"
+    url: https://download.asic.gov.au/media/piwpapu5/rep837-published-29-july-2026.pdf
+    accessed: 2026-07-29
+    tier: primary
+    confidence: high
+
+  - id: banks_proactively_notifying
+    label_zh: 主动通过 App 告知客户抵消未关联的银行数
+    value: 2
+    unit: count
+    source: "ASIC REP 837, Finding 4"
+    url: https://download.asic.gov.au/media/piwpapu5/rep837-published-29-july-2026.pdf
+    accessed: 2026-07-29
+    tier: primary
+    confidence: high
+
+  - id: notified_customers_who_acted
+    label_zh: 被银行告知未关联后采取行动的客户比例
+    value: 0.15
+    unit: ratio
+    source: "ASIC REP 837, Finding 3 case study"
+    url: https://download.asic.gov.au/media/piwpapu5/rep837-published-29-july-2026.pdf
+    accessed: 2026-07-29
+    tier: primary
+    confidence: high
+    note_zh: >-
+      即使被银行直接告知，仍有 85% 的客户未采取行动。这既说明痛点的隐性，
+      也说明消费者端的行动转化率极低——对任何消费者付费模式都是负面证据。
+
+  - id: harm_case_17000
+    label_zh: 个案 - 因经纪人未被告知需重新关联导致客户多付利息
+    value: 17000
+    unit: AUD
+    source: "ASIC REP 837, Finding 4 case study (two customers, \"more than $17,000\")"
+    url: https://download.asic.gov.au/media/piwpapu5/rep837-published-29-july-2026.pdf
+    accessed: 2026-07-29
+    tier: primary
+    confidence: high
+    note_zh: >-
+      此个案直接指向经纪人渠道：银行结算团队未通知客户的经纪人抵消需重新关联。
+      这是 B2B 面向经纪人产品的最强单一论据。
+
+  - id: harm_case_3500_one_month
+    label_zh: 个案 - 一个月内多付利息
+    value: 3500
+    unit: AUD
+    source: "ASIC REP 837, 'Why offset accounts matter' case study"
+    url: https://download.asic.gov.au/media/piwpapu5/rep837-published-29-july-2026.pdf
+    accessed: 2026-07-29
+    tier: primary
+    confidence: high
+
+  - id: asic_did_not_assess_interest_calculation
+    label_zh: ASIC 明确未评估银行如何计算利息
+    value: true
+    unit: boolean
+    source: "ASIC REP 837, Appendix 2 (\"The review did not assess how banks calculated interest\")"
+    url: https://download.asic.gov.au/media/piwpapu5/rep837-published-29-july-2026.pdf
+    accessed: 2026-07-29
+    tier: primary
+    confidence: high
+    note_zh: >-
+      双刃剑。一方面这是监管留下的空白；另一方面，拥有强制取证权的监管机构
+      面对八家银行都选择不做这件事，说明从外部用消费者自填数据去做，
+      技术上不具备可靠性。此事实在报告中同时用于支持与反驳。
+
+  - id: asic_tells_customers_to_self_check
+    label_zh: ASIC 建议消费者自行定期核查三项
+    value: 3
+    unit: count
+    detail: ["已开户", "关联到正确的房贷", "确实在节省利息"]
+    source: "ASIC REP 837, 'What customers can do'"
+    url: https://download.asic.gov.au/media/piwpapu5/rep837-published-29-july-2026.pdf
+    accessed: 2026-07-29
+    tier: primary
+    confidence: high
+
+  - id: asic_tells_banks_to_build_dashboard
+    label_zh: ASIC 要求银行通过数字渠道提供抵消账户的按需可见性
+    value: true
+    unit: boolean
+    source: "ASIC REP 837, Table 1 and Finding 4 'Better practice' example (in-app offset dashboard with banner notifications)"
+    url: https://download.asic.gov.au/media/piwpapu5/rep837-published-29-july-2026.pdf
+    accessed: 2026-07-29
+    tier: primary
+    confidence: high
+    note_zh: >-
+      对本项目最不利的单一事实：消费者端产品的核心功能，
+      已成为八家占七成市场份额的银行的监管整改承诺项。
+
+  - id: asic_worked_example_year1
+    label_zh: ASIC 官方算例 - 漏关联一年多付利息
+    value: 3000
+    unit: AUD
+    source: "ASIC REP 837, Appendix 1 (\"over $3,000\"; $750k loan, 30y, $50k avg offset, 6.25%)"
+    url: https://download.asic.gov.au/media/piwpapu5/rep837-published-29-july-2026.pdf
+    accessed: 2026-07-29
+    tier: primary
+    confidence: high
+
+  - id: asic_worked_example_lifetime
+    label_zh: ASIC 官方算例 - 全期损失的利息节省
+    value: 230000
+    unit: AUD
+    source: "ASIC REP 837, Appendix 1 (\"nearly $230,000\")"
+    url: https://download.asic.gov.au/media/piwpapu5/rep837-published-29-july-2026.pdf
+    accessed: 2026-07-29
+    tier: primary
+    confidence: high
+
+  - id: asic_worked_example_extra_years
+    label_zh: ASIC 官方算例 - 多还年数
+    value: 4
+    unit: years
+    source: "ASIC REP 837, Appendix 1"
+    url: https://download.asic.gov.au/media/piwpapu5/rep837-published-29-july-2026.pdf
+    accessed: 2026-07-29
+    tier: primary
+    confidence: high
+
+# =============================================================================
+# 2. REGULATORY PERIMETER
+# =============================================================================
+  - id: generic_calculators_instrument
+    label_zh: ASIC 通用金融计算器豁免工具编号
+    value: "ASIC Corporations (Generic Calculators) Instrument 2026/41"
+    unit: identifier
+    in_force_from: 2026-03-18
+    sunsets: 2031-04-01
+    source: "Federal Register of Legislation F2026L00271; ASIC news item"
+    url: https://www.legislation.gov.au/Details/F2026L00271
+    secondary_url: https://www.asic.gov.au/about-asic/news-centre/news-items/asic-updates-relief-instrument-for-generic-financial-calculators/
+    accessed: 2026-07-29
+    tier: primary
+    confidence: high
+    note_zh: 替代已日落的 Instrument 2016/207，延续豁免至 2031-04-01。
+
+  - id: generic_calculator_no_product_promotion
+    label_zh: 豁免条件 - 计算器不得广告或推广特定金融产品
+    value: true
+    unit: boolean
+    source: "ASIC Instrument 2026/41 conditions; ASIC news item; Explanatory Statement"
+    url: https://www.legislation.gov.au/F2026L00271/asmade/2026-03-18/es/original/pdf
+    accessed: 2026-07-29
+    tier: primary
+    confidence: high
+    note_zh: >-
+      结构性冲突：产生流量的计算器资产，正是依据豁免条件而不能挂联盟链接
+      或贷方推荐的那个资产。这使「计算器引流 + 联盟/导流变现」在同一页面上
+      法律上不相容。
+
+  - id: generic_calculator_record_keeping
+    label_zh: 豁免条件 - 计算器副本须保存年限
+    value: 7
+    unit: years
+    source: "ASIC Instrument 2026/41, Explanatory Statement para 20(g)"
+    url: https://www.legislation.gov.au/F2026L00271/asmade/2026-03-18/es/original/pdf
+    accessed: 2026-07-29
+    tier: primary
+    confidence: high
+
+  - id: generic_calculator_breach_window
+    label_zh: 豁免条件 - 知悉违反后未通知 ASIC 即失效的天数
+    value: 30
+    unit: days
+    source: "ASIC Instrument 2026/41, s7(2)"
+    url: https://www.legislation.gov.au/F2026L00271/asmade/2026-03-18/text/original/epub/OEBPS/document_1/document_1.html
+    accessed: 2026-07-29
+    tier: primary
+    confidence: high
+
+  - id: rg167_generic_calculators
+    label_zh: 配套监管指引
+    value: "RG 167.62-167.67"
+    unit: identifier
+    source: "ASIC Regulatory Guide RG 167 'AFS licensing: Discretionary powers'"
+    url: https://download.asic.gov.au/media/jkolrmbq/rg167-published-05-july-2022-20260402.pdf
+    accessed: 2026-07-29
+    tier: primary
+    confidence: high
+
+  - id: nccp_s8_credit_assistance
+    label_zh: NCCP 法第 8 条 - 信贷协助的定义
+    value: "NCCP Act 2009 s8"
+    unit: identifier
+    source: "National Consumer Credit Protection Act 2009 (Cth) s8, via AustLII"
+    url: https://www6.austlii.edu.au/cgi-bin/viewdoc/au/legis/cth/consol_act/nccpa2009377/s8.html
+    accessed: 2026-07-30
+    tier: primary
+    confidence: high
+    note_zh: >-
+      建议消费者申请某一特定信贷合同、或建议其「留在」某一特定信贷合同，
+      均构成信贷协助，需持有澳大利亚信贷牌照（ACL）。
+      「你的抵消没生效，这里有位经纪人可以帮你再融资」即落入此定义。
+
+  - id: money_com_au_licences
+    label_zh: 唯一进入首页的非银行站点所持牌照
+    value: "ACL 528698 + CAR 001318745"
+    unit: identifier
+    source: "money.com.au About page"
+    url: https://www.money.com.au/about
+    accessed: 2026-07-30
+    tier: primary
+    confidence: high
+    note_zh: >-
+      这是该垂类 E-E-A-T 门槛的商业结构化表达：持信贷牌照、
+      作为 AFSL 持有人的法人授权代表、公布实体地址、公开创始人姓名。
+
+  - id: google_ads_financial_verification_au
+    label_zh: Google Ads 澳大利亚金融服务广告验证要求生效日
+    value: 2022-08-30
+    unit: date
+    source: "Google Ads policy: financial services verification (Australia)"
+    url: https://support.google.com/adspolicy/answer/15332527
+    accessed: 2026-07-30
+    tier: primary
+    confidence: high
+    note_zh: >-
+      政策同时覆盖「并不推广金融服务、但投放给看似在寻找金融服务的用户」的广告主。
+      须经第三方 G2RS 验证，或被认定为「豁免金融服务广告主」并取得代码。
+      另须公示实体营业地址与全部费用。对单人匿名运营是实质障碍。
+
+  - id: google_scaled_content_abuse
+    label_zh: Google 搜索垃圾政策 - 规模化内容滥用
+    value: "scaled content abuse + doorway abuse + thin affiliation"
+    unit: identifier
+    source: "Google Search Essentials, Spam policies"
+    url: https://developers.google.com/search/docs/essentials/spam-policies
+    accessed: 2026-07-30
+    tier: primary
+    confidence: high
+    note_zh: >-
+      按 Google 自身定义，「为 [银行]×[贷款类型]×[州] 批量生成抵消计算器页面」
+      同时构成规模化内容滥用与门户页滥用。这不是灰色地带。
+
+  - id: google_quality_rater_guidelines
+    label_zh: Google 搜索质量评估指南版本
+    value: 2025-09-11
+    unit: date
+    source: "Google General Guidelines (Search Quality Rater Guidelines), 182 pages"
+    url: https://guidelines.raterhub.com/searchqualityevaluatorguidelines.pdf
+    accessed: 2026-07-30
+    tier: primary
+    confidence: high
+    note_zh: >-
+      YMYL（Your Money or Your Life）明确覆盖金融；E-E-A-T 中 Trust 为最重要维度。
+      「未经人工审校的规模化生产内容」被评为最低质量。
+      匿名、无牌照、无署名专家的单人金融站点，正是该评分体系下的最低质量范例。
+
+# =============================================================================
+# 3. THE B2B BROKER CHANNEL (the surviving business model)
+# =============================================================================
+  - id: broker_count_total
+    label_zh: 澳大利亚房贷经纪人总数
+    value: 22265
+    unit: count
+    as_at: 2024-09-30
+    source: "MFAA Industry Intelligence Service Report, 19th edition"
+    url: https://www.mfaa.com.au/wp-content/uploads/2025/06/J001366_MFAA_IIS19_Document_FA2.pdf
+    accessed: 2026-07-30
+    tier: primary
+    confidence: high
+    note_zh: 创历史新高，同比增长约 12%。
+
+  - id: broker_inactive_share
+    label_zh: 未在统计期内撰写贷款的经纪人比例
+    value: 0.15
+    unit: ratio
+    source: "MFAA IIS 19"
+    url: https://www.mfaa.com.au/wp-content/uploads/2025/06/J001366_MFAA_IIS19_Document_FA2.pdf
+    accessed: 2026-07-30
+    tier: primary
+    confidence: medium
+
+  - id: broker_sole_operator_share
+    label_zh: 单人执业经纪人比例
+    value: 0.42
+    unit: ratio
+    source: "MFAA IIS 19"
+    url: https://www.mfaa.com.au/wp-content/uploads/2025/06/J001366_MFAA_IIS19_Document_FA2.pdf
+    accessed: 2026-07-30
+    tier: primary
+    confidence: medium
+    note_zh: 决定了客户画像为 SMB/个体户，对应较高的流失率基准。
+
+  - id: broker_businesses
+    label_zh: 房贷经纪业务实体数
+    value: 11521
+    unit: count
+    source: "IBISWorld, Mortgage Brokers in Australia"
+    url: https://www.ibisworld.com/australia/industry/mortgage-brokers/1821/
+    accessed: 2026-07-30
+    tier: secondary
+    confidence: medium
+
+  - id: broker_share_of_lending
+    label_zh: 经纪人渠道占住宅贷款的份额
+    value: 0.810
+    unit: ratio
+    as_at: 2026-06-30
+    source: "MFAA, 'That's a wrap: Built on trust, ready for tomorrow'"
+    url: https://www.mfaa.com.au/news/thats-a-wrap-built-on-trust-ready-for-tomorrow
+    accessed: 2026-07-30
+    tier: primary
+    confidence: high
+    note_zh: 创纪录水平。经纪人是澳洲房贷的实际分销主渠道。
+
+  - id: quickli_price_solo
+    label_zh: Quickli 单人版订阅价（不含 GST）
+    value: 59
+    unit: AUD/user/month
+    effective: 2025-10-27
+    source: "Quickli pricing and price-increase notice"
+    url: https://quickli.com.au/pricing
+    secondary_url: https://support.quickli.com.au/en/articles/12330707-quickli-price-increase
+    accessed: 2026-07-30
+    tier: primary
+    confidence: high
+    note_zh: >-
+      全澳采用率最高的第三方经纪人工具的定价。
+      这是单一用途经纪人工具的现实价格天花板参照。
+
+  - id: quickli_price_multiuser
+    label_zh: Quickli 多用户版订阅价（不含 GST）
+    value: 49
+    unit: AUD/user/month
+    source: "Quickli pricing"
+    url: https://quickli.com.au/pricing
+    accessed: 2026-07-30
+    tier: primary
+    confidence: high
+
+  - id: quickli_arr
+    label_zh: Quickli 年度经常性收入
+    value: 5000000
+    unit: AUD
+    source: "Practical Founders, 'Build it and they will come actually worked'"
+    url: https://practicalfounders.com/articles/build-it-and-they-will-come-actually-worked/
+    accessed: 2026-07-30
+    tier: secondary
+    confidence: medium
+    note_zh: >-
+      约 3 年达成，零外部融资，无主动市场与销售投入，逾 50% 市场份额，40 名员工。
+      创始人本人曾是悉尼房贷经纪人——这是「为何奏效」的机制，不是巧合。
+      这是本类别的最好结果，也是本项目量级的上限参照。
+
+  - id: quickli_brokers
+    label_zh: Quickli 覆盖经纪人数
+    value: 14000
+    unit: count
+    source: "Quickli website"
+    url: https://quickli.com.au/
+    accessed: 2026-07-30
+    tier: primary
+    confidence: medium
+
+  - id: brokerengine_price
+    label_zh: BrokerEngine 订阅价（含 GST）
+    value: 163.90
+    unit: AUD/broker/month
+    source: "BrokerEngine pricing"
+    url: https://brokerengine.com.au/pricing/
+    accessed: 2026-07-30
+    tier: primary
+    confidence: high
+
+  - id: salestrekker_price_premium
+    label_zh: Salestrekker 2.0 高级经纪人版（不含 GST）
+    value: 249.99
+    unit: AUD/user/month
+    source: "Salestrekker pricing"
+    url: https://salestrekker.com/prices
+    accessed: 2026-07-30
+    tier: primary
+    confidence: high
+
+  - id: sherlok_funding
+    label_zh: Sherlok 累计融资额
+    value: 4900000
+    unit: USD
+    source: "SmartCompany / StartupSmart coverage of the US$3.4M venture round (June 2023)"
+    url: https://www.smartcompany.com.au/startupsmart/sherlok-lands-3-4-million-automatic-ai-mortgage-refinancing-platform/
+    accessed: 2026-07-30
+    tier: secondary
+    confidence: medium
+
+  - id: sherlok_paused_onboarding
+    label_zh: Sherlok 已暂停新客户导入
+    value: true
+    unit: boolean
+    source: "Sherlok homepage"
+    url: https://sherlok.com.au/
+    accessed: 2026-07-30
+    tier: primary
+    confidence: high
+    note_zh: >-
+      最接近本项目形态的「监控客户贷款」单一用途工具，
+      在拿到风险投资与 AFG 渠道后仍暂停新客户导入。这是重要的负面信号。
+
+  - id: momentum_solus_ctr
+    label_zh: Broker Daily 独立邮件（solus eDM）平均点击率
+    value: 0.0063
+    unit: ratio
+    source: "Momentum Media advertising, Broker Daily Solus eDM"
+    url: https://advertising.momentummedia.com.au/brands/broker-daily/
+    accessed: 2026-07-30
+    tier: primary
+    confidence: high
+    note_zh: >-
+      触达 30,500+ 经纪人邮箱，按 0.63% 点击率约 190 次点击。
+      付费媒介在该渠道的单次点击成本极高，对零预算方案不可行。
+
+  - id: momentum_broker_reach
+    label_zh: Momentum Media 经纪人邮件触达规模
+    value: 30500
+    unit: count
+    source: "Momentum Media advertising"
+    url: https://advertising.momentummedia.com.au/brands/broker-daily/discover
+    accessed: 2026-07-30
+    tier: primary
+    confidence: high
+
+# =============================================================================
+# 4. NEGATIVE EVIDENCE — completed experiments that failed
+# =============================================================================
+  - id: home_money_manager_since
+    label_zh: 既有「房贷审计软件」上市年份
+    value: 2004
+    unit: year
+    source: "Home Money Manager / Home Loan Manager Pro"
+    url: https://www.homemoneymanager.com/
+    accessed: 2026-07-30
+    tier: primary
+    confidence: high
+    note_zh: >-
+      功能矩阵自述包含「Check you are receiving the full benefit from your offset
+      account」「Interest Error Checker」「Refund Calculator」——
+      即本项目设想的差异化功能，已存在 22 年。
+
+  - id: home_money_manager_price
+    label_zh: 既有房贷审计软件永久授权价
+    value: 497
+    unit: AUD
+    source: "Home Money Manager store page"
+    url: https://www.homemoneymanager.com.au/store-mortgage-software.php
+    accessed: 2026-07-30
+    tier: primary
+    confidence: high
+    note_zh: >-
+      关键否定证据：在澳洲史上最大规模的抵消账户失败新闻事件中，
+      该产品未出现在任何相关搜索结果首页，亦未获得任何可见的声量。
+      这是市场给出的答案。
+
+  - id: existing_ai_offset_calculators
+    label_zh: 已上线但未获得排名的独立抵消计算器数量
+    value: 3
+    unit: count
+    detail: [money-snap.com, calk-au.com, nodebases.com]
+    source: "Live google.com.au SERP inspection, 2026-07-30"
+    url: https://money-snap.com/au/home-loan-offset-calculator/
+    accessed: 2026-07-30
+    tier: primary
+    confidence: high
+    note_zh: >-
+      三个技术完备、引用 MoneySmart、具备完整摊还模型的独立计算器均已上线，
+      在「offset account calculator」查询下无一进入首页。
+      这不是关于「AI 生成的计算器能否获得排名」的假设，
+      而是一个已由三位他人各自完成、结果为否的实验。
+
+  - id: serp_offset_calculator_composition
+    label_zh: 「offset account calculator」首页十条结果构成
+    value: "8 regulated financial institutions + 1 government agency + 1 licensed accounting firm"
+    unit: text
+    source: "Live google.com.au SERP, signed out, gl=au, 2026-07-30"
+    url: https://www.google.com.au/search?q=offset+account+calculator
+    accessed: 2026-07-30
+    tier: primary
+    confidence: high
+    note_zh: 独立工具站点数量为零。
+
+  - id: pocketbook_closure
+    label_zh: Pocketbook 关闭时间（澳洲最大个人理财 App 之一）
+    value: 2022-08-05
+    unit: date
+    source: "Startup Daily; Pocketbook closure summary"
+    url: https://www.startupdaily.net/topic/fintech/zip-owned-money-management-app-pocketbook-is-shutting-down/
+    accessed: 2026-07-30
+    tier: secondary
+    confidence: high
+    note_zh: 约 80 万用户，2016 年被 Zip 以 750 万澳元收购，仍然关闭。
+
+  - id: moneybrilliant_closure
+    label_zh: MoneyBrilliant 关闭时间
+    value: 2022-12-16
+    unit: date
+    source: "Savings.com.au"
+    url: https://www.savings.com.au/news/westpac-axes-budgeting-app-moneybrilliant
+    accessed: 2026-07-30
+    tier: secondary
+    confidence: high
+    note_zh: >-
+      被 Westpac 收购后不足一年即关闭。
+      两起死亡均发生在拥有分销与资本的大型机构手中，
+      说明约束在需求侧而非分销侧。
+
+# =============================================================================
+# 5. SECONDARY MARKETS — evaluated and contradicted by regulator data
+# =============================================================================
+  - id: uk_offset_mortgages_2020
+    label_zh: 英国存量抵消式房贷笔数（2020 年末）
+    value: 254698
+    unit: count
+    as_at: 2020-12-31
+    source: "FCA Freedom of Information response FOI2025/00219"
+    url: https://www.fca.org.uk/freedom-information/information-offset-mortgages-july-2025
+    accessed: 2026-07-30
+    tier: primary
+    confidence: high
+
+  - id: uk_offset_mortgages_2024
+    label_zh: 英国存量抵消式房贷笔数（2024 年末）
+    value: 155526
+    unit: count
+    as_at: 2024-12-31
+    source: "FCA Freedom of Information response FOI2025/00219"
+    url: https://www.fca.org.uk/freedom-information/information-offset-mortgages-july-2025
+    accessed: 2026-07-30
+    tier: primary
+    confidence: high
+    note_zh: >-
+      四年间下降 38.9%，占存量房贷比例由 2.9% 降至 1.7%。
+      「向英国扩张」不仅未获证据支持，而且被监管机构数据直接否证。
+
+  - id: uk_offset_share_2024
+    label_zh: 英国抵消式房贷占存量房贷比例（2024 年末）
+    value: 0.017
+    unit: ratio
+    source: "FCA FOI2025/00219"
+    url: https://www.fca.org.uk/freedom-information/information-offset-mortgages-july-2025
+    accessed: 2026-07-30
+    tier: primary
+    confidence: high
+
+  - id: nz_offset_lenders
+    label_zh: 新西兰提供真正抵消账户的主流银行数
+    value: 3
+    unit: count
+    detail: [BNZ TotalMoney, Westpac Choices Offset, Kiwibank Offset]
+    source: "MoneyHub NZ offset mortgages guide"
+    url: https://www.moneyhub.co.nz/offset-mortgages.html
+    accessed: 2026-07-30
+    tier: secondary
+    confidence: medium
+    note_zh: >-
+      ANZ 与 ASB 均不提供抵消账户，改推循环信贷。
+      MoneyHub 已提供免费的抵消比较与计算器，占据了该细分的免费位。
+
+# =============================================================================
+# 6. COST STACK (vendor-published pricing)
+# =============================================================================
+  - id: pocketsmith_price_mid
+    label_zh: PocketSmith 中档订阅价（年付折算）
+    value: 16.66
+    unit: USD/month
+    source: "PocketSmith plans"
+    url: https://my.pocketsmith.com/plans
+    accessed: 2026-07-30
+    tier: primary
+    confidence: high
+    note_zh: 消费者个人理财订阅的价格上限参照，且为功能远更完整的产品。
+
+  - id: ynab_price_annual
+    label_zh: YNAB 年费
+    value: 109
+    unit: USD/year
+    source: "Third-party price aggregation of YNAB published pricing"
+    url: https://thebudgetbit.com/true-cost-of-budgeting-apps/
+    accessed: 2026-07-30
+    tier: estimate
+    confidence: medium
+    note_zh: >-
+      来源为独立评测站点，非厂商页面，故标为 estimate。
+      用途仅限于说明「功能远更完整的成熟消费者产品其价格天花板」。
+
+# =============================================================================
+# GAPS — data that authoritative sources do not provide
+# =============================================================================
+gaps:
+  - id: domain_rating
+    description_zh: >-
+      竞争对手域名的 Ahrefs / Moz Domain Rating 数值无法取得（工具需登录）。
+      本项目拒绝编造该类数值，改以可观察的替代证据替代：
+      Google AI Overview 的引用来源构成、以及首页结果的机构类型分布。
+  - id: mfaa_exhibitor_pricing
+    description_zh: MFAA 全国大会的展商与赞助价格未公开（须询价），无法据此做渠道成本测算。
+  - id: momentum_rate_card
+    description_zh: Momentum Media 广告刊例价未公开（须询价）。
+  - id: sherlok_pricing
+    description_zh: >-
+      Sherlok 未公开定价。第三方报道称「部分经纪人反映起价约每月 149 澳元」，
+      属未经证实的二手信息，不作为定价依据。
+  - id: offset_search_volume
+    description_zh: >-
+      「offset account」相关关键词的绝对月搜索量无权威公开来源。
+      Google Trends 仅提供 0-100 的相对指数，不提供绝对量。
+      need.txt 中的「搜索量 2,000」来自趋势工具的 4 小时窗口估计值，
+      属新闻脉冲期间的瞬时值，不可用于稳态需求测算。
+  - id: offset_failure_true_rate
+    description_zh: >-
+      抵消账户失败的真实发生率无法从公开数据推定。
+      ASIC 本人指出银行上报的失败量「可能未准确反映真实规模」，
+      且澳洲银行业协会（ABA）主张「逾 99% 的抵消账户运作正常」。
+      两者相差一个数量级，本项目在正文中并列呈现，不选边。

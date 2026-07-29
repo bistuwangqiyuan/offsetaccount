@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+.venv/
+venv/
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Transient probe / debug dumps under out/
+out/*.txt
+out/probe*.py
+out/probe*.pdf
+out/dom.html
+out/agent_*.md
+out/agents.txt
+out/agentstatus.txt
+out/research_*.md
+out/previews/
+out/pdf_verification.json
+out/render_report*.json
+
+# Keep model outputs and figures
+!out/results.json
+!out/figures/
+!out/figures/**
