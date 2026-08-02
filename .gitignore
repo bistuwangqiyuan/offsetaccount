@@ -7,6 +7,15 @@ __pycache__/
 .venv/
 venv/
 
+# Node / Next.js
+web/node_modules/
+web/.next/
+web/.data/
+web/.env
+web/.env.local
+web/.vercel/
+web/out/
+
 # Editor / OS
 .DS_Store
 Thumbs.db
